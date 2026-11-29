@@ -446,10 +446,27 @@
         // Volvió de otra app o de la pantalla bloqueada: video nuevo con
         // la firma recién pedida, en el momento en vivo.
         estado.reconectar = false;
+        var mismoModo = r.modo === estado.modo;
+        var minuto = video.currentTime || 0;
+        var sano = !!hls && !video.error && !video.ended;
         estado.modo = r.modo;
         estado.base = p.base;
         pintarModo(r.modo);
-        cargarVideo(r.video.hls);
+        // VIR-9 (29/11/2026): en la grabación, al volver a la pestaña el
+        // video se reiniciaba desde el principio. Si el reproductor sigue
+        // sano solo se renueva la firma (ya quedó en estado.token); si hay
+        // que recargarlo, vuelve al minuto donde iba.
+        if (r.modo === "GRABACION" && mismoModo && sano) {
+          // nada: sigue sonando donde iba
+        } else {
+          cargarVideo(r.video.hls);
+          if (r.modo === "GRABACION" && mismoModo && minuto > 1) {
+            video.addEventListener("loadedmetadata", function volver() {
+              video.removeEventListener("loadedmetadata", volver);
+              try { video.currentTime = minuto; } catch (e) { /* nada */ }
+            });
+          }
+        }
       } else if (r.modo !== estado.modo) {
         // Pasó de vivo a grabación: se carga el video nuevo.
         estado.modo = r.modo;
