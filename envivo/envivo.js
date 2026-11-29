@@ -25,7 +25,7 @@
   var video = $("video"), chip = $("chip"), conexion = $("conexion");
   var btnSonido = $("btnSonido");
 
-  var estado = { codigo: "", sesion: "", token: "", base: "", modo: "", latido: 15 };
+  var estado = { codigo: "", sesion: "", token: "", base: "", modo: "", latido: 15, parte: 1 };
   var hls = null;
   var temporizadorLatido = null;
   var temporizadorReloj = null;
@@ -114,8 +114,10 @@
     estado.token = p.token;
     estado.reconectar = false;
     estado.modo = r.modo;
+    estado.parte = r.parte || 1;
     estado.latido = r.latido || 15;
     pintarModo(r.modo);
+    pintarPartes(r);
     pintarEscenario(r.escenario);
     (r.respondidas || []).forEach(function (id) { respondidas[id] = true; });
     pintarPregunta(r.pregunta);
@@ -205,6 +207,44 @@
     if (grabacion) oculto($("graciasSenal"), true);
     pintarChip("", grabacion ? "Grabación" : "● En vivo");
     chip.classList.toggle("vivo", !grabacion);
+  }
+
+  // VIR-8: la grabación puede venir en varias partes (el Worker dice
+  // cuántas y cuánto dura cada una); botones bajo el video para cambiar.
+  function pintarPartes(r) {
+    var caja = $("partes");
+    var n = r.modo === "GRABACION" && r.partes > 1 ? r.partes : 0;
+    caja.innerHTML = "";
+    oculto(caja, !n);
+    if (!n) return;
+    var et = document.createElement("span");
+    et.className = "etiqueta";
+    et.textContent = "Grabación del evento";
+    caja.appendChild(et);
+    for (var i = 1; i <= n; i++) {
+      (function (num) {
+        var b = document.createElement("button");
+        var dur = r.etiquetas && r.etiquetas[num - 1] ? " · " + r.etiquetas[num - 1] : "";
+        b.type = "button";
+        b.className = "chipbtn" + (num === estado.parte ? " activo" : "");
+        b.textContent = "Parte " + num + dur;
+        b.addEventListener("click", function () { cambiarParte(num, r); });
+        caja.appendChild(b);
+      })(i);
+    }
+  }
+
+  function cambiarParte(num, r) {
+    if (num === estado.parte) return;
+    llamar("/api/latido", { codigo: estado.codigo, sesion: estado.sesion, parte: num }).then(function (res) {
+      if (!res.ok) { detenerVideo(); avisar(res); return; }
+      var p = partir(res.video.hls);
+      estado.parte = res.parte || num;
+      estado.base = p.base;
+      estado.token = p.token;
+      pintarPartes(res);
+      cargarVideo(res.video.hls);
+    }).catch(function () { /* sin internet un momento: se queda en la parte actual */ });
   }
 
   function pintarConexion(bien) {
@@ -393,7 +433,7 @@
   }
 
   function latido() {
-    llamar("/api/latido", { codigo: estado.codigo, sesion: estado.sesion }).then(function (r) {
+    llamar("/api/latido", { codigo: estado.codigo, sesion: estado.sesion, parte: estado.parte }).then(function (r) {
       fallasSeguidas = 0;
       if (!r.ok) {
         detenerVideo();
@@ -413,8 +453,10 @@
       } else if (r.modo !== estado.modo) {
         // Pasó de vivo a grabación: se carga el video nuevo.
         estado.modo = r.modo;
+        estado.parte = r.parte || 1;
         estado.base = p.base;
         pintarModo(r.modo);
+        pintarPartes(r);
         cargarVideo(r.video.hls);
       } else if (!hls && video.src) {
         // Reproductor nativo: no se puede cambiar la firma por dentro.
