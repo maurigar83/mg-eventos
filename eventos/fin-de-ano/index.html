@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- CSP estricta: solo habla con el Worker de pagos (config-pagos.js). Si cambia su dirección, cambiarla aquí. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://*.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://*.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Retiro Espiritual de Fin de Año · MG Eventos</title>
 <meta name="description" content="Inscríbete al Retiro Espiritual de Fin de Año de la Parroquia Santa María de los Ángeles: sábado 26 de diciembre de 2026, Seminario Mayor de Medellín.">
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/mg-header.css">
-<link rel="stylesheet" href="compra.css?v=13">
+<link rel="stylesheet" href="compra.css?v=14">
 </head>
 <body>
 <header class="mg-header">
@@ -126,6 +126,7 @@
         <div class="importante" role="note"><b>¿Y si al final no puedes ir?</b> No hay devoluciones, pero puedes <strong>ceder tu entrada a otra persona hasta el martes 22 de diciembre</strong> por el WhatsApp de MG Eventos.</div>
         <label class="check legal"><input type="checkbox" id="aceptaCondiciones"><span>Leí y acepto las <a href="condiciones.html" target="_blank" rel="noopener">condiciones de la donación y de la entrada</a>: no hay devoluciones si decido no asistir; puedo ceder mi entrada a otra persona hasta el 22 de diciembre.</span></label>
         <label class="check legal"><input type="checkbox" id="autorizaDatos"><span>Autorizo el tratamiento de mis datos y los de los asistentes para emitir las entradas, organizar el transporte y controlar el ingreso (<a href="../../politica-privacidad.html" target="_blank" rel="noopener">política de privacidad</a>).</span></label>
+        <div class="turnstile" id="turnstile"></div>
         <div class="error-form" id="errorForm" role="alert"></div>
         <div class="espacio"></div>
         <button type="submit" class="boton" id="pagar">Pagar $180.000</button>
@@ -220,8 +221,9 @@
   </div>
 </template>
 
-<script src="config-pagos.js?v=1"></script>
+<script src="config-pagos.js?v=2"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script src="../../assets/mg-header.js"></script>
-<script src="compra.js?v=6"></script>
+<script src="compra.js?v=7"></script>
 </body>
 </html>

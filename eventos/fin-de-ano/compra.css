@@ -244,3 +244,5 @@ select.input{appearance:auto}
 .importante b{display:block;color:var(--vino);font-size:17px;margin-bottom:4px}
 .importante strong{color:var(--vino)}
 .condiciones .importante{font-size:17px;margin:16px 0 20px}
+.turnstile{margin:14px 0 0;min-height:65px}
+.error-form .retomar{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:10px;background:var(--vino);color:#fff;text-decoration:none;font-weight:700}

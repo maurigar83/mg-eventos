@@ -14,6 +14,11 @@
   var info = { precio: 180000, maximo: 10, transporte: { activo: false } };
   var cantidad = 1;
   var enviando = false;
+  // SEG-P4: verificación «no soy un robot» de Cloudflare Turnstile. El
+  // Worker no crea la orden sin el token (vale una vez y 5 minutos).
+  var tsId = null;
+  var tsToken = "";
+  var tsIntentos = 0;
 
   function $(id) { return document.getElementById(id); }
   function todos(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
@@ -33,6 +38,7 @@
 
   function mostrar(id) {
     todos(".pantalla").forEach(function (p) { p.hidden = p.id !== id; });
+    if (id === "p-form") montarTurnstile();
     window.scrollTo(0, 0);
   }
 
@@ -239,7 +245,6 @@
       errores: errores,
       pedido: {
         evento: EVENTO,
-        nombreEvento: CFG.nombreEvento || "",
         comprador: {
           nombre: nombre.value.trim(),
           apellido: apellido.value.trim(),
@@ -256,9 +261,42 @@
     };
   }
 
-  function errorForm(mensaje) {
+  function montarTurnstile() {
+    if (tsId !== null || !CFG.turnstile) return;
+    if (!window.turnstile) {
+      // El script de Cloudflare carga aparte; se espera hasta ~30 s.
+      if (++tsIntentos < 100) setTimeout(montarTurnstile, 300);
+      return;
+    }
+    tsId = window.turnstile.render("#turnstile", {
+      sitekey: CFG.turnstile,
+      language: "es",
+      theme: "light",
+      size: "flexible",
+      action: "inscripcion",
+      callback: function (t) { tsToken = t; },
+      "expired-callback": function () { tsToken = ""; },
+      "error-callback": function () { tsToken = ""; }
+    });
+  }
+
+  function reiniciarTurnstile() {
+    tsToken = "";
+    if (window.turnstile && tsId !== null) window.turnstile.reset(tsId);
+  }
+
+  function errorForm(mensaje, enlace) {
     var caja = $("errorForm");
     texto(caja, mensaje || "");
+    if (enlace) {
+      // Ya tenía una inscripción esperando pago: botón para retomarla.
+      var a = document.createElement("a");
+      a.href = enlace;
+      a.className = "retomar";
+      a.textContent = "Ir a mi pago pendiente";
+      caja.appendChild(document.createElement("br"));
+      caja.appendChild(a);
+    }
     caja.classList.toggle("ver", !!mensaje);
   }
 
@@ -273,6 +311,11 @@
       if (malo) malo.focus();
       return;
     }
+    if (CFG.turnstile && !tsToken) {
+      errorForm("Espera un momento: estamos verificando que no eres un robot (la casilla de abajo del formulario).");
+      return;
+    }
+    v.pedido.turnstile = tsToken;
     errorForm("");
     enviando = true;
     var boton = $("pagar");
@@ -286,13 +329,16 @@
       }
       var mensaje = r.mensaje || "No pudimos apartar tus cupos. Intenta de nuevo.";
       if (r.status === 429) mensaje = "Hiciste varios intentos seguidos. Espera unos minutos y vuelve a intentarlo.";
-      throw new Error(mensaje);
+      var error = new Error(mensaje);
+      if (r.status === 409 && r.url && /^https:\/\/checkout\.bold\.co\//.test(r.url)) error.url = r.url;
+      throw error;
     }).catch(function (e) {
       enviando = false;
+      reiniciarTurnstile();
       boton.disabled = false;
       boton.removeAttribute("aria-busy");
       actualizarResumen();
-      errorForm(e && e.message && e.message !== "Failed to fetch" ? e.message : "No pudimos conectarnos. Revisa tu conexión e intenta de nuevo.");
+      errorForm(e && e.message && e.message !== "Failed to fetch" ? e.message : "No pudimos conectarnos. Revisa tu conexión e intenta de nuevo.", e && e.url);
     });
   }
 
