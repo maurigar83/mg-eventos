@@ -238,3 +238,9 @@ select.input{appearance:auto}
 .mapas a{font-size:13px;font-weight:700;color:var(--azul);text-decoration:none;border:1px solid var(--borde);border-radius:99px;padding:5px 12px;background:#fff}
 .mapas a:hover{border-color:var(--dorado)}
 .mapas a:focus-visible{outline:3px solid #E3B04B;outline-offset:2px}
+
+/* Aviso destacado (cesión hasta el 22/12, pedido de Mauricio 01/12/2026: «que se vea grande, la gente no lee») */
+.importante{margin:12px 0;padding:14px 16px;border-radius:12px;background:#FDF1F3;border:2px solid var(--vino);border-left-width:8px;font-size:16px;line-height:1.5;color:var(--texto)}
+.importante b{display:block;color:var(--vino);font-size:17px;margin-bottom:4px}
+.importante strong{color:var(--vino)}
+.condiciones .importante{font-size:17px;margin:16px 0 20px}

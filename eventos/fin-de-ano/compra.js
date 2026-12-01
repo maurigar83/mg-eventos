@@ -99,7 +99,7 @@
         trans.remove();
       } else {
         var t = info.transporte;
-        var detalle = "El puesto en el bus se asigna por orden de inscripción.";
+        var detalle = "Tienes puesto garantizado en el bus.";
         var hora = String(t.hora || "").replace(/\.+\s*$/, ""); // "6:30 a.m." no deja doble punto
         if (t.salida || hora) detalle = "Salida" + (t.salida ? " desde " + t.salida : "") + (hora ? " a las " + hora : "") + ". " + detalle;
         texto(nodo.querySelector(".js-trans-texto"), detalle);
