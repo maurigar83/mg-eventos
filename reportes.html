@@ -1256,6 +1256,7 @@ body {
   <section class="welcome">
     <div class="welcome-label">Reportes</div>
     <h1>Consulta de ventas y compradores</h1>
+    <div id="eventoReportes" style="display:none;margin:8px 0 6px;font-size:14px;color:#374151">📍 Evento: <b id="eventoReportesNombre"></b> · <a href="panel.html#zonaEventos" style="color:#b3872f">Cambiar</a></div>
     <p>Resumen general del evento y búsqueda de compradores por nombre, cédula, teléfono o serial de boleta.</p>
   </section>
 
@@ -1528,7 +1529,21 @@ function limpiarSesion() {
   sessionStorage.removeItem("mg_eventos_expira");
 }
 
+// MULTI-2 (29/11/2026): nombre del evento bajo el título.
+(function() {
+  const nombre = sessionStorage.getItem("mg_eventos_evento_nombre") || "";
+  if (nombre) {
+    document.getElementById("eventoReportesNombre").textContent = nombre;
+    document.getElementById("eventoReportes").style.display = "";
+  }
+})();
+
+// MULTI-2 (29/11/2026): toda llamada lleva el evento escogido en el panel.
 async function llamarAPI(datos) {
+  const eventoActual = sessionStorage.getItem("mg_eventos_evento") || "";
+  if (datos && !("evento" in datos) && eventoActual) {
+    datos.evento = eventoActual;
+  }
   const response = await fetch(API_URL, {
     method: "POST",
     headers: {
@@ -1541,7 +1556,13 @@ async function llamarAPI(datos) {
     throw new Error("HTTP " + response.status);
   }
 
-  return response.json();
+  const respuesta = await response.json();
+  if (respuesta && respuesta.eventoRechazado) {
+    sessionStorage.removeItem("mg_eventos_evento");
+    sessionStorage.removeItem("mg_eventos_evento_nombre");
+    window.location.replace("panel.html");
+  }
+  return respuesta;
 }
 
 function mostrarCargando(texto) {

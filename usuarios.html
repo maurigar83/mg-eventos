@@ -602,6 +602,15 @@ body {
     justify-content: flex-start;
   }
 }
+
+/* MULTI-2 (29/11/2026): eventos de cada usuario */
+.user-eventos{margin-top:4px;font-size:12px;color:#374151}
+.user-eventos b{font-weight:700}
+.eventos-check{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.eventos-check label{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:400;color:#111827;border:1px solid #e5e7eb;border-radius:10px;padding:10px 12px;cursor:pointer}
+.eventos-check label small{display:block;color:#6b7280;font-size:11px;margin-top:2px}
+.eventos-check input{width:auto;margin-top:2px}
+.eventos-check .todos{background:#f9fafb}
 </style>
 </head>
 <body>
@@ -671,6 +680,10 @@ body {
         <option value="SUPERADMIN">SUPERADMIN</option>
       </select>
     </div>
+    <div class="field">
+      <label>Eventos a los que entra</label>
+      <div class="eventos-check" id="crearEventos"></div>
+    </div>
     <button class="modal-submit" id="botonCrear" type="button" onclick="crearUsuario()">Crear usuario</button>
     <div class="modal-feedback" id="feedbackCrear"></div>
   </div>
@@ -720,6 +733,25 @@ body {
   </div>
 </div>
 
+<!-- MODAL: EVENTOS DEL USUARIO (MULTI-2) -->
+<div class="modal" id="modalEventos">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <h2>Eventos del usuario</h2>
+        <p id="eventosUsuarioTexto">Usuario</p>
+      </div>
+      <button class="modal-close" type="button" onclick="cerrarModal('modalEventos')">✕</button>
+    </div>
+    <div class="field">
+      <label>Puede entrar a</label>
+      <div class="eventos-check" id="editarEventos"></div>
+    </div>
+    <button class="modal-submit" id="botonEventos" type="button" onclick="guardarEventos()">Guardar eventos</button>
+    <div class="modal-feedback" id="feedbackEventos"></div>
+  </div>
+</div>
+
 <div class="loading-overlay" id="loadingOverlay">
   <div class="loading-spinner"></div>
   <div class="loading-text" id="loadingText">Cargando...</div>
@@ -733,6 +765,7 @@ const PUBLIC_URL = "https://mgeventos.co/index.html";
 let usuarioActualSesion = "";
 let usuarioObjetivoActual = "";
 let enlaceActual = { enlace: "", nombre: "", usuario: "", vence: "" };
+let eventosDisponibles = [];
 
 function obtenerToken() {
   return sessionStorage.getItem("mg_eventos_token") || "";
@@ -752,7 +785,12 @@ function limpiarSesion() {
   sessionStorage.removeItem("mg_eventos_expira");
 }
 
+// MULTI-2 (29/11/2026): toda llamada lleva el evento escogido en el panel.
 async function llamarAPI(datos) {
+  const eventoActual = sessionStorage.getItem("mg_eventos_evento") || "";
+  if (datos && !("evento" in datos) && eventoActual) {
+    datos.evento = eventoActual;
+  }
   const response = await fetch(API_URL, {
     method: "POST",
     headers: {
@@ -765,7 +803,13 @@ async function llamarAPI(datos) {
     throw new Error("HTTP " + response.status);
   }
 
-  return response.json();
+  const respuesta = await response.json();
+  if (respuesta && respuesta.eventoRechazado) {
+    sessionStorage.removeItem("mg_eventos_evento");
+    sessionStorage.removeItem("mg_eventos_evento_nombre");
+    window.location.replace("panel.html");
+  }
+  return respuesta;
 }
 
 function mostrarCargando(texto) {
@@ -887,6 +931,7 @@ async function cargarUsuarios() {
     }
 
     contenedor.innerHTML = "";
+    eventosDisponibles = Array.isArray(resultado.eventosDisponibles) ? resultado.eventosDisponibles : [];
 
     resultado.usuarios.forEach(function(usuario) {
       contenedor.appendChild(crearTarjetaUsuario(usuario));
@@ -918,6 +963,7 @@ function crearTarjetaUsuario(usuario) {
     "<strong>" + escaparTexto(usuario.nombre || usuario.usuario) + "</strong>" +
     "<div>@" + escaparTexto(usuario.usuario) + "</div>" +
     "<div>Creado: " + formatearFecha(usuario.fechaCreacion) + " · Último acceso: " + formatearFecha(usuario.ultimoAcceso) + "</div>" +
+    '<div class="user-eventos">Eventos: <b>' + escaparTexto(textoEventosUsuario(usuario)) + "</b></div>" +
     lineaPendiente;
 
   const badges = document.createElement("div");
@@ -951,6 +997,17 @@ function crearTarjetaUsuario(usuario) {
     abrirCambiarRol(usuario.usuario, usuario.nombre, usuario.rol);
   };
   actions.appendChild(botonRol);
+
+  if (usuario.rol !== "SUPERADMIN" && eventosDisponibles.length) {
+    const botonEventos = document.createElement("button");
+    botonEventos.className = "action-button";
+    botonEventos.type = "button";
+    botonEventos.textContent = "Eventos";
+    botonEventos.onclick = function() {
+      abrirEventos(usuario);
+    };
+    actions.appendChild(botonEventos);
+  }
 
   const botonEstado = document.createElement("button");
   const puedeDesactivar = activo || pendiente;
@@ -1029,7 +1086,118 @@ function cerrarModal(id) {
   document.getElementById(id).classList.remove("show");
 }
 
+/* MULTI-2: eventos a los que entra cada usuario. */
+function idsEventosUsuario(usuario) {
+  const texto = String(usuario.eventos || "").trim();
+  if (usuario.rol === "SUPERADMIN" || texto === "*") return "*";
+  if (!texto) {
+    const pred = eventosDisponibles.find(function(e) { return e.predeterminado; });
+    return pred ? [pred.id] : [];
+  }
+  return texto.split(/[,;\s]+/).map(function(t) { return t.trim().toUpperCase(); }).filter(Boolean);
+}
+
+function textoEventosUsuario(usuario) {
+  const ids = idsEventosUsuario(usuario);
+  if (ids === "*") return "Todos";
+  const nombres = eventosDisponibles.filter(function(e) { return ids.indexOf(e.id) >= 0; })
+    .map(function(e) { return e.nombre; });
+  return nombres.length ? nombres.join(" · ") : "Ninguno";
+}
+
+function pintarCasillasEventos(idContenedor, marcados) {
+  const caja = document.getElementById(idContenedor);
+  caja.textContent = "";
+  const todos = document.createElement("label");
+  todos.className = "todos";
+  const casillaTodos = document.createElement("input");
+  casillaTodos.type = "checkbox";
+  casillaTodos.value = "*";
+  casillaTodos.checked = marcados === "*";
+  const textoTodos = document.createElement("span");
+  textoTodos.innerHTML = "Todos los eventos<small>También los que se creen después.</small>";
+  todos.appendChild(casillaTodos);
+  todos.appendChild(textoTodos);
+  caja.appendChild(todos);
+  eventosDisponibles.forEach(function(e) {
+    const fila = document.createElement("label");
+    const casilla = document.createElement("input");
+    casilla.type = "checkbox";
+    casilla.value = e.id;
+    casilla.checked = marcados === "*" || marcados.indexOf(e.id) >= 0;
+    casilla.disabled = marcados === "*";
+    const texto = document.createElement("span");
+    texto.textContent = e.nombre;
+    const fecha = document.createElement("small");
+    fecha.textContent = e.fecha || "";
+    texto.appendChild(fecha);
+    fila.appendChild(casilla);
+    fila.appendChild(texto);
+    caja.appendChild(fila);
+  });
+  casillaTodos.addEventListener("change", function() {
+    caja.querySelectorAll('input:not([value="*"])').forEach(function(c) {
+      c.disabled = casillaTodos.checked;
+      if (casillaTodos.checked) c.checked = true;
+    });
+  });
+}
+
+function leerCasillasEventos(idContenedor) {
+  const caja = document.getElementById(idContenedor);
+  if (caja.querySelector('input[value="*"]').checked) return "*";
+  return Array.prototype.slice.call(caja.querySelectorAll('input:checked'))
+    .map(function(c) { return c.value; }).filter(function(v) { return v !== "*"; });
+}
+
+function abrirEventos(usuario) {
+  usuarioObjetivoActual = usuario.usuario;
+  document.getElementById("eventosUsuarioTexto").textContent = (usuario.nombre || usuario.usuario) + " · " + usuario.rol;
+  pintarCasillasEventos("editarEventos", idsEventosUsuario(usuario));
+  document.getElementById("feedbackEventos").textContent = "";
+  document.getElementById("feedbackEventos").className = "modal-feedback";
+  abrirModal("modalEventos");
+}
+
+async function guardarEventos() {
+  const eventos = leerCasillasEventos("editarEventos");
+  const boton = document.getElementById("botonEventos");
+  const feedback = document.getElementById("feedbackEventos");
+  if (eventos !== "*" && !eventos.length) {
+    feedback.textContent = "Escoge al menos un evento.";
+    feedback.className = "modal-feedback error";
+    return;
+  }
+  boton.disabled = true;
+  feedback.textContent = "Guardando...";
+  feedback.className = "modal-feedback";
+  try {
+    const resultado = await llamarAPI({
+      accion: "cambiar_eventos_usuario",
+      token: obtenerToken(),
+      usuario: usuarioObjetivoActual,
+      eventos: eventos
+    });
+    if (resultado && resultado.ok) {
+      feedback.textContent = resultado.mensaje;
+      feedback.className = "modal-feedback ok";
+      cargarUsuarios();
+      setTimeout(function() { cerrarModal("modalEventos"); }, 900);
+    } else {
+      feedback.textContent = (resultado && resultado.mensaje) || "No se pudieron guardar los eventos.";
+      feedback.className = "modal-feedback error";
+    }
+  } catch (error) {
+    feedback.textContent = "Error de conexión al guardar los eventos.";
+    feedback.className = "modal-feedback error";
+  } finally {
+    boton.disabled = false;
+  }
+}
+
 function abrirCrearUsuario() {
+  const actual = sessionStorage.getItem("mg_eventos_evento") || "";
+  pintarCasillasEventos("crearEventos", actual ? [actual] : []);
   document.getElementById("crearUsuario").value = "";
   document.getElementById("crearNombre").value = "";
   document.getElementById("crearRol").value = "LECTOR";
@@ -1051,6 +1219,13 @@ async function crearUsuario() {
     return;
   }
 
+  const eventosCrear = leerCasillasEventos("crearEventos");
+  if (rol !== "SUPERADMIN" && eventosDisponibles.length && eventosCrear !== "*" && !eventosCrear.length) {
+    feedback.textContent = "Escoge a qué evento entra.";
+    feedback.className = "modal-feedback error";
+    return;
+  }
+
   boton.disabled = true;
   feedback.textContent = "Creando usuario...";
   feedback.className = "modal-feedback";
@@ -1061,7 +1236,8 @@ async function crearUsuario() {
       token: obtenerToken(),
       usuario: usuario,
       nombre: nombre,
-      rol: rol
+      rol: rol,
+      eventos: rol === "SUPERADMIN" ? "" : eventosCrear
     });
 
     if (resultado && resultado.ok) {
