@@ -19,6 +19,7 @@
   var tsId = null;
   var tsToken = "";
   var tsIntentos = 0;
+  var pendiente = false;
 
   function $(id) { return document.getElementById(id); }
   function todos(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
@@ -339,6 +340,13 @@
       boton.removeAttribute("aria-busy");
       actualizarResumen();
       errorForm(e && e.message && e.message !== "Failed to fetch" ? e.message : "No pudimos conectarnos. Revisa tu conexión e intenta de nuevo.", e && e.url);
+      // Ya tiene un pago pendiente: el botón queda apagado para que use
+      // «Ir a mi pago pendiente». Se prende si cambia el documento o el
+      // celular de quien inscribe (es otra persona).
+      if (e && e.url) {
+        pendiente = true;
+        boton.disabled = true;
+      }
     });
   }
 
@@ -511,6 +519,16 @@
     });
     document.addEventListener("input", function (ev) {
       if (ev.target.classList && ev.target.classList.contains("malo")) ev.target.classList.remove("malo");
+    });
+    ["cTipoDoc", "cCedula", "cPais", "cTelefono"].forEach(function (id) {
+      ["input", "change"].forEach(function (tipo) {
+        $(id).addEventListener(tipo, function () {
+          if (!pendiente) return;
+          pendiente = false;
+          $("pagar").disabled = false;
+          errorForm("");
+        });
+      });
     });
     $("reconsultar").addEventListener("click", function () {
       var o = ordenDeLaUrl();
