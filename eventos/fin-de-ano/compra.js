@@ -535,6 +535,21 @@
     return /^WEB-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(o) ? o : "";
   }
 
+  // Al volver atrás desde Bold, el navegador muestra la página tal como
+  // quedó («Te llevamos a Bold…» y el botón apagado). Se suelta el botón y
+  // se pide una verificación nueva (el token de Turnstile ya se usó).
+  window.addEventListener("pageshow", function (ev) {
+    if (!ev.persisted || !enviando) return;
+    enviando = false;
+    var boton = $("pagar");
+    if (boton) {
+      boton.disabled = false;
+      boton.removeAttribute("aria-busy");
+    }
+    actualizarResumen();
+    reiniciarTurnstile();
+  });
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
   else iniciar();
 })();
