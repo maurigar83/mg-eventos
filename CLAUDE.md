@@ -59,6 +59,17 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
     momento y resultados; solo SUPERADMIN). Carga `../../config.js`; en
     pruebas, `../../lector/config-pruebas.js` (única diferencia con la
     copia de pruebas).
+- `eventos/fin-de-ano/`: inscripción y pago en línea del Retiro de Fin de Año
+  (copia de `mg-eventos-pruebas/eventos/fin-de-ano/`; los cambios se prueban
+  allá primero). Habla solo con el Worker de pagos (`config-pagos.js`) y su
+  CSP solo deja conectar a esa dirección: si cambia, cambiarla en
+  `config-pagos.js` y en la CSP de `index.html`. Sin analítica (la CSP la
+  bloquea). `condiciones.html` son las condiciones de compra. Al cambiar
+  `compra.js` o `compra.css`, subir su `?v=`.
+- `configuracion.html`: datos, cupos, precios, fechas de venta, transporte e
+  interruptor de compra en línea de cada evento (solo SUPERADMIN).
+  `panel.html` muestra una ficha por evento y `reportes.html` y
+  `usuarios.html` mandan el evento escogido.
 - `adviento/almuerzo/`: destino del botón "Pedir mi almuerzo" de la plantilla
   de WhatsApp (Meta no acepta enlaces wa.me en los botones). La página
   redirige al chat de quien toma los pedidos. No cambiar la URL mientras la

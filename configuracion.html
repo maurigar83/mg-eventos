@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ab152bd646bc4b7294493e31e491c90e"}'></script>
+<!-- End Cloudflare Web Analytics -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="images/favicon-mg.png">
+<title>MG Eventos | Configuración del evento</title>
+<!--
+  MULTI-2 (29/11/2026, pedido de Mauricio, maqueta aprobada): configuración
+  del evento con el que se trabaja, sin tocar la hoja. Solo SUPERADMIN.
+  Acciones de la API: evento_config, evento_config_guardar y
+  evento_transporte_lista. Cada cambio queda en Auditoria.
+-->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f5f7fa;color:#111827}
+.header{background:#fff;border-bottom:1px solid #e5e7eb}
+.hc{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:48px;height:48px;border-radius:50%;background:#111827;color:#d9ad55;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.bn{font-size:19px;font-weight:700}.bs{font-size:12px;color:#6b7280;margin-top:2px}
+.hu{display:flex;align-items:center;gap:10px}
+.btn-o{padding:9px 17px;border:1px solid #d9ad55;border-radius:22px;background:#fff;font-size:12px;font-weight:700}
+.ui{margin-left:18px;text-align:right}.un{font-size:14px;font-weight:700}.ur{font-size:11px;color:#9ca3af;font-weight:700;letter-spacing:.7px;margin-top:3px}
+main{max-width:1180px;margin:0 auto;padding:30px 24px 30px}
+.volver{font-size:13px;color:#6b7280;text-decoration:none}
+.kick{color:#b3872f;font-size:12px;font-weight:700;letter-spacing:2px;margin-top:14px}
+h1{font-size:32px;margin:6px 0 8px}
+.lead{color:#6b7280;font-size:15px;margin-bottom:22px}
+.franja{background:#111827;color:#fff;border-radius:14px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;margin-bottom:26px}
+.franja a{color:#fff;font-size:13px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tab{text-decoration:none;padding:9px 16px;border-radius:22px;background:#fff;border:1px solid #e5e7eb;font-size:13px;font-weight:700;color:#374151}
+.tab.on{background:#111827;color:#fff;border-color:#111827}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:24px;margin-bottom:20px}
+.ch{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.ico{width:40px;height:40px;border-radius:12px;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:20px}
+.card h2{font-size:20px}
+.cd{color:#6b7280;font-size:13px;margin:0 0 18px 52px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g2{grid-template-columns:2fr 1fr}
+label{display:block;font-size:12px;font-weight:700;color:#374151;margin-bottom:6px}
+.in{width:100%;padding:11px 13px;border:1px solid #d1d5db;border-radius:10px;font-size:14px;background:#fff;color:#111827;min-height:42px}
+.hint{font-size:11px;color:#9ca3af;margin-top:5px}
+.flyer{display:flex;gap:14px;align-items:center}
+.flyer img{width:150px;height:68px;object-fit:cover;border-radius:10px}
+.estados{display:flex;gap:6px;flex-wrap:wrap}
+.est{padding:8px 12px;border-radius:20px;border:1px solid #d1d5db;font-size:12px;font-weight:700;color:#4b5563}
+.est.on{background:#ecfdf5;border-color:#10b981;color:#047857}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;color:#6b7280;letter-spacing:.6px;text-transform:uppercase;padding:0 10px 8px}
+td{padding:10px;border-top:1px solid #f0f1f4;vertical-align:middle}
+td .in{max-width:150px}
+.tipo{font-weight:700}.tipo small{display:block;font-weight:400;color:#9ca3af;font-size:11px;margin-top:2px}
+.bar{height:6px;background:#f0f1f4;border-radius:4px;overflow:hidden;width:140px;margin-bottom:5px}.bar i{display:block;height:100%;background:#111827}
+.vend{font-size:12px;color:#4b5563}
+.aviso{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 12px;font-size:12px;margin-top:14px}
+.sw{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;margin-bottom:18px}
+.tg{width:44px;height:24px;border-radius:14px;background:#10b981;position:relative}.tg:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.lista{margin-top:20px;border:1px solid #f0f1f4;border-radius:12px}
+.lh{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-size:13px;font-weight:700;border-bottom:1px solid #f0f1f4}
+.lh a{color:#b3872f;font-size:12px}
+.lr{display:flex;justify-content:space-between;padding:9px 14px;font-size:13px;border-bottom:1px solid #f7f7f9}
+.lr span:first-child{color:#9ca3af;width:34px}.lr b{flex:1;font-weight:400}
+.ok{color:#047857;font-weight:700;font-size:12px}.esp{color:#b45309;font-weight:700;font-size:12px}
+.corte{background:#f9fafb;font-size:11px;color:#6b7280;text-align:center;padding:6px}
+.pie{position:sticky;bottom:0;z-index:5;background:#fff;border-top:1px solid #e5e7eb}
+.pc{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.pc p{font-size:12px;color:#6b7280}
+.gold{padding:12px 26px;border-radius:24px;background:#d9ad55;border:0;font-weight:800;font-size:14px;color:#111827;white-space:nowrap}
+@media(max-width:700px){
+ .hc{flex-wrap:wrap;padding:12px 16px}.bs{display:none}.hu{width:100%;justify-content:space-between}.ui{margin-left:0}.btn-o{padding:7px 11px;font-size:11px}
+ main{padding:20px 16px 24px}h1{font-size:24px}
+ .grid,.g2{grid-template-columns:1fr}
+ .cd{margin-left:0}
+ .franja{flex-direction:column;align-items:flex-start}
+ table,tbody,tr,td{display:block;width:100%}thead{display:none}
+ tr{border-top:1px solid #f0f1f4;padding:12px 0;display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+ td{border:0;padding:0}td.tipo{grid-column:1/3}td.vt{grid-column:1/3}
+ td .in{max-width:none}.bar{width:100%}
+ .pc{flex-direction:column;align-items:stretch}.gold{width:100%}
+}
+
+input.in,select.in{font-family:inherit;outline:none}
+input.in:focus,select.in:focus{border-color:#d9ad55}
+.est{cursor:pointer;background:#fff}
+.tg{cursor:pointer;border:0;background:#d1d5db;transition:background .2s}.tg:after{left:3px;right:auto;transition:left .2s}
+.tg.on{background:#10b981}.tg.on:after{left:23px}
+.card{scroll-margin-top:16px}
+.estado-carga{padding:40px 0;text-align:center;color:#6b7280}
+.msg{font-size:13px;font-weight:700}.msg.ok{color:#047857}.msg.error{color:#b91c1c}
+.gold:disabled{opacity:.5}
+.campo-precio{position:relative}
+.flyer img.vacia{background:#111827}
+.lista-vacia{padding:14px;font-size:13px;color:#6b7280}
+td .in[readonly]{background:#f9fafb;color:#6b7280}
+</style>
+</head>
+<body>
+<header class="header"><div class="hc">
+ <a class="brand" href="panel.html" style="text-decoration:none;color:inherit"><div class="mark">MG</div><div><div class="bn">MG Eventos</div><div class="bs">Gestión de eventos</div></div></a>
+ <div class="hu"><button class="btn-o" type="button" onclick="location.href='panel.html'">Volver al panel</button><button class="btn-o" type="button" onclick="cerrarSesion()">Cerrar sesión</button><div class="ui"><div class="un" id="userName">Cargando...</div><div class="ur" id="userRole"></div></div></div>
+</div></header>
+<main>
+ <a class="volver" href="panel.html">← Volver al panel</a>
+ <div class="kick">CONFIGURACIÓN</div>
+ <h1>Configuración del evento</h1>
+ <p class="lead">Lo que cambies aquí se aplica de inmediato a Ventas, Reportes y el lector. Solo lo ve el SUPERADMIN.</p>
+ <div class="franja"><div>📍 Trabajando en <b id="franjaNombre">…</b><span id="franjaFecha"></span></div><a href="panel.html#zonaEventos">Cambiar de evento</a></div>
+ <div id="cargando" class="estado-carga">Cargando la configuración...</div>
+ <div id="contenido" style="display:none">
+ <div class="tabs"><a class="tab on" href="#secDatos">Datos del evento</a><a class="tab" href="#secEntradas">Entradas</a><a class="tab" href="#secTransporte">Transporte</a></div>
+
+ <section class="card" id="secDatos">
+  <div class="ch"><div class="ico">📅</div><h2>1. Datos del evento</h2></div>
+  <p class="cd">Lo que sale en la ficha del panel, en la entrada y en los mensajes.</p>
+  <div class="grid g2" style="margin-bottom:16px">
+   <div><label for="evNombre">Nombre del evento</label><input class="in" id="evNombre" maxlength="120"></div>
+   <div><label for="evFecha">Fecha</label><input class="in" id="evFecha" type="date"></div>
+  </div>
+  <div class="grid" style="margin-bottom:16px">
+   <div><label for="evHora">Hora</label><input class="in" id="evHora" maxlength="60" placeholder="8:00 a. m. a 5:00 p. m."></div>
+   <div><label for="evLugar">Lugar</label><input class="in" id="evLugar" maxlength="120"></div>
+   <div><label for="evDireccion">Dirección</label><input class="in" id="evDireccion" maxlength="160"></div>
+  </div>
+  <div class="grid g2">
+   <div><label>Flyer de la ficha</label><div class="flyer"><img id="evImagen" alt="Flyer del evento"><button class="btn-o" type="button" onclick="document.getElementById('archivoFlyer').click()">Cambiar imagen</button><input id="archivoFlyer" type="file" accept="image/jpeg,image/png,image/webp" style="display:none"></div><div class="hint" id="hintFlyer">JPG, PNG o WEBP de menos de 2 MB, horizontal.</div></div>
+   <div><label>Estado</label><div class="estados" id="evEstados"></div><div class="hint">Con «Terminado» se cierra la venta.</div></div>
+  </div>
+ </section>
+
+ <section class="card" id="secEntradas">
+  <div class="ch"><div class="ico">🎟️</div><h2>2. Entradas</h2></div>
+  <p class="cd">Cupo y precio de cada tipo. Las filas de la hoja ya no se reservan: cada venta toma la siguiente libre.</p>
+  <table><thead><tr><th>Tipo</th><th>Cupo</th><th>Precio</th><th>Vendidas</th></tr></thead><tbody>
+   <tr><td class="tipo">Presencial (General)<small>Con QR</small></td><td><input class="in" id="cupoGeneral" readonly title="Se calcula: aforo − cortesías"></td><td><input class="in" id="precioGeneral" inputmode="numeric" data-pesos></td><td class="vt"><div class="bar"><i id="barGeneral"></i></div><span class="vend" id="vendGeneral"></span></td></tr>
+   <tr><td class="tipo">Cortesía<small>Solo ADMIN y SUPERADMIN</small></td><td><input class="in" id="cupoCortesia" inputmode="numeric"></td><td><input class="in" value="Sin costo" readonly></td><td class="vt"><div class="bar"><i id="barCortesia"></i></div><span class="vend" id="vendCortesia"></span></td></tr>
+   <tr><td class="tipo">Virtual<small>Con código personal</small></td><td><input class="in" id="cupoVirtual" inputmode="numeric"></td><td><input class="in" id="precioVirtual" inputmode="numeric" data-pesos></td><td class="vt"><div class="bar"><i id="barVirtual"></i></div><span class="vend" id="vendVirtual"></span></td></tr>
+  </tbody></table>
+  <div class="grid" style="margin-top:20px">
+   <div><label for="aforoTotal">Aforo del lugar</label><input class="in" id="aforoTotal" inputmode="numeric"><div class="hint">Presencial + cortesías. El cupo General se calcula solo: aforo − cortesías.</div></div>
+   <div><label for="ventaAbre">Abre la venta</label><input class="in" id="ventaAbre" type="datetime-local"><div class="hint">Vacío = abierta desde ya.</div></div>
+   <div><label for="ventaCierra">Cierra la venta</label><input class="in" id="ventaCierra" type="datetime-local"><div class="hint">Vacío = hasta que cambies el estado.</div></div>
+  </div>
+  <div class="sw" style="margin-top:16px"><button class="tg" id="compraActiva" type="button" role="switch" aria-checked="false" aria-label="Compra en línea"></button> <span id="compraActivaTexto">Compra en línea apagada</span></div>
+  <div class="hint">Con la compra en línea prendida, la página del evento recibe pagos con Bold (PSE, Nequi, Botón Bancolombia y tarjeta del exterior) dentro de las fechas de venta.</div>
+  <div class="aviso" id="avisoCupos">⚠️ No se puede bajar un cupo por debajo de lo ya vendido.</div>
+ </section>
+
+ <section class="card" id="secTransporte">
+  <div class="ch"><div class="ico">🚌</div><h2>3. Transporte</h2></div>
+  <p class="cd">El comprador marca «Necesito transporte». Los puestos se dan por orden de inscripción.</p>
+  <div class="sw"><button class="tg" id="trActivo" type="button" role="switch" aria-checked="false" aria-label="Transporte activo"></button> <span id="trActivoTexto">Transporte activo para este evento</span></div>
+  <div class="grid">
+   <div><label for="trPuestos">Puestos disponibles</label><input class="in" id="trPuestos" inputmode="numeric"><div class="hint">Por ejemplo, 3 buses de 40 = 120.</div></div>
+   <div><label for="trSalida">Punto de salida</label><input class="in" id="trSalida" maxlength="160"></div>
+   <div><label for="trHora">Hora de salida</label><input class="in" id="trHora" maxlength="40" placeholder="6:45 a. m."></div>
+  </div>
+  <div class="lista">
+   <div class="lh"><span id="trResumen">Nadie ha pedido transporte todavía.</span><a href="#" id="trDescargar" onclick="descargarTransporte(event)">Descargar lista</a></div>
+   <div id="trLista"></div>
+  </div>
+ </section>
+ </div>
+</main>
+<div class="pie"><div class="pc"><p id="pieTexto">Cada cambio queda en Auditoria con quién lo hizo, el valor de antes y el de después.</p><button class="gold" id="btnGuardar" type="button" onclick="guardar()" disabled>Guardar cambios</button></div></div>
+
+<script src="config.js"></script>
+<script>
+const API_URL = CONFIG.SEGURIDAD_API_URL;
+const PUBLIC_URL = "https://mgeventos.co/index.html";
+const ESTADOS = ["Preparando", "En venta", "Agotado", "Terminado"];
+const MESES = ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sep.", "oct.", "nov.", "dic."];
+let original = null;
+let estadoElegido = "";
+let transporteActivo = false;
+let compraEnLinea = false;
+let archivoFlyer = null;
+
+function $(id) { return document.getElementById(id); }
+function token() { return sessionStorage.getItem("mg_eventos_token") || ""; }
+function miles(n) { return Number(n || 0).toLocaleString("es-CO"); }
+function pesos(n) { return "$" + miles(n); }
+function numero(texto) { return Number(String(texto || "").replace(/[^\d]/g, "")) || 0; }
+
+async function llamarAPI(datos) {
+  const eventoActual = sessionStorage.getItem("mg_eventos_evento") || "";
+  if (datos && !("evento" in datos) && eventoActual) datos.evento = eventoActual;
+  const r = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(datos)
+  });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const respuesta = await r.json();
+  if (respuesta && respuesta.eventoRechazado) {
+    sessionStorage.removeItem("mg_eventos_evento");
+    window.location.replace("panel.html");
+  }
+  return respuesta;
+}
+
+function cerrarSesion() {
+  const t = token();
+  ["mg_eventos_token", "mg_eventos_usuario", "mg_eventos_nombre", "mg_eventos_nombre_real", "mg_eventos_rol",
+    "mg_eventos_permisos", "mg_eventos_expira", "mg_eventos_evento", "mg_eventos_evento_nombre"]
+    .forEach(function (k) { sessionStorage.removeItem(k); });
+  window.location.replace(PUBLIC_URL);
+  if (t) {
+    fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ accion: "logout", token: t }), keepalive: true }).catch(function () {});
+  }
+}
+
+function pintarEstados() {
+  const caja = $("evEstados");
+  caja.textContent = "";
+  ESTADOS.forEach(function (e) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "est" + (e === estadoElegido ? " on" : "");
+    b.textContent = e;
+    b.addEventListener("click", function () { estadoElegido = e; pintarEstados(); marcarCambio(); });
+    caja.appendChild(b);
+  });
+}
+
+function pintarCompraEnLinea() {
+  $("compraActiva").classList.toggle("on", compraEnLinea);
+  $("compraActiva").setAttribute("aria-checked", compraEnLinea ? "true" : "false");
+  $("compraActivaTexto").textContent = compraEnLinea ? "Compra en línea prendida (Bold)" : "Compra en línea apagada";
+}
+function pintarTransporteActivo() {
+  $("trActivo").classList.toggle("on", transporteActivo);
+  $("trActivo").setAttribute("aria-checked", transporteActivo ? "true" : "false");
+  $("trActivoTexto").textContent = transporteActivo ? "Transporte activo para este evento" : "Transporte apagado para este evento";
+}
+
+function barra(idBar, idTexto, vendidas, cupo) {
+  $(idBar).style.width = (cupo ? Math.min(100, Math.round(vendidas / cupo * 100)) : 0) + "%";
+  $(idTexto).textContent = miles(vendidas) + " de " + miles(cupo) + " · quedan " + miles(Math.max(0, cupo - vendidas));
+}
+
+function recalcular() {
+  const v = original.vendidas;
+  const aforo = numero($("aforoTotal").value);
+  const cortesia = numero($("cupoCortesia").value);
+  const virtual = numero($("cupoVirtual").value);
+  $("cupoGeneral").value = miles(Math.max(0, aforo - cortesia));
+  barra("barGeneral", "vendGeneral", v.GENERAL, Math.max(0, aforo - cortesia));
+  barra("barCortesia", "vendCortesia", v["CORTESÍA"], cortesia);
+  barra("barVirtual", "vendVirtual", v.VIRTUAL, virtual);
+  $("avisoCupos").textContent = "⚠️ No se puede bajar un cupo por debajo de lo ya vendido: General " + miles(v.GENERAL) +
+    ", Cortesía " + miles(v["CORTESÍA"]) + " y Virtual " + miles(v.VIRTUAL) + ".";
+}
+
+function pintarLista(t) {
+  const caja = $("trLista");
+  caja.textContent = "";
+  $("trResumen").textContent = t.pidieron
+    ? "Pidieron transporte: " + miles(t.pidieron) + " · con puesto: " + miles(t.conPuesto) + " · en espera: " + miles(t.enEspera)
+    : "Nadie ha pedido transporte todavía.";
+  $("trDescargar").style.display = t.pidieron ? "" : "none";
+  function fila(p) {
+    const d = document.createElement("div");
+    d.className = "lr";
+    const n = document.createElement("span"); n.textContent = p.orden;
+    const b = document.createElement("b"); b.textContent = p.nombre + " · " + p.serial;
+    const e = document.createElement("span");
+    e.className = p.conPuesto ? "ok" : "esp";
+    e.textContent = p.conPuesto ? "Con puesto" : "En espera";
+    d.appendChild(n); d.appendChild(b); d.appendChild(e);
+    caja.appendChild(d);
+  }
+  (t.lista || []).forEach(fila);
+  if (t.enEsperaMuestra && t.enEsperaMuestra.length) {
+    const corte = document.createElement("div");
+    corte.className = "corte";
+    corte.textContent = "… puesto " + miles(t.conPuesto) + ": aquí se llenan los buses …";
+    caja.appendChild(corte);
+    t.enEsperaMuestra.forEach(fila);
+  }
+}
+
+function aFormulario(r) {
+  const e = r.evento, c = r.config;
+  $("franjaNombre").textContent = e.nombre;
+  $("franjaFecha").textContent = e.fecha ? " · " + Number(e.fecha.slice(8, 10)) + " " + MESES[Number(e.fecha.slice(5, 7)) - 1] : "";
+  $("evNombre").value = e.nombre || "";
+  $("evFecha").value = e.fecha || "";
+  $("evHora").value = e.hora || "";
+  $("evLugar").value = e.lugar || "";
+  $("evDireccion").value = e.direccion || "";
+  $("evImagen").src = e.imagen || "";
+  $("evImagen").classList.toggle("vacia", !e.imagen);
+  estadoElegido = e.estado || "En venta";
+  pintarEstados();
+  $("aforoTotal").value = miles(c.aforoTotal);
+  $("cupoCortesia").value = miles(c.cupoCortesia);
+  $("cupoVirtual").value = miles(c.cupoVirtual);
+  $("precioGeneral").value = pesos(c.precioGeneral);
+  $("precioVirtual").value = pesos(c.precioVirtual);
+  $("ventaAbre").value = c.ventaAbre || "";
+  $("ventaCierra").value = c.ventaCierra || "";
+  transporteActivo = !!c.transporteActivo;
+  pintarTransporteActivo();
+  compraEnLinea = !!c.compraEnLinea;
+  pintarCompraEnLinea();
+  $("trPuestos").value = miles(c.transportePuestos);
+  $("trSalida").value = c.transporteSalida || "";
+  $("trHora").value = c.transporteHora || "";
+  $("secTransporte").style.display = e.sinRangos ? "" : "none";
+  document.querySelector('a[href="#secTransporte"]').style.display = e.sinRangos ? "" : "none";
+  recalcular();
+  pintarLista(r.transporte || { pidieron: 0, lista: [] });
+  archivoFlyer = null;
+  $("hintFlyer").textContent = "JPG, PNG o WEBP de menos de 2 MB, horizontal.";
+}
+
+function cambios() {
+  const e = original.evento, c = original.config;
+  const ev = {}, cf = {};
+  function ponerEv(k, v) { if (String(v) !== String(e[k] || "")) ev[k] = v; }
+  function ponerCf(k, v) { if (String(v) !== String(c[k] == null ? "" : c[k])) cf[k] = v; }
+  ponerEv("nombre", $("evNombre").value.trim());
+  ponerEv("fecha", $("evFecha").value);
+  ponerEv("hora", $("evHora").value.trim());
+  ponerEv("lugar", $("evLugar").value.trim());
+  ponerEv("direccion", $("evDireccion").value.trim());
+  ponerEv("estado", estadoElegido);
+  ponerCf("aforoTotal", numero($("aforoTotal").value));
+  ponerCf("cupoCortesia", numero($("cupoCortesia").value));
+  ponerCf("cupoVirtual", numero($("cupoVirtual").value));
+  ponerCf("precioGeneral", numero($("precioGeneral").value));
+  ponerCf("precioVirtual", numero($("precioVirtual").value));
+  ponerCf("ventaAbre", $("ventaAbre").value);
+  ponerCf("ventaCierra", $("ventaCierra").value);
+  if (transporteActivo !== !!c.transporteActivo) cf.transporteActivo = transporteActivo;
+  if (compraEnLinea !== !!c.compraEnLinea) cf.compraEnLinea = compraEnLinea;
+  ponerCf("transportePuestos", numero($("trPuestos").value));
+  ponerCf("transporteSalida", $("trSalida").value.trim());
+  ponerCf("transporteHora", $("trHora").value.trim());
+  return { evento: ev, config: cf };
+}
+
+function hayCambios() {
+  if (!original) return false;
+  const c = cambios();
+  return !!archivoFlyer || Object.keys(c.evento).length > 0 || Object.keys(c.config).length > 0;
+}
+
+function marcarCambio() {
+  recalcular();
+  const hay = hayCambios();
+  $("btnGuardar").disabled = !hay;
+  $("pieTexto").className = "";
+  $("pieTexto").textContent = hay ? "Tienes cambios sin guardar." : "Cada cambio queda en Auditoria con quién lo hizo, el valor de antes y el de después.";
+}
+
+async function cargar() {
+  $("cargando").style.display = "";
+  $("contenido").style.display = "none";
+  try {
+    const r = await llamarAPI({ accion: "evento_config", token: token() });
+    if (!r || !r.ok) {
+      $("cargando").textContent = (r && r.mensaje) || "No se pudo cargar la configuración.";
+      return;
+    }
+    original = r;
+    aFormulario(r);
+    $("cargando").style.display = "none";
+    $("contenido").style.display = "";
+    marcarCambio();
+  } catch (error) {
+    $("cargando").textContent = "Error de conexión al cargar la configuración.";
+  }
+}
+
+async function guardar() {
+  const c = cambios();
+  const boton = $("btnGuardar");
+  boton.disabled = true;
+  $("pieTexto").className = "msg";
+  $("pieTexto").textContent = "Guardando...";
+  try {
+    const datos = { accion: "evento_config_guardar", token: token(), cambios: c };
+    if (archivoFlyer) datos.imagenArchivo = archivoFlyer;
+    const r = await llamarAPI(datos);
+    if (!r || !r.ok) {
+      $("pieTexto").className = "msg error";
+      $("pieTexto").textContent = (r && r.mensaje) || "No se pudo guardar.";
+      boton.disabled = false;
+      return;
+    }
+    if (c.evento.nombre) sessionStorage.setItem("mg_eventos_evento_nombre", c.evento.nombre);
+    await cargar();
+    $("pieTexto").className = "msg ok";
+    $("pieTexto").textContent = "✓ " + (r.mensaje || "Cambios guardados.");
+  } catch (error) {
+    $("pieTexto").className = "msg error";
+    $("pieTexto").textContent = "Error de conexión: no se guardó. Vuelve a intentar.";
+    boton.disabled = false;
+  }
+}
+
+async function descargarTransporte(evento) {
+  evento.preventDefault();
+  try {
+    const r = await llamarAPI({ accion: "evento_transporte_lista", token: token() });
+    if (!r || !r.ok) { alert((r && r.mensaje) || "No se pudo descargar la lista."); return; }
+    const filas = [["Orden", "Serial", "Nombre", "Teléfono", "Tipo", "Lo pidió", "Estado"]];
+    r.transporte.lista.forEach(function (p) {
+      filas.push([p.orden, p.serial, p.nombre, p.telefono, p.tipo, p.marcado, p.conPuesto ? "Con puesto" : "En espera"]);
+    });
+    const csv = "\ufeff" + filas.map(function (f) {
+      return f.map(function (v) {
+        let t = String(v == null ? "" : v);
+        if (/^[=+\-@]/.test(t)) t = "'" + t;
+        return '"' + t.replace(/"/g, '""') + '"';
+      }).join(";");
+    }).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = "transporte-" + (original.evento.id || "evento").toLowerCase() + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  } catch (error) {
+    alert("Error de conexión al descargar la lista.");
+  }
+}
+
+$("archivoFlyer").addEventListener("change", function () {
+  const f = this.files && this.files[0];
+  if (!f) return;
+  if (f.size > 2 * 1024 * 1024) { $("hintFlyer").textContent = "La imagen pesa más de 2 MB."; this.value = ""; return; }
+  const lector = new FileReader();
+  lector.onload = function () {
+    const texto = String(lector.result);
+    archivoFlyer = { base64: texto.split(",")[1], mimeType: f.type, nombre: f.name };
+    $("evImagen").src = texto;
+    $("hintFlyer").textContent = "Imagen nueva lista: se sube al guardar.";
+    marcarCambio();
+  };
+  lector.readAsDataURL(f);
+});
+$("compraActiva").addEventListener("click", function () { compraEnLinea = !compraEnLinea; pintarCompraEnLinea(); marcarCambio(); });
+$("trActivo").addEventListener("click", function () { transporteActivo = !transporteActivo; pintarTransporteActivo(); marcarCambio(); });
+document.querySelectorAll("#contenido input").forEach(function (i) {
+  i.addEventListener("input", marcarCambio);
+  i.addEventListener("change", marcarCambio);
+});
+document.querySelectorAll("[data-pesos]").forEach(function (i) {
+  i.addEventListener("blur", function () { i.value = pesos(numero(i.value)); });
+});
+["aforoTotal", "cupoCortesia", "cupoVirtual", "trPuestos"].forEach(function (id) {
+  $(id).addEventListener("blur", function () { $(id).value = miles(numero($(id).value)); });
+});
+document.querySelectorAll(".tabs .tab").forEach(function (t) {
+  t.addEventListener("click", function () {
+    document.querySelectorAll(".tabs .tab").forEach(function (o) { o.classList.toggle("on", o === t); });
+  });
+});
+window.addEventListener("beforeunload", function (e) {
+  if (hayCambios()) { e.preventDefault(); e.returnValue = ""; }
+});
+
+(function iniciar() {
+  if (!token()) { window.location.replace(PUBLIC_URL); return; }
+  const rol = sessionStorage.getItem("mg_eventos_rol") || "";
+  $("userName").textContent = sessionStorage.getItem("mg_eventos_nombre_real") || sessionStorage.getItem("mg_eventos_nombre") || "";
+  $("userRole").textContent = rol;
+  if (rol !== "SUPERADMIN") { window.location.replace("panel.html"); return; }
+  if (!sessionStorage.getItem("mg_eventos_evento")) { window.location.replace("panel.html#zonaEventos"); return; }
+  $("franjaNombre").textContent = sessionStorage.getItem("mg_eventos_evento_nombre") || "…";
+  cargar();
+})();
+</script>
+</body>
+</html>
