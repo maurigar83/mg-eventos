@@ -5,8 +5,7 @@ window.MG_PAGOS = {
   evento: "FDA-2026",
   nombreEvento: "Retiro Espiritual de Fin de Año",
   // Llave de sitio de Cloudflare Turnstile («no soy un robot», SEG-P4). Es
-  // pública (va en la página); la llave secreta solo va en el Worker. Por
-  // ahora es la llave de prueba de Cloudflare, que siempre pasa: cambiarla
-  // por la del widget real.
-  turnstile: "1x00000000000000000000AA"
+  // pública (va en la página); la llave secreta solo va en el Worker
+  // (TURNSTILE_SECRETO). Widget con mgeventos.co y mg-eventos-pruebas.pages.dev.
+  turnstile: "0x4AAAAAAGcENOeJl3Ma5NRZ"
 };
