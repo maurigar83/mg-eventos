@@ -334,6 +334,7 @@
         }
 
         .info-button:hover { background: var(--morado-hover); transform: translateY(-2px); }
+        .info-button:disabled { background: #d9d3e2; border-color: #c9c1d6; color: #6b6378; cursor: not-allowed; transform: none; }
 
         /* Carrusel de celular (oculto en escritorio) */
         .mobile-stage { display: none; }
@@ -631,7 +632,8 @@
                         </a>
                     </div>
 
-                    <button type="button" class="info-button" onclick="openModal()">MÁS INFORMACIÓN AQUÍ</button>
+                    <!-- El retiro ya se realizó (28/11/2026): botón bloqueado, pedido de Mauricio del 02/12/2026 -->
+                    <button type="button" class="info-button" disabled>EVENTO FINALIZADO</button>
                 </div>
             </div>
         </section>
