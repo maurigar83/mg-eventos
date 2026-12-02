@@ -65,6 +65,7 @@
       todos(".js-precio").forEach(function (el) { texto(el, pesos(r.precio)); });
       texto($("maximo"), String(r.maximo || 10));
       if (r.agotado) return cerrarVenta("Los cupos se agotaron.");
+      if (!r.abierta && r.abre) return avisoApertura(r);
       if (!r.abierta) return cerrarVenta(r.motivo || "La inscripción en línea no está abierta.");
       todos(".js-inscribirme").forEach(function (b) { b.disabled = false; });
       pintarAsistentes();
@@ -78,6 +79,28 @@
     var aviso = $("avisoCerrada");
     texto(aviso, motivo);
     aviso.classList.remove("oculto");
+  }
+
+  // Aún no abre (fila "Venta abre" de la Configuración del evento): aviso
+  // azul con la fecha, no el recuadro rojo de error, y el botón dice cuándo.
+  function avisoApertura(r) {
+    var dia = String(r.abreTexto || "").replace(/ (a las|al) .*$/, "");
+    todos(".js-inscribirme").forEach(function (b) {
+      b.disabled = true;
+      if (dia) texto(b, "Abre el " + dia);
+    });
+    var aviso = $("avisoCerrada");
+    aviso.textContent = "";
+    aviso.className = "cerrada abre";
+    aviso.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>');
+    var caja = document.createElement("div");
+    var b = document.createElement("b");
+    b.textContent = r.motivo;
+    var span = document.createElement("span");
+    span.textContent = "Vuelve a esta página a esa hora. Los cupos se asignan por orden de inscripción.";
+    caja.appendChild(b);
+    caja.appendChild(span);
+    aviso.appendChild(caja);
   }
 
   /* ---------------- Formulario ---------------- */

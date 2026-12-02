@@ -299,3 +299,9 @@ select.input{appearance:auto}
   #p-listo .ayuda{font-size:13px;margin:8px 0 2px}
   #p-listo .nota{font-size:12px}
 }
+
+/* Aviso de apertura («Las inscripciones abren el…»): informativo, no error */
+.cerrada.abre{background:#F3F6FC;border-color:#C9D3EA;color:var(--azul,#2D3C71);display:flex;gap:12px;align-items:center;text-align:left}
+.cerrada.abre svg{flex:0 0 30px;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cerrada.abre b{display:block;font-size:15px}
+.cerrada.abre span{display:block;margin-top:3px;font-weight:500;font-size:13px;color:#4a5578}
