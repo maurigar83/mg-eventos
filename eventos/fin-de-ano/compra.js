@@ -414,9 +414,13 @@
     var n = (r.entradas || []).length || r.cantidad || 1;
     texto($("listoTitulo"), n === 1 ? "¡Listo! Ya estás inscrito" : "¡Listo! Ya están inscritos");
     texto($("listoTexto"), (r.nombre ? r.nombre + ", " : "") + "gracias por tu donación de " + pesos(r.monto) + ". " +
-      (r.estado === "ENVIADA" ? "Ya te enviamos " + (n === 1 ? "la entrada" : "las " + n + " entradas") + "." : "En unos minutos te llegan " + (n === 1 ? "la entrada" : "las " + n + " entradas") + "."));
+      (r.estado === "ENVIADA" ? "Ya te enviamos " + (n === 1 ? "la entrada" : "las " + n + " entradas") + "." : (n === 1 ? "En unos minutos te llega la entrada" : "En unos minutos te llegan las " + n + " entradas") + "."));
     var lista = $("listaEntradas");
     lista.textContent = "";
+    /* Desde 4 entradas: dos columnas compactas (nombre y «serial · Bus N»). */
+    var varias = (r.entradas || []).length >= 4;
+    lista.className = varias ? "varias" : "";
+    texto($("tituloEntradas"), varias ? "TUS " + r.entradas.length + " ENTRADAS" : "TUS ENTRADAS");
     (r.entradas || []).forEach(function (e) {
       var fila = document.createElement("div");
       fila.className = "entrada";
@@ -424,12 +428,18 @@
       var b = document.createElement("b");
       b.textContent = e.nombre;
       var s = document.createElement("small");
-      s.textContent = "Entrada " + e.serial;
+      var t = String(e.transporte || "");
+      s.textContent = varias ? e.serial : "Entrada " + e.serial;
+      if (varias && /^Bus: puesto/.test(t)) {
+        var bus = document.createElement("span");
+        bus.className = "bus";
+        bus.textContent = " · Bus " + t.replace(/^Bus: puesto\s*/, "");
+        s.appendChild(bus);
+      }
       izq.appendChild(b);
       izq.appendChild(s);
       fila.appendChild(izq);
       var pill = document.createElement("span");
-      var t = String(e.transporte || "");
       pill.className = "pill " + (/^Bus: puesto/.test(t) ? "bus" : "no");
       pill.textContent = t;
       if (t && (hayTransporte() || t !== "Sin transporte")) fila.appendChild(pill);

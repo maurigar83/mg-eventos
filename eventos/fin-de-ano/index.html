@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/mg-header.css">
-<link rel="stylesheet" href="compra.css?v=15">
+<link rel="stylesheet" href="compra.css?v=16">
 </head>
 <body>
 <header class="mg-header">
@@ -165,26 +165,32 @@
     <div class="icono ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h1 id="listoTitulo">¡Listo! Ya están inscritos</h1>
     <p class="lead" id="listoTexto"></p>
-    <div class="refbox">
-      <h3>TU NÚMERO DE REFERENCIA</h3>
-      <div class="num"><code class="js-orden" id="refListo"></code><button type="button" class="copiar" id="copiarRef">Copiar</button></div>
-      <p>Guárdalo o toma una captura de esta pantalla. Te lo pedimos si necesitas ayuda.</p>
-    </div>
-    <div class="ficha">
-      <h3>TUS ENTRADAS</h3>
-      <div id="listaEntradas"></div>
-    </div>
-    <div class="ficha" id="fichaEnvio">
-      <h3>ENVIADAS A</h3>
-      <div class="envios">
-        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="envioTel"></span></div>
-        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="envioCorreo"></span></div>
+    <div class="final-cols">
+      <div>
+        <div class="refbox">
+          <h3>TU NÚMERO DE REFERENCIA</h3>
+          <div class="num"><code class="js-orden" id="refListo"></code><button type="button" class="copiar" id="copiarRef">Copiar</button></div>
+          <p>Guárdalo o toma una captura de esta pantalla. Te lo pedimos si necesitas ayuda.</p>
+        </div>
+        <div class="ficha">
+          <h3 id="tituloEntradas">TUS ENTRADAS</h3>
+          <div id="listaEntradas"></div>
+        </div>
       </div>
-      <p class="descargar"><b>Descarga hoy tu entrada y guárdala en tu celular.</b> Si no abres el PDF de WhatsApp, a las pocas semanas ya no se puede descargar. Igual te la volvemos a enviar unos días antes del retiro.</p>
-    </div>
-    <div class="botones">
-      <a class="boton wa" id="invitarWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>Invitar a alguien por WhatsApp</a>
-      <a class="boton sec" href="./">Inscribir a más personas</a>
+      <div>
+        <div class="ficha" id="fichaEnvio">
+          <h3>ENVIADAS A</h3>
+          <div class="envios">
+            <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="envioTel"></span></div>
+            <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="envioCorreo"></span></div>
+          </div>
+          <p class="descargar"><b>Descarga hoy tu entrada y guárdala en tu celular.</b> Igual te la reenviamos días antes del retiro.</p>
+        </div>
+        <div class="botones">
+          <a class="boton wa" id="invitarWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>Invitar a alguien por WhatsApp</a>
+          <a class="boton sec" href="./">Inscribir a más personas</a>
+        </div>
+      </div>
     </div>
     <p class="ayuda">¿No te llegó en 10 minutos? <a id="ayudaWa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> con tu referencia.</p>
     <p class="nota">Cada entrada trae un QR personal. Preséntalo al ingresar con tu documento de identidad y no lo compartas.</p>
@@ -224,6 +230,6 @@
 <script src="config-pagos.js?v=3"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script src="../../assets/mg-header.js"></script>
-<script src="compra.js?v=9"></script>
+<script src="compra.js?v=10"></script>
 </body>
 </html>
