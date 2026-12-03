@@ -64,6 +64,11 @@
       info = r;
       todos(".js-precio").forEach(function (el) { texto(el, pesos(r.precio)); });
       texto($("maximo"), String(r.maximo || 10));
+      // TRA-2: hora y punto de salida del bus salen de la Configuración
+      // del evento (una sola fila); el HTML trae los de hoy por si falla.
+      var tr = r.transporte || {};
+      if (tr.hora) todos(".js-bus-hora").forEach(function (el) { texto(el, String(tr.hora).trim()); });
+      if (tr.salida) todos(".js-bus-salida").forEach(function (el) { texto(el, tr.salida); });
       if (r.agotado) return cerrarVenta("Los cupos se agotaron.");
       if (!r.abierta && r.abre) return avisoApertura(r);
       if (!r.abierta) return cerrarVenta(r.motivo || "La inscripción en línea no está abierta.");
