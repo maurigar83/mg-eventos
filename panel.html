@@ -627,6 +627,32 @@ body {
 .eventos-cargando{font-size:13px;color:#6b7280;margin-bottom:30px}
 .trabajando.oculto,.eventos-zona.oculto{display:none}
 @media (max-width:700px){.trabajando{flex-wrap:wrap}.trabajando a{margin-left:0}}
+/* PAN-1 (02/12/2026): primero las fichas de los eventos; al tocar una se abre
+   el panel de ese evento (módulos). Pedido de Mauricio. */
+.oculto{display:none !important}
+.eventos-ayuda{font-size:14px;color:#6b7280;margin:-6px 0 16px}
+.evento.esqueleto{cursor:default;box-shadow:none}
+.evento.esqueleto .evento-img{background:#eceff3}
+.evento.esqueleto .linea{height:12px;border-radius:6px;background:#eceff3}
+.evento.esqueleto .linea.corta{width:55%}
+.evento.esqueleto .evento-img,.evento.esqueleto .linea{animation:pulso 1.4s ease-in-out infinite}
+@keyframes pulso{50%{opacity:.5}}
+.volver{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0;margin-bottom:12px;font:700 14px Arial,Helvetica,sans-serif;color:#b58b3b;cursor:pointer}
+.volver:hover{text-decoration:underline}
+.cabeza-evento{display:flex;align-items:center;gap:18px;background:#111827;color:#fff;border-radius:16px;padding:14px;margin-bottom:26px}
+.cabeza-img{width:150px;height:84px;flex:0 0 auto;border-radius:10px;background:#1f2937 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#d9ad55;font-weight:800;font-size:20px}
+.cabeza-texto{flex:1;min-width:0}
+.cabeza-estado{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#ecfdf5;color:#047857;margin-bottom:6px}
+.cabeza-estado.fin{background:#374151;color:#d1d5db}
+.cabeza-texto h1{font-size:24px;line-height:1.2}
+.cabeza-meta{font-size:14px;color:#d1d5db;margin-top:4px}
+.cabeza-cifras{font-size:13px;color:#d9ad55;margin-top:6px;font-weight:700}
+@media (max-width:700px){
+  .cabeza-evento{flex-direction:column;align-items:stretch;gap:12px;padding:12px}
+  .cabeza-img{width:100%;height:110px}
+  .cabeza-img.sin-img{display:none}
+  .cabeza-texto h1{font-size:20px}
+}
 </style>
 </head>
 <body>
@@ -650,18 +676,31 @@ body {
   </div>
 </header>
 <main class="main">
-  <section class="welcome">
+  <section class="welcome" id="bienvenida">
     <div class="welcome-label">Panel de gestión</div>
     <h1>Bienvenido, <span id="welcomeName">Cargando...</span></h1>
     <p>Desde este panel puedes acceder a las herramientas disponibles según los permisos de tu usuario.</p>
   </section>
   <section class="eventos-zona" id="zonaEventos">
     <div class="eventos-titulo"><h2 class="section-title" style="margin:0">Tus eventos</h2></div>
-    <div class="eventos" id="listaEventos"><div class="eventos-cargando">Cargando eventos...</div></div>
+    <p class="eventos-ayuda" id="eventosAyuda">Escoge el evento con el que vas a trabajar.</p>
+    <div class="eventos" id="listaEventos" aria-busy="true">
+      <article class="evento esqueleto" aria-hidden="true"><div class="evento-img"></div><div class="evento-body"><div class="linea"></div><div class="linea corta"></div></div></article>
+      <article class="evento esqueleto" aria-hidden="true"><div class="evento-img"></div><div class="evento-body"><div class="linea"></div><div class="linea corta"></div></div></article>
+    </div>
   </section>
-  <section>
+  <section class="oculto" id="zonaModulos">
+    <button class="volver" type="button" onclick="verEventos()">← Mis eventos</button>
+    <div class="cabeza-evento" id="cabezaEvento">
+      <div class="cabeza-img" id="cabezaImg"></div>
+      <div class="cabeza-texto">
+        <span class="cabeza-estado" id="cabezaEstado"></span>
+        <h1 id="cabezaNombre"></h1>
+        <div class="cabeza-meta" id="cabezaMeta"></div>
+        <div class="cabeza-cifras" id="cabezaCifras"></div>
+      </div>
+    </div>
     <h2 class="section-title">Módulos de este evento</h2>
-    <div class="trabajando oculto" id="franjaEvento">📍 <span>Trabajando en <b id="franjaNombre"></b><span id="franjaFecha"></span></span><a href="#zonaEventos" onclick="cambiarDeEvento(event)">Cambiar de evento</a></div>
     <div class="modules">
       <article class="module enabled" data-permission="LEER_QR" onclick="abrirModulo('LEER_QR')">
         <div class="module-main">
@@ -1141,21 +1180,81 @@ function miles(n) {
   return Number(n || 0).toLocaleString("es-CO");
 }
 
-function elegirEvento(id, sinDesplazar) {
+// PAN-1 (02/12/2026, pedido de Mauricio): el panel tiene dos vistas. Primero
+// "Tus eventos" (solo las fichas) y, al tocar una, el panel de ese evento con
+// sus módulos. Los módulos no se muestran mientras cargan los eventos ni antes
+// de escoger uno. Si en esta pestaña ya se escogió un evento (al volver de
+// Reportes, Ventas, etc.), se abre directo su panel.
+let entroConHistorial = false;
+
+function elegirEvento(id) {
   const evento = listaEventos.find((e) => e.id === id);
   if (!evento) return;
   sessionStorage.setItem("mg_eventos_evento", evento.id);
   sessionStorage.setItem("mg_eventos_evento_nombre", evento.nombre);
-  pintarEventos();
-  if (!sinDesplazar) {
-    document.getElementById("franjaEvento").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  mostrarPanelEvento();
+  history.pushState({ vista: "panel" }, "", "#evento");
+  entroConHistorial = true;
 }
 
-function cambiarDeEvento(evento) {
-  evento.preventDefault();
-  document.getElementById("zonaEventos").scrollIntoView({ behavior: "smooth", block: "start" });
+function verEventos() {
+  if (entroConHistorial) {
+    history.back();
+    return;
+  }
+  mostrarEventos();
+  history.replaceState(null, "", location.pathname + location.search);
 }
+
+function mostrarEventos() {
+  entroConHistorial = false;
+  pintarEventos();
+  document.getElementById("bienvenida").classList.remove("oculto");
+  document.getElementById("zonaEventos").classList.remove("oculto");
+  document.getElementById("zonaModulos").classList.add("oculto");
+  window.scrollTo(0, 0);
+}
+
+function mostrarPanelEvento() {
+  const elegido = listaEventos.find((e) => e.id === eventoGuardado());
+  const cabeza = document.getElementById("cabezaEvento");
+  cabeza.classList.toggle("oculto", !elegido);
+  if (elegido) {
+    const img = document.getElementById("cabezaImg");
+    img.textContent = elegido.imagen ? "" : "MG";
+    img.classList.toggle("sin-img", !elegido.imagen);
+    img.style.backgroundImage = elegido.imagen ? "url(" + JSON.stringify(String(elegido.imagen)) + ")" : "";
+    const estado = document.getElementById("cabezaEstado");
+    estado.textContent = elegido.estado || "";
+    estado.className = "cabeza-estado" + (elegido.estado === "En venta" ? "" : " fin");
+    estado.classList.toggle("oculto", !elegido.estado);
+    document.getElementById("cabezaNombre").textContent = elegido.nombre;
+    document.getElementById("cabezaMeta").textContent = [fechaEvento(elegido.fecha), elegido.lugar].filter(Boolean).join(" · ");
+    const c = elegido.cifras;
+    let cifras = "";
+    if (c && c.aforo) {
+      cifras = miles(c.presenciales) + " de " + miles(c.aforo) + " presenciales";
+      if (c.cupoVirtual) cifras += " · " + miles(c.virtuales) + " virtuales";
+    }
+    document.getElementById("cabezaCifras").textContent = cifras;
+  }
+  // Sin eventos en la lista (o un usuario sin evento), no hay a dónde volver.
+  document.querySelector("#zonaModulos .volver").classList.toggle("oculto", !listaEventos.length);
+  document.getElementById("bienvenida").classList.add("oculto");
+  document.getElementById("zonaEventos").classList.add("oculto");
+  document.getElementById("zonaModulos").classList.remove("oculto");
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener("popstate", (ev) => {
+  if (!listaEventos.length) return;
+  if (ev.state && ev.state.vista === "panel" && eventoGuardado()) {
+    mostrarPanelEvento();
+    entroConHistorial = true;
+  } else {
+    mostrarEventos();
+  }
+});
 
 function crearEventoAviso() {
   document.getElementById("modalTitle").textContent = "Crear evento";
@@ -1218,7 +1317,7 @@ function pintarEventos() {
     }
     const boton = document.createElement("div");
     boton.className = "evento-btn";
-    boton.textContent = e.id === actual ? "✓ Trabajando en este evento" : "Entrar →";
+    boton.textContent = e.id === actual ? "Seguir con este evento →" : "Entrar →";
     cuerpo.appendChild(boton);
     ficha.appendChild(cuerpo);
     contenedor.appendChild(ficha);
@@ -1230,16 +1329,7 @@ function pintarEventos() {
     nuevo.addEventListener("click", crearEventoAviso);
     contenedor.appendChild(nuevo);
   }
-  const elegido = listaEventos.find((e) => e.id === actual);
-  const franja = document.getElementById("franjaEvento");
-  franja.classList.toggle("oculto", !elegido);
-  if (elegido) {
-    document.getElementById("franjaNombre").textContent = elegido.nombre;
-    document.getElementById("franjaFecha").textContent = elegido.fecha ? " · " + fechaEvento(elegido.fecha, true) : "";
-  }
-  document.querySelectorAll(".module").forEach((m) => {
-    m.style.opacity = elegido ? "" : "0.55";
-  });
+  contenedor.removeAttribute("aria-busy");
 }
 
 async function cargarEventos() {
@@ -1251,19 +1341,19 @@ async function cargarEventos() {
     }
     listaEventos = r.eventos;
     const guardado = eventoGuardado();
-    if (!listaEventos.some((e) => e.id === guardado)) {
-      // Primero el que está en venta; si no, el predeterminado; si no, el primero.
-      const enVenta = listaEventos.filter((e) => e.estado === "En venta");
-      const elegido = enVenta.length === 1 ? enVenta[0]
-        : listaEventos.find((e) => e.predeterminado) || listaEventos[0];
-      if (elegido) {
-        sessionStorage.setItem("mg_eventos_evento", elegido.id);
-        sessionStorage.setItem("mg_eventos_evento_nombre", elegido.nombre);
-      } else {
-        sessionStorage.removeItem("mg_eventos_evento");
-      }
+    if (guardado && !listaEventos.some((e) => e.id === guardado)) {
+      sessionStorage.removeItem("mg_eventos_evento");
+      sessionStorage.removeItem("mg_eventos_evento_nombre");
     }
-    pintarEventos();
+    if (!listaEventos.length || (eventoGuardado() && location.hash !== "#zonaEventos")) {
+      // Sin eventos: se muestran los módulos como antes. Con evento ya escogido
+      // en esta pestaña (al volver de un módulo con «Volver al panel»): directo
+      // a su panel. «Cambiar de evento» llega con #zonaEventos: a las fichas.
+      mostrarPanelEvento();
+      history.replaceState({ vista: "panel" }, "", "#evento");
+    } else {
+      mostrarEventos();
+    }
   } catch (error) {
     document.getElementById("listaEventos").textContent = "No se pudieron cargar los eventos. Revisa la conexión.";
   }

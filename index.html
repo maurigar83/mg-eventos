@@ -677,6 +677,9 @@ sessionStorage.setItem("mg_eventos_nombre", data.nombre);
 sessionStorage.setItem("mg_eventos_rol", data.rol);
 sessionStorage.setItem("mg_eventos_permisos", JSON.stringify(data.permisos || []));
 sessionStorage.setItem("mg_eventos_expira", data.expira);
+// PAN-1: cada inicio de sesión empieza en las fichas de los eventos.
+sessionStorage.removeItem("mg_eventos_evento");
+sessionStorage.removeItem("mg_eventos_evento_nombre");
 window.location.href = "panel.html";
 } catch (error) {
 loginMessage.textContent = "No fue posible conectar con el sistema de seguridad. Intenta nuevamente.";
