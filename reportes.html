@@ -1230,6 +1230,11 @@ body {
   .alm-sel select{width:100%;min-width:0}
   .alm-fila{align-items:flex-start}
 }
+/* ROL-C1: usuario de solo consulta */
+body.solo-consulta #botonReenviarCorreo,
+body.solo-consulta #botonReenviarWhatsApp,
+body.solo-consulta #almAbrir,
+body.solo-consulta .alm-anular { display: none !important; }
 </style>
 </head>
 <body>
@@ -1637,12 +1642,20 @@ async function validarSesion() {
     }
 
     mostrarUsuario(obtenerNombreReal() || resultado.usuario, resultado.rol);
+    aplicarSoloConsulta(resultado.rol);
     cargarResumen();
   } catch (error) {
     console.warn("No fue posible validar la sesión en este momento:", error);
     cargarResumen();
   }
 }
+
+// ROL-C1: el rol CONSULTA ve todo pero no cambia nada; se esconden los
+// botones de reenviar y de almuerzo (el servidor también los rechaza).
+function aplicarSoloConsulta(rol) {
+  document.body.classList.toggle("solo-consulta", String(rol || "").toUpperCase() === "CONSULTA");
+}
+aplicarSoloConsulta(sessionStorage.getItem("mg_eventos_rol"));
 
 async function cargarResumen() {
   const token = obtenerToken();
