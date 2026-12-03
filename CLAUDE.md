@@ -69,7 +69,13 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
 - `configuracion.html`: datos, cupos, precios, fechas de venta, transporte e
   interruptor de compra en línea de cada evento (solo SUPERADMIN).
   `panel.html` muestra una ficha por evento y `reportes.html` y
-  `usuarios.html` mandan el evento escogido.
+  `usuarios.html` mandan el evento escogido. `panel.html` tiene dos vistas:
+  primero «Tus eventos» (solo las fichas) y, al tocar una, el panel de ese
+  evento con sus módulos (`#evento`; «← Mis eventos» vuelve). «Volver al
+  panel» abre los módulos del evento ya escogido; `panel.html#zonaEventos`
+  («Cambiar de evento») abre las fichas; el login de `index.html` olvida el
+  evento. El Resumen de `reportes.html` pinta el bloque de virtuales, de
+  transporte (bus) y de almuerzos solo si el evento los tiene.
 - `adviento/almuerzo/`: destino del botón "Pedir mi almuerzo" de la plantilla
   de WhatsApp (Meta no acepta enlaces wa.me en los botones). La página
   redirige al chat de quien toma los pedidos. No cambiar la URL mientras la

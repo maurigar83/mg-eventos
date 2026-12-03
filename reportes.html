@@ -1225,6 +1225,14 @@ body {
 .vir-barra{height:8px;border-radius:999px;background:#ebe4f4;overflow:hidden;margin:12px 0 4px}
 .vir-barra i{display:block;height:100%;background:#7c5aa6;border-radius:999px}
 .vir-resumen .alm-plato{border-color:#e6dcf2}
+/* REP-E1 (02/12/2026): transporte (bus) en el Resumen de los eventos que lo tienen */
+.bus-resumen{margin-top:0;border-color:#cfe3d8;background:#f5faf7}
+.bus-resumen h3{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.bus-chip{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#166534;background:#dcf2e4;border-radius:999px;padding:3px 9px}
+.bus-barra{height:8px;border-radius:999px;background:#e1efe6;overflow:hidden;margin:12px 0 4px}
+.bus-barra i{display:block;height:100%;background:#2f8a57;border-radius:999px}
+.bus-resumen .alm-plato{border-color:#d5e8dc}
+.bus-aviso{margin-top:10px;font-size:13px;color:#92400e;background:#fef3c7;border-radius:10px;padding:8px 12px}
 @media (max-width: 600px){
   .alm-sel{flex-direction:column;align-items:stretch;gap:6px}
   .alm-sel select{width:100%;min-width:0}
@@ -1303,6 +1311,14 @@ body.solo-consulta .alm-anular { display: none !important; }
     <div id="virResumenTexto" class="alm-sub"></div>
     <div class="vir-barra"><i id="virResumenBarra"></i></div>
     <div class="alm-platos" id="virResumenCifras"></div>
+  </section>
+
+  <section class="panel-card alm-resumen bus-resumen" id="busResumen" hidden>
+    <h3>Transporte <span class="bus-chip" id="busChip">Bus</span></h3>
+    <div id="busResumenTexto" class="alm-sub"></div>
+    <div class="bus-barra"><i id="busResumenBarra"></i></div>
+    <div class="alm-platos" id="busResumenCifras"></div>
+    <div class="bus-aviso" id="busAviso" hidden></div>
   </section>
 
   <section class="panel-card alm-resumen" id="almResumen" hidden>
@@ -1690,11 +1706,13 @@ async function cargarResumen() {
 
     document.getElementById("statIngresos").textContent = formatearMoneda(resultado.ingresos);
     if (resultado.ingresosGeneral !== undefined) {
+      // REP-E1: la línea Virtual solo si el evento tiene cupo virtual.
       document.getElementById("statIngresosDesglose").textContent =
         "General: " + formatearMoneda(resultado.ingresosGeneral) +
-        "\nVirtual: " + formatearMoneda(resultado.ingresosVirtual);
+        ((Number(resultado.inventarioVirtual) || 0) > 0 ? "\nVirtual: " + formatearMoneda(resultado.ingresosVirtual) : "");
     }
     pintarResumenVirtuales(resultado);
+    pintarResumenTransporte(resultado.transporte, resultado.vendidasTotal);
     document.getElementById("statCompradores").textContent = resultado.compradores;
     pintarResumenAlmuerzos(resultado.almuerzos);
   } catch (error) {
@@ -2536,7 +2554,7 @@ function pintarResumenVirtuales(r) {
   const vendidas = Number(r.vendidasVirtual) || 0;
   document.getElementById("virResumenTexto").textContent =
     vendidas + " de " + cupo + (vendidas === 1 ? " vendida" : " vendidas") +
-    " · no cuentan en el aforo del teatro";
+    " · no cuentan en el aforo presencial";
   document.getElementById("virResumenBarra").style.width =
     Math.min(100, vendidas * 100 / cupo).toFixed(1) + "%";
   const cifras = [
@@ -2548,6 +2566,37 @@ function pintarResumenVirtuales(r) {
   document.getElementById("virResumenCifras").innerHTML = cifras.map(function(c) {
     return '<div class="alm-plato"><span>' + c[0] + "</span><strong>" + escaparTexto(String(c[1])) + "</strong></div>";
   }).join("");
+}
+
+// REP-E1: bloque de transporte. Solo sale si el evento tiene «Transporte
+// activo» = Sí en su Configuración (el servidor manda transporte o null).
+function pintarResumenTransporte(t, presenciales) {
+  const seccion = document.getElementById("busResumen");
+  if (!t) {
+    seccion.hidden = true;
+    return;
+  }
+  seccion.hidden = false;
+  const piden = Number(t.pidieron) || 0;
+  const total = Number(presenciales) || 0;
+  const puestos = Number(t.puestos) || 0;
+  document.getElementById("busChip").textContent =
+    t.hora || t.salida ? "Sale " + [t.hora, t.salida ? "desde " + t.salida : ""].filter(Boolean).join(" ") : "Bus";
+  document.getElementById("busResumenTexto").textContent =
+    piden + " de " + total + (total === 1 ? " entrada presencial pide" : " entradas presenciales piden") + " bus";
+  document.getElementById("busResumenBarra").style.width =
+    (total ? Math.min(100, piden * 100 / total) : 0).toFixed(1) + "%";
+  const cifras = [
+    ["Piden bus", piden],
+    ["Llegan por su cuenta", Math.max(total - piden, 0)],
+    ["Puestos configurados", puestos]
+  ];
+  document.getElementById("busResumenCifras").innerHTML = cifras.map(function(c) {
+    return '<div class="alm-plato"><span>' + c[0] + "</span><strong>" + escaparTexto(String(c[1])) + "</strong></div>";
+  }).join("");
+  const aviso = document.getElementById("busAviso");
+  aviso.hidden = !(puestos && piden > puestos);
+  aviso.textContent = "Faltan " + (piden - puestos) + " puestos: sube «Transporte puestos» en Configuración o consigue otro bus.";
 }
 
 function pintarResumenAlmuerzos(datos) {
