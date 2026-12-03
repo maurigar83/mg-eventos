@@ -67,15 +67,23 @@
       if (r.agotado) return cerrarVenta("Los cupos se agotaron.");
       if (!r.abierta && r.abre) return avisoApertura(r);
       if (!r.abierta) return cerrarVenta(r.motivo || "La inscripción en línea no está abierta.");
-      todos(".js-inscribirme").forEach(function (b) { b.disabled = false; });
+      todos(".js-inscribirme").forEach(function (b) { fijarBoton(b, "Inscribirme", false); });
       pintarAsistentes();
     }).catch(function () {
       cerrarVenta("No pudimos conectarnos. Revisa tu conexión y recarga la página.");
     });
   }
 
+  // El botón arranca en "Cargando…" (index.html) y solo dice "Inscribirme"
+  // cuando el servidor confirma que la venta está abierta: antes salía
+  // "Inscribirme" unos segundos y luego cambiaba a "Abre el…" (WEB-5).
+  function fijarBoton(b, txt, apagado) {
+    b.disabled = apagado;
+    texto(b, txt);
+  }
+
   function cerrarVenta(motivo) {
-    todos(".js-inscribirme").forEach(function (b) { b.disabled = true; });
+    todos(".js-inscribirme").forEach(function (b) { fijarBoton(b, "Inscripción cerrada", true); });
     var aviso = $("avisoCerrada");
     texto(aviso, motivo);
     aviso.classList.remove("oculto");
@@ -86,8 +94,7 @@
   function avisoApertura(r) {
     var dia = String(r.abreTexto || "").replace(/ (a las|al) .*$/, "");
     todos(".js-inscribirme").forEach(function (b) {
-      b.disabled = true;
-      if (dia) texto(b, "Abre el " + dia);
+      fijarBoton(b, dia ? "Abre el " + dia : "Aún no abre", true);
     });
     var aviso = $("avisoCerrada");
     aviso.textContent = "";
