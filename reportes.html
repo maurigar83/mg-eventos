@@ -2579,24 +2579,39 @@ function pintarResumenTransporte(t, presenciales) {
   seccion.hidden = false;
   const piden = Number(t.pidieron) || 0;
   const total = Number(presenciales) || 0;
-  const puestos = Number(t.puestos) || 0;
-  document.getElementById("busChip").textContent =
-    t.hora || t.salida ? "Sale " + [t.hora, t.salida ? "desde " + t.salida : ""].filter(Boolean).join(" ") : "Bus";
+  // TRA-2 (03/12/2026, pedido de Mauricio): buses de «Transporte
+  // capacidad por bus» (40) para todos los que piden; el bus está
+  // garantizado, así que no hay aviso de puestos que falten.
+  const capacidad = Number(t.capacidadBus) || 40;
+  const buses = t.buses != null ? Number(t.buses) || 0 : Math.ceil(piden / capacidad);
+  const hora = String(t.hora || "").trim();
+  const partes = [];
+  if (hora) partes.push("Sale a " + (/^1:/.test(hora) ? "la " : "las ") + hora);
+  if (t.salida) partes.push((hora ? "desde la " : "Sale desde la ") + t.salida);
+  document.getElementById("busChip").textContent = partes.length ? partes.join(" ") : "Bus";
   document.getElementById("busResumenTexto").textContent =
     piden + " de " + total + (total === 1 ? " entrada presencial pide" : " entradas presenciales piden") + " bus";
   document.getElementById("busResumenBarra").style.width =
     (total ? Math.min(100, piden * 100 / total) : 0).toFixed(1) + "%";
+  // Conteo por bus en orden de inscripción (pedido de Mauricio): cada
+  // 40 personas cambia de bus (Bus 1, Bus 2, Bus 3…).
   const cifras = [
     ["Piden bus", piden],
-    ["Llegan por su cuenta", Math.max(total - piden, 0)],
-    ["Puestos configurados", puestos]
+    ["Llegan por su cuenta", Math.max(total - piden, 0)]
   ];
+  for (let b = 1; b <= buses; b++) {
+    const enEste = Math.min(capacidad, piden - (b - 1) * capacidad);
+    cifras.push(["Bus " + b, enEste + " de " + capacidad]);
+  }
   document.getElementById("busResumenCifras").innerHTML = cifras.map(function(c) {
-    return '<div class="alm-plato"><span>' + c[0] + "</span><strong>" + escaparTexto(String(c[1])) + "</strong></div>";
+    return '<div class="alm-plato"><span>' + escaparTexto(c[0]) + "</span><strong>" + escaparTexto(String(c[1])) + "</strong></div>";
   }).join("");
+  const libres = buses * capacidad - piden;
   const aviso = document.getElementById("busAviso");
-  aviso.hidden = !(puestos && piden > puestos);
-  aviso.textContent = "Faltan " + (piden - puestos) + " puestos: sube «Transporte puestos» en Configuración o consigue otro bus.";
+  aviso.hidden = !(piden > 0);
+  aviso.textContent = libres > 0
+    ? "Bus " + buses + ": quedan " + libres + (libres === 1 ? " puesto" : " puestos") + "; la persona " + (buses * capacidad + 1) + " abre el Bus " + (buses + 1) + "."
+    : "Bus " + buses + " lleno: la próxima persona abre el Bus " + (buses + 1) + ".";
 }
 
 function pintarResumenAlmuerzos(datos) {
