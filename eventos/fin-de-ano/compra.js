@@ -92,7 +92,7 @@
   // Aún no abre (fila "Venta abre" de la Configuración del evento): aviso
   // azul con la fecha, no el recuadro rojo de error, y el botón dice cuándo.
   function avisoApertura(r) {
-    var dia = String(r.abreTexto || "").replace(/ (a las|al) .*$/, "");
+    var dia = String(r.abreTexto || "").replace(/ (a las?|al) .*$/, "");
     todos(".js-inscribirme").forEach(function (b) {
       fijarBoton(b, dia ? "Abre el " + dia : "Aún no abre", true);
     });
