@@ -487,8 +487,8 @@
     if (r.estado !== "ENVIADA") seguir(r.orden);
   }
 
-  /* WhatsApp de ayuda: el de atención de MG Eventos (+57 301 964 4086). */
-  var WHATSAPP_AYUDA = "573019644086";
+  /* WhatsApp de ayuda: el de atención de MG Eventos (+57 300 101 4450). */
+  var WHATSAPP_AYUDA = "573001014450";
 
   function pintarBotonesListo(orden) {
     var pagina = location.origin + location.pathname;
