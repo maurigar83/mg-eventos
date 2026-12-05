@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/mg-header.css">
-<link rel="stylesheet" href="compra.css?v=18">
+<link rel="stylesheet" href="compra.css?v=19">
 </head>
 <body>
 <header class="mg-header">
@@ -62,7 +62,7 @@
       <div class="bloques">
         <div class="bloque"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></div><h3>Qué incluye</h3><p>Transporte, media mañana, almuerzo, algo y material de trabajo.</p></div>
         <div class="bloque"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M8 18v3M16 18v3M8 14.5h.01M16 14.5h.01"/></svg></div><h3>Transporte</h3><p>¿Necesitas bus? <b>Marca «Necesito transporte» al inscribirte</b>. Sale a las <b class="js-bus-hora">6:45 a. m.</b> desde la <b class="js-bus-salida">Parroquia Santa María de los Ángeles</b>; todos los que lo marquen tienen puesto. Si no, llegas por tu cuenta: <b>el Seminario tiene parqueadero</b>.</p></div>
-        <div class="bloque"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 18v3"/></svg></div><h3>Tu entrada</h3><p>Te llega por WhatsApp y correo con un QR personal. <b>Lleva tu documento de identidad</b>: en la entrada te lo pueden pedir para confirmar que el QR es tuyo.</p></div>
+        <div class="bloque"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 18v3"/></svg></div><h3>Tu entrada</h3><p>Te llega por WhatsApp y correo con un QR personal. Si el QR no lee, en la entrada te piden el <b>número de documento</b> que aparece en ella.</p></div>
       </div>
       <div class="aviso-estafa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Inscríbete solo aquí.</b> Las entradas las envía únicamente MG Eventos, desde su WhatsApp oficial o desde boletas@mgeventos.co.</span></div>
     </div>
@@ -81,7 +81,7 @@
     <div>
       <div class="caja">
         <h2>¿Cuántas personas van?</h2>
-        <p class="sub">Máximo <span id="maximo">10</span> por inscripción. Cada entrada va a nombre de quien asiste.</p>
+        <p class="sub">Máximo <span id="maximo">10</span> por inscripción. Cada entrada va a nombre de quien asiste, o a tu nombre si aún no sabes quién va.</p>
         <div class="cantidad"><button type="button" id="menos" aria-label="Una persona menos">−</button><output id="cantidad" aria-live="polite">1</output><button type="button" id="mas" aria-label="Una persona más">+</button></div>
       </div>
 
@@ -112,6 +112,7 @@
       <div class="caja">
         <h2>Asistentes</h2>
         <p class="sub" id="subAsistentes">Marca el transporte de cada persona que lo necesite.</p>
+        <p class="nota-mi-nombre">¿Aún no sabes quién va? Marca <b>«A mi nombre»</b> y esa entrada sale con tus datos. Luego le reenvías la entrada a quien vaya.</p>
         <div id="asistentes"></div>
       </div>
     </div>
@@ -193,7 +194,7 @@
       </div>
     </div>
     <p class="ayuda">¿No te llegó en 10 minutos? <a id="ayudaWa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> con tu referencia.</p>
-    <p class="nota">Cada entrada trae un QR personal. Preséntalo al ingresar con tu documento de identidad y no lo compartas.</p>
+    <p class="nota">Cada entrada trae un QR. Preséntalo al ingresar y no lo publiques: el primero que lo presente es el que entra. Si el QR no lee, te piden el número de documento de la entrada.</p>
   </div>
 </section>
 
@@ -217,7 +218,7 @@
 
 <template id="tplAsistente">
   <div class="asistente">
-    <div class="asistente-tit"><b class="js-tit">Persona 1</b><label class="soy-yo js-soyyo"><input type="checkbox" class="js-soyyo-check"> Soy yo</label></div>
+    <div class="asistente-tit"><b class="js-tit">Persona 1</b><label class="soy-yo js-soyyo"><input type="checkbox" class="js-soyyo-check"> <span class="js-soyyo-texto">Soy yo</span></label></div>
     <div class="campos">
       <div class="campo"><label class="et">Nombres</label><input class="input js-nombre" maxlength="60" autocomplete="off"></div>
       <div class="campo"><label class="et">Apellidos</label><input class="input js-apellido" maxlength="60" autocomplete="off"></div>
@@ -230,6 +231,6 @@
 <script src="config-pagos.js?v=3"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script src="../../assets/mg-header.js"></script>
-<script src="compra.js?v=15"></script>
+<script src="compra.js?v=16"></script>
 </body>
 </html>

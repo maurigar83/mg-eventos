@@ -135,7 +135,9 @@
         label.setAttribute("for", input.id);
       });
       nodo.querySelector(".js-tipodoc").id = "a" + n + "-tipodoc";
-      if (i > 0) nodo.querySelector(".js-soyyo").remove();
+      // WEB-8: la persona 1 dice «Soy yo»; las demás, «A mi nombre» (aún no
+      // sabe quién va: la entrada sale con los datos de quien inscribe).
+      if (i > 0) texto(nodo.querySelector(".js-soyyo-texto"), "A mi nombre");
       var trans = nodo.querySelector(".js-trans-label");
       if (!hayTransporte()) {
         trans.remove();
@@ -164,6 +166,7 @@
       ? "Marca el transporte de cada persona que lo necesite."
       : "Escribe los datos de cada persona que va a asistir.");
     $("lineaTransporte").hidden = !hayTransporte();
+    copiarSoyYo();
     actualizarResumen();
   }
 
@@ -180,16 +183,28 @@
     };
   }
 
+  // Copia los datos de quien inscribe en cada persona con «Soy yo» o «A mi
+  // nombre» marcado y los deja de solo lectura mientras siga marcado.
   function copiarSoyYo() {
-    var primero = document.querySelector("#asistentes .asistente");
-    if (!primero) return;
-    var soy = primero.querySelector(".js-soyyo-check");
-    if (!soy || !soy.checked) return;
-    primero.querySelector(".js-nombre").value = $("cNombre").value;
-    primero.querySelector(".js-apellido").value = $("cApellido").value;
-    primero.querySelector(".js-cedula").value = $("cCedula").value;
-    primero.querySelector(".js-tipodoc").value = $("cTipoDoc").value;
-    ajustarDocumento(primero.querySelector(".js-tipodoc"));
+    todos("#asistentes .asistente").forEach(function (nodo) {
+      var soy = nodo.querySelector(".js-soyyo-check");
+      var marcado = !!(soy && soy.checked);
+      var campos = [".js-nombre", ".js-apellido", ".js-cedula"].map(function (c) { return nodo.querySelector(c); });
+      var tipo = nodo.querySelector(".js-tipodoc");
+      if (marcado) {
+        campos[0].value = $("cNombre").value;
+        campos[1].value = $("cApellido").value;
+        campos[2].value = $("cCedula").value;
+        tipo.value = $("cTipoDoc").value;
+        ajustarDocumento(tipo);
+      } else if (campos[2].readOnly) {
+        // Al desmarcar, se limpia para que escriba los datos de esa persona.
+        campos.forEach(function (el) { el.value = ""; });
+      }
+      campos.forEach(function (el) { el.readOnly = marcado; el.classList.toggle("copiado", marcado); });
+      tipo.disabled = marcado;
+      nodo.classList.toggle("a-mi-nombre", marcado);
+    });
   }
 
   /* ---------------- Documento y nombres (DOC-1) ---------------- */
@@ -264,7 +279,8 @@
       malos = !marcarMalo(nodo.querySelector(".js-apellido"), a.apellido.length < 2) || malos;
       var cedMala = documentoMalo(a.tipoDocumento, a.cedula);
       var repetida = false;
-      if (!cedMala && cedulas[a.cedula]) {
+      // WEB-8: el documento de quien inscribe se puede repetir (entradas a su nombre).
+      if (!cedMala && cedulas[a.cedula] && a.cedula !== ced) {
         cedMala = repetida = true;
         errores.push("un documento distinto para la persona " + (i + 1) + " (está repetido)");
       }
