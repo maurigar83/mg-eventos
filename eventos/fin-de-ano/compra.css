@@ -105,7 +105,7 @@ h1,h2,h3{margin:0}
 .campo{display:flex;flex-direction:column;gap:4px}
 .campo.ancho{grid-column:1/-1}
 label.et{font-size:13px;font-weight:700;color:var(--texto)}
-.input{border:1.5px solid #D9CDB4;border-radius:9px;padding:11px 12px;font:500 16px 'Archivo',sans-serif;background:#fff;color:var(--texto)}
+.input{border:1.5px solid #D9CDB4;border-radius:9px;padding:11px 12px;font:500 16px 'Archivo',sans-serif;background:#fff;color:var(--texto);min-width:0}
 .input.lleno{border-color:#BFB094}
 .tel{display:grid;grid-template-columns:112px 1fr;gap:8px}
 .tel select{padding-left:8px;padding-right:4px}
@@ -200,8 +200,11 @@ select.input{appearance:auto}
 .error-form{display:none;margin:12px 0 0;background:#FBEFEF;border:1px solid #E7C4C4;color:#7A1F2B;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600}
 .error-form.ver{display:block}
 .cantidad button[disabled]{opacity:.4}
-.soy-yo{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--suave);cursor:pointer}
-.soy-yo input{accent-color:var(--vino)}
+.soy-yo{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700;color:var(--vino);cursor:pointer;border:1.5px solid #E2C7CD;background:#fff;border-radius:99px;padding:6px 12px 6px 10px}
+.soy-yo input{accent-color:var(--vino);width:18px;height:18px;margin:0}
+.a-mi-nombre .soy-yo{background:#FDF0F2;border-color:var(--vino)}
+.input.copiado,select.input:disabled{background:#F6F1E7;color:var(--suave);opacity:1}
+.nota-mi-nombre{font-size:14px;color:var(--azul);background:#EEF2FB;border:1px solid #C9D6EE;border-radius:9px;padding:9px 12px;margin:-4px 0 14px}
 .icono.mal{background:#FBEFEF}.icono.mal svg{stroke:#B42318}
 .acciones{display:grid;gap:10px;max-width:360px;margin:0 auto}
 .oculto{display:none!important}
