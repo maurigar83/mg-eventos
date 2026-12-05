@@ -105,7 +105,7 @@ h1,h2,h3{margin:0}
 .campo{display:flex;flex-direction:column;gap:4px}
 .campo.ancho{grid-column:1/-1}
 label.et{font-size:13px;font-weight:700;color:var(--texto)}
-.input{border:1.5px solid #D9CDB4;border-radius:9px;padding:11px 12px;font:500 16px 'Archivo',sans-serif;background:#fff;color:var(--texto)}
+.input{border:1.5px solid #D9CDB4;border-radius:9px;padding:11px 12px;font:500 16px 'Archivo',sans-serif;background:#fff;color:var(--texto);min-width:0}
 .input.lleno{border-color:#BFB094}
 .tel{display:grid;grid-template-columns:112px 1fr;gap:8px}
 .tel select{padding-left:8px;padding-right:4px}
