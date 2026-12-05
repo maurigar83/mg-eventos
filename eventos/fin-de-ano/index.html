@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/mg-header.css">
-<link rel="stylesheet" href="compra.css?v=19">
+<link rel="stylesheet" href="compra.css?v=20">
 </head>
 <body>
 <header class="mg-header">
@@ -54,6 +54,7 @@
       <div class="nota">Por persona. Todo incluido, sin cargos adicionales.</div>
       <div class="cupos"><div class="barra"><i></i></div><p id="textoCupos">Cupos limitados · se asignan por orden de inscripción</p></div>
       <button type="button" class="boton js-inscribirme" disabled>Cargando…</button>
+      <p class="guia">¿Primera vez? <a href="como-comprar/" target="_blank" rel="noopener">Mira el paso a paso ↗</a></p>
       <div class="medios"><span><img src="../../images/pagos/pse.svg" alt="" width="20" height="20">PSE</span><span><img src="../../images/pagos/nequi.svg" alt="" width="20" height="20">Nequi</span><span><img src="../../images/pagos/bancolombia.svg" alt="" width="20" height="20">Botón Bancolombia</span></div>
       <div class="seguro">Pago seguro con <img class="logo-bold" src="../../images/pagos/bold.svg" alt="Bold" width="48" height="17"></div>
       <div class="cerrada oculto" id="avisoCerrada" role="status"></div>
@@ -77,6 +78,7 @@
 <section class="pantalla" id="p-form" hidden>
   <div class="migas"><a href="./" id="volverEvento">‹ Retiro Espiritual de Fin de Año</a></div>
   <ol class="pasos"><li class="ahora">1. TUS DATOS</li><li>2. PAGO</li><li>3. TU ENTRADA</li></ol>
+  <p class="guia">¿Primera vez? <a href="como-comprar/" target="_blank" rel="noopener">Mira el paso a paso ↗</a></p>
   <form id="formulario" class="form-grid" novalidate>
     <div>
       <div class="caja">
@@ -130,7 +132,7 @@
         <div class="turnstile" id="turnstile"></div>
         <div class="error-form" id="errorForm" role="alert"></div>
         <div class="espacio"></div>
-        <button type="submit" class="boton" id="pagar">Pagar $180.000</button>
+        <button type="submit" class="boton" id="pagar">Donar $180.000</button>
         <div class="medios"><span><img src="../../images/pagos/pse.svg" alt="" width="20" height="20">PSE</span><span><img src="../../images/pagos/nequi.svg" alt="" width="20" height="20">Nequi</span><span><img src="../../images/pagos/bancolombia.svg" alt="" width="20" height="20">Botón Bancolombia</span></div>
         <div class="seguro seguro-dos"><span class="con-bold">Pagas en la página segura de <img class="logo-bold" src="../../images/pagos/bold.svg" alt="Bold" width="48" height="17"></span><span><strong>MG Eventos</strong> no ve los datos de tu banco.</span></div>
       </div>
@@ -231,6 +233,6 @@
 <script src="config-pagos.js?v=3"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script src="../../assets/mg-header.js"></script>
-<script src="compra.js?v=16"></script>
+<script src="compra.js?v=17"></script>
 </body>
 </html>

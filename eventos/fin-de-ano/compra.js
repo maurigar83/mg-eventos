@@ -241,7 +241,7 @@
     texto($("lineaDonacion"), cantidad + " × donación de " + pesos(info.precio));
     texto($("subtotal"), pesos(total));
     texto($("total"), pesos(total));
-    texto($("pagar"), "Pagar " + pesos(total));
+    texto($("pagar"), "Donar " + pesos(total));
     var conBus = todos("#asistentes .js-transporte").filter(function (c) { return c.checked; }).length;
     texto($("cuantosTransporte"), conBus === 1 ? "1 persona" : conBus + " personas");
     texto($("textoApartado"), cantidad === 1 ? "tu cupo queda apartado" : "tus " + cantidad + " cupos quedan apartados");
