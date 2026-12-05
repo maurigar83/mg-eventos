@@ -66,6 +66,11 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
   `config-pagos.js` y en la CSP de `index.html`. Sin analítica (la CSP la
   bloquea). `condiciones.html` son las condiciones de compra. Al cambiar
   `compra.js` o `compra.css`, subir su `?v=`.
+  `como-comprar/`: paso a paso de la inscripción (las 12 tarjetas del
+  tutorial en `img/` y el mismo paso escrito al lado, porque el agente de
+  WhatsApp lee texto). Atajos `#paso-1` … `#paso-9`, `#si-algo-sale-mal` y
+  `#ten-en-cuenta`. Página normal (sin CSP, con analítica). Si cambia la
+  compra, cambiar aquí la tarjeta y el texto del paso.
 - `configuracion.html`: datos, cupos, precios, fechas de venta, transporte e
   interruptor de compra en línea de cada evento (solo SUPERADMIN).
   `panel.html` muestra una ficha por evento y `reportes.html` y
