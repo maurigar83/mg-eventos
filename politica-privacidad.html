@@ -166,7 +166,7 @@ display: inline;
 </header>
 <main class="container">
 <h1>Política de Tratamiento de Datos Personales</h1>
-<p class="date">Versión 2026-12-01 · Vigente desde el 1 de diciembre de 2026</p>
+<p class="date">Versión 2026-12-06 · Vigente desde el 6 de diciembre de 2026</p>
 
 <p>Esta política explica cómo MG Eventos trata los datos personales, en cumplimiento de la Ley 1581 de 2012, el Decreto 1377 de 2013 (incorporado en el Decreto 1074 de 2015) y demás normas colombianas de protección de datos.</p>
 
@@ -190,7 +190,7 @@ display: inline;
 <li><strong>Compra en línea:</strong> los datos de quien inscribe y de cada asistente, si cada uno necesita el transporte que ofrece el evento (con la fecha y hora en que lo pidió) y el estado del pago que informa la pasarela. <strong>No recibimos ni guardamos datos de tarjetas ni de cuentas bancarias</strong>: el pago se hace en la página de Bold.</li>
 <li><strong>Compradores de entradas virtuales:</strong> además de lo anterior, el código personal de la entrada y los registros de acceso a la transmisión (fecha y hora, y tipo de aparato y navegador, sin dirección IP).</li>
 <li><strong>Usuarios del panel:</strong> nombre, usuario, rol y registros de actividad (inicios de sesión, ventas registradas, lecturas de QR).</li>
-<li><strong>Personas que nos contactan:</strong> los datos que nos envíen por correo o WhatsApp.</li>
+<li><strong>Personas que nos contactan:</strong> los datos que nos envíen por correo o WhatsApp. En el WhatsApp de atención, el contenido de los mensajes, notas de voz (que se pasan a texto), imágenes y documentos, como comprobantes de pago, que la persona envíe.</li>
 </ul>
 <p>No solicitamos datos sensibles. Cuando un evento admite menores de edad, solo pedimos su nombre y documento para emitir su entrada, y los entrega y autoriza su padre, madre o representante legal, que es quien hace la inscripción; se tratan únicamente para su participación en el evento y respetando sus derechos prevalentes (artículo 7 de la Ley 1581 de 2012).</p>
 
@@ -200,7 +200,7 @@ display: inline;
 <li>Enviar las entradas y el comprobante por correo electrónico y por WhatsApp.</li>
 <li>Validar las entradas y controlar el ingreso el día del evento, evitando usos duplicados o fraudulentos.</li>
 <li>Dar acceso a la transmisión en vivo y a su grabación a quien compró una entrada virtual, en una pantalla a la vez, y evitar que el código se comparta.</li>
-<li>Atender consultas, reenvíos y reclamos sobre las entradas.</li>
+<li>Atender consultas, reenvíos y reclamos sobre las entradas, por correo y por WhatsApp (ver la sección 6A sobre el asistente virtual).</li>
 <li>Enviar comunicaciones operativas del evento comprado (cambios de hora, lugar o condiciones de ingreso).</li>
 <li>En la compra en línea: apartar los cupos mientras se hace el pago, confirmar con la pasarela que el pago se hizo y, si aplica, tramitar devoluciones.</li>
 <li>Organizar el transporte del evento para quienes lo pidan, por orden de solicitud.</li>
@@ -219,7 +219,18 @@ display: inline;
 <li><strong>Meta Platforms (WhatsApp Business)</strong>: envío de las entradas y mensajes del evento por WhatsApp.</li>
 <li><strong>Cloudflare</strong>: dominio, redirección de los correos que nos escriben, medición de visitas al sitio web (Web Analytics, sin cookies y sin datos que identifiquen al visitante) y validación de las entradas en la puerta del evento. Para esto último solo guarda el serial y el tipo de la entrada, el nombre con la inicial del apellido, el estado de ingreso y huellas cifradas del código QR y de la cédula, que no permiten reconstruirlos. No guarda teléfono, correo ni datos del pago. También transmite en vivo los eventos con entrada virtual (Cloudflare Stream y Workers): para dar acceso solo guarda una huella cifrada del código personal, el serial de la entrada, el tipo de aparato y navegador de cada ingreso y, por 30 minutos, una huella cifrada de la dirección IP de quien escribe códigos errados (para frenar intentos al azar). No guarda nombre, teléfono, correo ni datos del pago. En la compra en línea, su servicio Workers conecta la página con la pasarela de pagos y solo guarda el número de la orden, el evento, la cantidad, el monto, el estado del pago, el país desde donde se compra y, por un tiempo corto, una huella cifrada de la dirección IP para frenar abusos. No guarda nombres, documentos, teléfono ni correo.</li>
 <li><strong>Bold (Bold.co S.A.S.)</strong>: pasarela de pagos de la compra en línea (PSE, Nequi, Botón Bancolombia y, desde el exterior, tarjeta). MG Eventos le envía solo el monto, la descripción del pago y una referencia de la orden. Los datos que la persona escriba en la página de pago de Bold los trata Bold según su propia política de privacidad.</li>
+<li><strong>Hostinger</strong>: servidor donde funcionan n8n (automatización) y Chatwoot (bandeja de conversaciones), que usamos para la atención por WhatsApp.</li>
+<li><strong>Anthropic</strong> (Claude) y <strong>OpenAI</strong>: servicios de inteligencia artificial con los que responde el asistente virtual y se pasan a texto las notas de voz (ver la sección 6A).</li>
 <li><strong>GitHub</strong>: alojamiento de las páginas web (no almacena datos de compradores).</li>
+</ul>
+
+<h2>6A. Atención por WhatsApp con asistente virtual</h2>
+<p>El WhatsApp de MG Eventos (+57 300 101 4450) lo atiende primero un <strong>asistente virtual con inteligencia artificial</strong>, que siempre se presenta como tal. No es una persona. En cualquier momento puedes pedir hablar con una persona del equipo y el asistente te pasará con ella.</p>
+<ul>
+<li><strong>Qué datos usa:</strong> los mensajes que escribes, las notas de voz (se transcriben a texto), las imágenes y los documentos que envíes, y los datos que tú mismo des para ubicar tu compra (nombre, correo, código de la orden). Por favor no envíes datos que no sean necesarios, como números completos de tarjetas, claves o contraseñas.</li>
+<li><strong>Para qué:</strong> responder tus consultas sobre MG Eventos y sus eventos, ayudarte con la inscripción y pasar a una persona los casos de pagos y entradas. No usamos esas conversaciones para publicidad ni para entrenar modelos.</li>
+<li><strong>Quién lo procesa y dónde:</strong> las conversaciones se guardan en nuestro servidor de Hostinger, con n8n y Chatwoot. Para generar la respuesta, el texto de la conversación se envía a Anthropic (y las notas de voz a OpenAI), proveedores ubicados en Estados Unidos. Esto es una transferencia internacional de datos: al escribir al WhatsApp de atención aceptas que tu mensaje se procese así. Si prefieres que no sea así, pide hablar con una persona o escríbenos a <a href="mailto:contacto@mgeventos.co">contacto@mgeventos.co</a>.</li>
+<li><strong>Cuánto tiempo:</strong> las conversaciones se conservan durante el evento y hasta un (1) año después, como el resto de los datos (sección 8), y luego se eliminan.</li>
 </ul>
 
 <h2>7. Seguridad</h2>
