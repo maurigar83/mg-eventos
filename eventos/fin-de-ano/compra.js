@@ -11,7 +11,7 @@
   var CONSULTA_MS = 4000;
   var CONSULTA_MAX_MS = 10 * 60 * 1000;
 
-  var info = { precio: 180000, maximo: 10, transporte: { activo: false } };
+  var info = { precio: 180000, maximo: 5, transporte: { activo: false } };
   var cantidad = 1;
   var enviando = false;
   // SEG-P4: verificación «no soy un robot» de Cloudflare Turnstile. El
@@ -63,7 +63,7 @@
       if (!r.ok) return cerrarVenta("La inscripción en línea no está disponible en este momento.");
       info = r;
       todos(".js-precio").forEach(function (el) { texto(el, pesos(r.precio)); });
-      texto($("maximo"), String(r.maximo || 10));
+      texto($("maximo"), String(r.maximo || 5));
       // TRA-2: hora y punto de salida del bus salen de la Configuración
       // del evento (una sola fila); el HTML trae los de hoy por si falla.
       var tr = r.transporte || {};
@@ -246,7 +246,7 @@
     texto($("cuantosTransporte"), conBus === 1 ? "1 persona" : conBus + " personas");
     texto($("textoApartado"), cantidad === 1 ? "tu cupo queda apartado" : "tus " + cantidad + " cupos quedan apartados");
     $("menos").disabled = cantidad <= 1;
-    $("mas").disabled = cantidad >= (Number(info.maximo) || 10);
+    $("mas").disabled = cantidad >= (Number(info.maximo) || 5);
   }
 
   function marcarMalo(input, malo) {
@@ -552,7 +552,7 @@
     });
     $("volverEvento").addEventListener("click", function (ev) { ev.preventDefault(); mostrar("p-evento"); });
     $("menos").addEventListener("click", function () { if (cantidad > 1) { cantidad--; pintarAsistentes(); } });
-    $("mas").addEventListener("click", function () { if (cantidad < (Number(info.maximo) || 10)) { cantidad++; pintarAsistentes(); } });
+    $("mas").addEventListener("click", function () { if (cantidad < (Number(info.maximo) || 5)) { cantidad++; pintarAsistentes(); } });
     $("asistentes").addEventListener("change", function (ev) {
       if (ev.target.classList.contains("js-soyyo-check")) copiarSoyYo();
       actualizarResumen();
