@@ -880,6 +880,20 @@ body {
   font-weight: 700;
 }
 
+/* REP-B1: un cobro de Bold con entradas de varias personas. */
+.serial-chip small {
+  margin-left: 4px;
+  color: #6b7280;
+  font-weight: 400;
+}
+
+.comprador-mas {
+  display: block;
+  margin-top: 2px;
+  color: #6b7280;
+  font-size: 12px;
+}
+
 .data-table tr.total td {
   background: #fdf6e7;
   font-weight: 800;
@@ -1418,7 +1432,7 @@ body.solo-consulta .alm-anular { display: none !important; }
           <button class="chip" id="botonSiguiente" type="button" onclick="cambiarPagina(1)">Siguiente ›</button>
         </div>
       </div>
-      <p class="fechas-nota">General cuenta por fecha de pago; Cortesía por la fecha en que se registró la venta. Una compra es el mismo día, cédula, tipo y referencia; 20 compras por página. Toca la flecha para ver los seriales; toca el resto de la fila para abrir la ficha del comprador.</p>
+      <p class="fechas-nota">General cuenta por fecha de pago; Cortesía por la fecha en que se registró la venta. Una compra es el mismo día, cédula, tipo y referencia; las compras en línea (referencia BOLD-) van en una línea por cobro de Bold. 20 compras por página. Toca la flecha para ver los seriales; toca el resto de la fila para abrir la ficha del comprador.</p>
     </div>
   </div>
 
@@ -2150,7 +2164,9 @@ function pintarDetalle(resultado) {
     fila.innerHTML =
       '<td><button class="toggle-seriales" type="button" aria-expanded="false" aria-label="Ver seriales">▸</button></td>' +
       '<td class="left">' + escaparTexto(fechaCorta(c.fecha)) + "</td>" +
-      '<td class="left">' + escaparTexto(c.comprador) + "</td>" +
+      '<td class="left">' + escaparTexto(c.comprador) +
+        (c.otros > 0 ? '<span class="comprador-mas">y ' + c.otros + (c.otros === 1 ? " persona más" : " personas más") + "</span>" : "") +
+        "</td>" +
       '<td class="left">' + escaparTexto(c.cedula) + "</td>" +
       '<td class="left">' + escaparTexto(c.telefono) + "</td>" +
       '<td class="left"><span class="pill' + (c.tipo === "Cortesía" ? " cortesia" : "") + '">' + escaparTexto(c.tipo) + "</span></td>" +
@@ -2158,11 +2174,14 @@ function pintarDetalle(resultado) {
       '<td class="center"><span class="cantidad">' + c.cantidad + "</span></td>" +
       "<td>" + formatearMoneda(c.valor) + "</td>";
 
+    // REP-B1: en un cobro de Bold con varias personas, cada serial lleva
+    // el primer nombre de su asistente (c.nombres va en el mismo orden).
     const filaSeriales = document.createElement("tr");
     filaSeriales.className = "fila-seriales";
     filaSeriales.hidden = true;
-    filaSeriales.innerHTML = '<td colspan="9">Seriales: ' + c.seriales.map(function(serial) {
-      return '<span class="serial-chip">' + escaparTexto(serial) + "</span>";
+    filaSeriales.innerHTML = '<td colspan="9">Seriales: ' + c.seriales.map(function(serial, i) {
+      const nombre = c.nombres && c.nombres[i] ? "<small>" + escaparTexto(c.nombres[i]) + "</small>" : "";
+      return '<span class="serial-chip">' + escaparTexto(serial) + nombre + "</span>";
     }).join("") + "</td>";
 
     const boton = fila.querySelector(".toggle-seriales");
