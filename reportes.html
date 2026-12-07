@@ -1315,8 +1315,9 @@ body.solo-consulta .alm-anular { display: none !important; }
       <div class="stat-breakdown" id="statIngresosDesglose"></div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Compradores</div>
+      <div class="stat-label">Compras</div>
       <div class="stat-value loading" id="statCompradores">Cargando...</div>
+      <div class="stat-breakdown" id="statCompradoresDesglose"></div>
     </div>
   </section>
 
@@ -1383,9 +1384,9 @@ body.solo-consulta .alm-anular { display: none !important; }
         <div class="stat-breakdown">en el rango</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Compradores</div>
+        <div class="stat-label">Compras</div>
         <div class="stat-value" id="rangoCompradores">-</div>
-        <div class="stat-breakdown">cédulas distintas</div>
+        <div class="stat-breakdown" id="rangoAsistentes">cobros distintos</div>
       </div>
       <div class="stat-card gold">
         <div class="stat-label">Recaudado</div>
@@ -1727,7 +1728,11 @@ async function cargarResumen() {
     }
     pintarResumenVirtuales(resultado);
     pintarResumenTransporte(resultado.transporte, resultado.vendidasTotal);
-    document.getElementById("statCompradores").textContent = resultado.compradores;
+    // REP-C2: «Compras» = cobros distintos; «Asistentes» = documentos distintos.
+    const compras = resultado.compras !== undefined ? resultado.compras : resultado.compradores;
+    document.getElementById("statCompradores").textContent = compras;
+    document.getElementById("statCompradoresDesglose").textContent =
+      resultado.asistentes !== undefined ? resultado.asistentes + " asistentes (cédulas distintas)" : "";
     pintarResumenAlmuerzos(resultado.almuerzos);
   } catch (error) {
     console.warn("No fue posible cargar el resumen:", error);
@@ -2096,7 +2101,11 @@ async function consultarVentasFecha() {
 function pintarTotalesRango(totales) {
   document.getElementById("rangoGeneral").textContent = totales.general;
   document.getElementById("rangoCortesia").textContent = totales.cortesia;
-  document.getElementById("rangoCompradores").textContent = totales.compradores;
+  // REP-C2: sin los campos nuevos (servidor viejo) queda como antes.
+  const hayCompras = totales.compras !== undefined;
+  document.getElementById("rangoCompradores").textContent = hayCompras ? totales.compras : totales.compradores;
+  document.getElementById("rangoAsistentes").textContent = hayCompras
+    ? totales.asistentes + " asistentes (cédulas distintas)" : "cédulas distintas";
   document.getElementById("rangoRecaudado").textContent = formatearMoneda(totales.recaudado);
   document.getElementById("rangoPromedio").textContent = totales.dias
     ? "promedio " + formatearMoneda(Math.round(totales.recaudado / totales.dias)) + " por día con ventas"
