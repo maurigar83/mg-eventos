@@ -468,6 +468,11 @@ body {
   white-space: nowrap;
 }
 
+/* WA-AT3b: una fila por compra (cada compra tiene su PDF) */
+.ficha-doc + .ficha-doc { margin-top: 10px; }
+.ficha-doc .compra-info strong { display: block; font-size: 14px; }
+.ficha-doc .compra-info div { margin-top: 2px; color: #6b7280; font-size: 12px; word-break: break-word; }
+
 .comm-row {
   display: flex;
   align-items: center;
@@ -1346,10 +1351,10 @@ body.solo-consulta .alm-anular { display: none !important; }
     <h2 class="section-title">Buscar comprador</h2>
     <div class="search-card">
       <div class="search-row">
-        <input id="searchInput" type="text" placeholder="Nombre, cédula, teléfono o serial de boleta">
+        <input id="searchInput" type="text" placeholder="Nombre, cédula, teléfono, serial o código WEB">
         <button class="search-button" id="searchButton" type="button" onclick="buscarComprador()">Buscar</button>
       </div>
-      <div class="search-hint">Escribe al menos parte del dato y presiona Buscar o Enter. Escribe «cortesías» para verlas todas.</div>
+      <div class="search-hint">Escribe al menos parte del dato y presiona Buscar o Enter. Escribe «cortesías» para verlas todas. Con el código de compra en línea (WEB-XXXX-XXXX) sale quien compró y sus entradas.</div>
     </div>
     <div class="results" id="results"></div>
   </section>
@@ -1491,15 +1496,20 @@ body.solo-consulta .alm-anular { display: none !important; }
           <span>Fecha de pago</span>
           <strong id="fichaDatoFecha">-</strong>
         </div>
+        <div class="ficha-item" id="fichaItemOrden" style="display:none">
+          <span>Código de compra</span>
+          <strong id="fichaDatoOrden">-</strong>
+        </div>
       </div>
     </div>
 
     <div class="ficha-block">
-      <div class="ficha-block-title">Documento</div>
-      <div class="ficha-doc">
+      <div class="ficha-block-title" id="fichaDocTitulo">Documento</div>
+      <div class="ficha-doc" id="fichaDocUnico">
         <span id="fichaDocEstado">PDF original</span>
         <a class="ficha-doc-link" id="fichaDocLink" href="#" target="_blank" rel="noopener">Ver PDF</a>
       </div>
+      <div id="fichaCompras"></div>
     </div>
 
     <div class="ficha-block">
@@ -1934,15 +1944,26 @@ async function abrirFicha(cedula, serial) {
     document.getElementById("fichaDatoTipo").textContent = resultado.tipo || "-";
     document.getElementById("fichaDatoValor").textContent = formatearMoneda(resultado.valorTotal);
     document.getElementById("fichaDatoFecha").textContent = resultado.fechaPago || "-";
+    // REP-W1: código de la compra en línea (WEB-XXXX-XXXX) que ve el comprador.
+    const ordenes = (resultado.compras || []).map(function(c) { return c.orden; })
+      .filter(function(o, i, todas) { return o && todas.indexOf(o) === i; });
+    document.getElementById("fichaItemOrden").style.display = ordenes.length ? "" : "none";
+    document.getElementById("fichaDatoOrden").textContent = ordenes.join(", ") || "-";
 
     const docLink = document.getElementById("fichaDocLink");
     const docEstado = document.getElementById("fichaDocEstado");
+    const compras = resultado.compras || [];
+    pintarCompras(compras);
 
-    if (resultado.enlacePDF) {
+    if (compras.length > 1) {
+      document.getElementById("fichaDocUnico").style.display = "none";
+    } else if (resultado.enlacePDF) {
+      document.getElementById("fichaDocUnico").style.display = "";
       docLink.href = resultado.enlacePDF;
       docLink.style.display = "inline-block";
       docEstado.textContent = "PDF original disponible";
     } else {
+      document.getElementById("fichaDocUnico").style.display = "";
       docLink.style.display = "none";
       docEstado.textContent = "Todavía no hay un PDF generado";
     }
@@ -2300,6 +2321,47 @@ document.querySelectorAll("#chipsRango .chip").forEach(function(chip) {
 
 if (fechaISO(new Date()) > NUEVO_HASTA) {
   document.getElementById("tabNuevo").hidden = true;
+}
+
+// WA-AT3b: si la cédula tiene varias compras, una fila por compra con su
+// referencia, sus entradas y su PDF (el reenvío manda un PDF por compra).
+function pintarCompras(compras) {
+  const caja = document.getElementById("fichaCompras");
+  const titulo = document.getElementById("fichaDocTitulo");
+  caja.innerHTML = "";
+  if (compras.length < 2) {
+    titulo.textContent = "Documento";
+    return;
+  }
+  titulo.textContent = "Compras (" + compras.length + ") · un PDF por compra";
+  compras.forEach(function(compra, i) {
+    const fila = document.createElement("div");
+    fila.className = "ficha-doc";
+    const info = document.createElement("div");
+    info.className = "compra-info";
+    const cab = document.createElement("strong");
+    cab.textContent = "Compra " + (i + 1) + " · " + compra.cantidad + (compra.cantidad === 1 ? " entrada" : " entradas");
+    const det = document.createElement("div");
+    det.textContent = (compra.orden ? compra.orden + " · " : "") + "Ref. " + (compra.referencia || "-") + (compra.fechaPago ? " · " + compra.fechaPago : "") +
+      " · " + (compra.seriales || []).join(", ");
+    info.appendChild(cab);
+    info.appendChild(det);
+    fila.appendChild(info);
+    if (compra.enlacePDF) {
+      const a = document.createElement("a");
+      a.className = "ficha-doc-link";
+      a.href = compra.enlacePDF;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "Ver PDF";
+      fila.appendChild(a);
+    } else {
+      const sin = document.createElement("span");
+      sin.textContent = "Sin PDF";
+      fila.appendChild(sin);
+    }
+    caja.appendChild(fila);
+  });
 }
 
 function pintarIngresos(ingresos) {
