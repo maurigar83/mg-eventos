@@ -66,6 +66,9 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
   `config-pagos.js` y en la CSP de `index.html`. Sin analítica (la CSP la
   bloquea). `condiciones.html` son las condiciones de compra. Al cambiar
   `compra.js` o `compra.css`, subir su `?v=`.
+  Invitación en video del padre (`invitacion.js`, `<dialog>` con
+  `videos/invitacion-padre-freddy.mp4`; `#invitacion` la abre): la CSP
+  lleva `media-src 'self'`. Al cambiar `invitacion.js`, subir su `?v=`.
   `como-comprar/`: paso a paso de la inscripción (las 12 tarjetas del
   tutorial en `img/` y el mismo paso escrito al lado, porque el agente de
   WhatsApp lee texto). Atajos `#paso-1` … `#paso-9`, `#si-algo-sale-mal` y
