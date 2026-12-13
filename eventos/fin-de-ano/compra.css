@@ -313,3 +313,22 @@ select.input{appearance:auto}
 .guia{margin:12px 0 4px;padding:10px 14px;background:#EEF2FB;border:1px solid #C9D6EE;border-radius:10px;font-size:15px;color:var(--azul);text-align:center}
 .guia a{color:var(--vino);font-weight:800}
 #p-form .guia{margin:0 0 14px;text-align:left}
+
+/* VID-1: invitación del padre Freddy (botón bajo el lema + ventana con el video) */
+.vid-boton{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:8px 12px 8px 8px;border:1px solid var(--borde);border-radius:12px;background:#FFF9EE;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.vid-boton:hover{border-color:var(--oro)}
+.vid-boton:focus-visible,.invitacion button:focus-visible{outline:3px solid #E3B04B;outline-offset:2px}
+.vid-boton .mini{position:relative;width:52px;height:52px;border-radius:50%;overflow:hidden;flex:none;border:2px solid var(--oro)}
+.vid-boton .mini img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
+.vid-boton .mini span{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.25)}
+.vid-boton svg{width:20px;height:20px;fill:#fff}
+.vid-boton b{display:block;color:var(--azul);font-size:15px;line-height:1.3}
+.vid-boton small{color:var(--suave);font-size:13px}
+.invitacion{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;margin:0;overflow:hidden}
+.invitacion[open]{display:grid;place-items:center}
+.invitacion::backdrop{background:rgba(10,14,30,.85)}
+.invitacion .caja-v{display:flex;flex-direction:column;align-items:center;gap:12px;padding:56px 16px 16px;max-height:100vh}
+.invitacion video{height:min(76vh,960px);max-width:calc(100vw - 32px);width:auto;aspect-ratio:9/16;object-fit:contain;border-radius:12px;background:#000;display:block}
+.invitacion .cerrar{position:absolute;top:12px;right:14px;background:#fff;border:0;border-radius:99px;padding:8px 14px;font:700 15px 'Archivo',sans-serif;color:var(--texto);cursor:pointer}
+.invitacion .compartir{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:2px solid var(--borde);color:var(--azul);border-radius:10px;padding:10px 22px;font:700 15px 'Archivo',sans-serif;cursor:pointer}
+.invitacion .compartir svg{width:18px;height:18px;fill:none;stroke:var(--azul);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
