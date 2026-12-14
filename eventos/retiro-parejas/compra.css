@@ -13,7 +13,7 @@ h1,h2,h3{margin:0}
 .cursiva{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;color:var(--dorado-texto)}
 
 /* ---------- Página del retiro ---------- */
-.hero{display:grid;grid-template-columns:1.55fr 1fr;grid-template-areas:"flyer lado" "abajo lado";gap:0 28px;align-items:start}
+.hero{display:grid;grid-template-columns:1.55fr 1fr;grid-template-areas:"flyer lado" "abajo lado";grid-template-rows:auto 1fr;gap:0 28px;align-items:start}
 .flyer{grid-area:flyer}.lado{grid-area:lado}.abajo{grid-area:abajo}
 .flyer{width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;display:block;box-shadow:0 10px 30px rgba(28,42,85,.18);border:1px solid var(--borde)}
 .lado{align-self:start;background:var(--tarjeta);border:1px solid var(--borde);border-radius:14px;padding:24px;position:sticky;top:16px}
@@ -49,8 +49,8 @@ h1,h2,h3{margin:0}
 .bloque p b{color:var(--texto);font-weight:700}
 .bloque h3{font-size:17px;color:var(--azul);margin-bottom:6px}
 .bloque p{margin:0;font-size:15px;color:var(--suave)}
-.aviso-estafa svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--dorado-texto);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.aviso-estafa{display:flex;gap:10px;align-items:center;margin-top:16px;background:#FFF7E6;border:1px solid #F0D49A;border-radius:12px;padding:14px 18px;font-size:14px;color:#6B4A12}
+.aviso-estafa svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--dorado-texto);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.aviso-estafa{display:flex;gap:10px;align-items:center;margin-top:16px;background:#FFF7E6;border:1px solid #F0D49A;border-radius:12px;padding:14px 18px;font-size:16.5px;line-height:1.4;color:#6B4A12}
 
 /* Computador: flyer, tarjeta y botón caben en la primera pantalla, sin bajar */
 @media (min-width:821px){
@@ -87,7 +87,7 @@ h1,h2,h3{margin:0}
   .bloque p{grid-column:1/-1;margin-top:5px}
   .bloque h3{font-size:15px;margin:0}
   .bloque p{font-size:13px;line-height:1.35}
-  .aviso-estafa{margin-top:8px;padding:6px 12px;font-size:12.5px;line-height:1.35}
+  .aviso-estafa{margin-top:12px;padding:12px 16px;font-size:16px;line-height:1.4}
 }
 .fijo-cel{display:none}
 
@@ -170,7 +170,8 @@ footer a{color:var(--suave)}
 @media (max-width:820px){
   main{padding:14px 16px 110px}
   .form-grid{grid-template-columns:1fr;gap:16px}
-  .hero{grid-template-columns:1fr;grid-template-areas:"flyer" "lado" "abajo";gap:16px}
+  .hero{grid-template-columns:1fr;grid-template-areas:"flyer" "abajo" "lado";grid-template-rows:auto;gap:16px}
+  .aviso-estafa{margin-top:0}
   .lado,.resumen{position:static}
   .titulo{font-size:28px}
   .bloques{grid-template-columns:1fr;gap:12px;margin-top:16px}

@@ -514,7 +514,7 @@
     // CANCELADA, VENCIDA o ERROR
     if (r.esSaldo) {
       pintarFallo(orden, "El pago del saldo no se completó",
-        "No se les cobró nada y su reserva sigue vigente. Pueden pagar el saldo de nuevo con su código " + ordenBase(orden) + " antes del miércoles 16 de diciembre a las 11:59 p. m.", true);
+        "No se les cobró nada y su reserva sigue vigente. Pueden pagar el saldo de nuevo con su código " + ordenBase(orden) + " antes del miércoles 16 de diciembre a las 11:59 p. m. Si no se paga a tiempo, el abono se pierde (no hay devolución) y el cupo pasa a la lista de espera.", true);
       $("reintentar").href = "./?saldo=" + encodeURIComponent(ordenBase(orden));
       $("reintentar").textContent = "Pagar el saldo de nuevo";
       return;
@@ -534,7 +534,7 @@
     texto($("listoTitulo"), esReserva ? "¡Listo! Su cupo quedó reservado" : "¡Listo! Ya están inscritos");
     texto($("listoTexto"), (r.nombre ? r.nombre + ", " : "") + (esReserva
       ? "recibimos el abono de " + pesos(r.monto) + ". Su código de reserva es " + codigo +
-        ": tomen un pantallazo. Saldo por pagar: " + pesos(r.saldo) + " antes del miércoles 16 de diciembre a las 11:59 p. m.; si no se paga, se pierde la reserva. " +
+        ": tomen un pantallazo. Saldo por pagar: " + pesos(r.saldo) + " antes del miércoles 16 de diciembre a las 11:59 p. m.; si no se paga a tiempo, el abono se pierde (no hay devolución) y el cupo pasa a la lista de espera. " +
         "Cuando paguen el saldo les enviamos las entradas con QR."
       : (r.esSaldo ? "recibimos el saldo de " : r.modalidad === "RESERVA" ? "ya pagaron la totalidad (abono de " : "recibimos el pago de ") +
         pesos(r.monto) + (r.modalidad === "RESERVA" && !r.esSaldo ? " y saldo)" : "") + ". " +
