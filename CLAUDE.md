@@ -98,7 +98,9 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
   `recomendaciones-adviento-whatsapp.jpg` es el encabezado de la plantilla
   de WhatsApp del recordatorio del evento (`recordatorio_evento`): Meta lo
   descarga de esta URL en cada envío, no renombrarlo ni borrarlo antes del
-  evento. Videos en 720p con faststart.
+  evento. `revisa-tu-entrada-bus.jpg` (los dos sellos del bus del Retiro)
+  la manda por enlace el agente de WhatsApp: no renombrarla ni borrarla
+  mientras el agente la use. Videos en 720p con faststart.
 - Cloudflare Web Analytics en el `<head>` de todas las páginas (sin cookies; no
   usar Google Analytics), menos en `lector/` y `envivo/`, cuyas CSP lo bloquean.
 
