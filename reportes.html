@@ -543,6 +543,35 @@ body {
 .ingreso-lista .ing-vivo .ing-punto { background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, .2); }
 .ingreso-lista .ing-fila + .ing-fila { margin-top: 10px; }
 .ingreso-lista .ing-est { margin-top: 2px; font-size: 13px; }
+
+/* REP-T1 (14/12/2026): transporte por entrada en la ficha. */
+.trn-caja {
+  padding: 6px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #f9fafb;
+}
+.trn-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 14px;
+}
+.trn-fila + .trn-fila { border-top: 1px solid #eef0f3; }
+.trn-fila strong { font-weight: 600; word-break: break-all; }
+.trn-chip {
+  flex-shrink: 0;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.trn-si { background: #dcfce7; color: #166534; }
+.trn-no { background: #e5e7eb; color: #4b5563; }
+.trn-nota { margin-top: 8px; color: #6b7280; font-size: 12px; }
 .ing-nota { margin-top: 8px; font-size: 11px; color: #9ca3af; }
 
 .comm-button {
@@ -1503,6 +1532,12 @@ body.solo-consulta .alm-anular { display: none !important; }
       </div>
     </div>
 
+    <div class="ficha-block" id="fichaTransporte" hidden>
+      <div class="ficha-block-title">Transporte</div>
+      <div class="trn-caja" id="fichaTransporteLista"></div>
+      <div class="trn-nota" id="fichaTransporteNota"></div>
+    </div>
+
     <div class="ficha-block">
       <div class="ficha-block-title" id="fichaDocTitulo">Documento</div>
       <div class="ficha-doc" id="fichaDocUnico">
@@ -1977,6 +2012,7 @@ async function abrirFicha(cedula, serial) {
       (resultado.fechaWhatsApp ? " (" + resultado.fechaWhatsApp + ")" : "");
 
     pintarIngresos(resultado.ingresos || []);
+    pintarTransporte(resultado.transporte);
     almEstado = resultado.almuerzo || null;
     almFormAbierto = false;
     document.getElementById("almFeedback").textContent = "";
@@ -2436,6 +2472,39 @@ function pintarIngresos(ingresos) {
     n.textContent = "Las virtuales no cuentan en el aforo del teatro. El estado se calcula al abrir esta ficha.";
     lista.parentNode.appendChild(n);
   }
+}
+
+// REP-T1 (14/12/2026, pedido de Mauricio): si la persona pidió bus, por
+// entrada. Solo en eventos con transporte (el servidor manda null si no).
+function pintarTransporte(t) {
+  const bloque = document.getElementById("fichaTransporte");
+  const lista = document.getElementById("fichaTransporteLista");
+  const nota = document.getElementById("fichaTransporteNota");
+  lista.innerHTML = "";
+  nota.textContent = "";
+  if (!t || !t.entradas || !t.entradas.length) {
+    bloque.hidden = true;
+    return;
+  }
+  t.entradas.forEach(function(e) {
+    const fila = document.createElement("div");
+    fila.className = "trn-fila";
+    const serial = document.createElement("strong");
+    serial.textContent = e.serial || "Sin serial";
+    const chip = document.createElement("span");
+    chip.className = "trn-chip " + (e.bus ? "trn-si" : "trn-no");
+    chip.textContent = e.bus ? "Sí · Bus " + e.numeroBus : "No pidió bus";
+    fila.appendChild(serial);
+    fila.appendChild(chip);
+    lista.appendChild(fila);
+  });
+  const partes = [];
+  if (t.entradas.some(function(e) { return e.bus; }) && (t.hora || t.salida)) {
+    partes.push("Sale" + (t.hora ? " a las " + t.hora : "") + (t.salida ? " desde " + t.salida : "") + ".");
+  }
+  partes.push("El bus se arma por orden de inscripción (" + (t.capacidadBus || 40) + " por bus) y puede cambiar.");
+  nota.textContent = partes.join(" ");
+  bloque.hidden = false;
 }
 
 // ============================================================
