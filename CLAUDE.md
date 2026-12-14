@@ -74,6 +74,14 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
   WhatsApp lee texto). Atajos `#paso-1` … `#paso-9`, `#si-algo-sale-mal` y
   `#ten-en-cuenta`. Página normal (sin CSP, con analítica). Si cambia la
   compra, cambiar aquí la tarjeta y el texto del paso.
+- `eventos/retiro-parejas/`: inscripción del Retiro de Parejas con Sed (copia
+  de `mg-eventos-pruebas/eventos/retiro-parejas/`; los cambios se prueban allá
+  primero). Una inscripción = una pareja, con reserva (abono) o pago total, y
+  pago del saldo con el código WEB (`?saldo=`). El QR del encuentro trae
+  `?c=<código>`: hasta la hora pública solo entra quien lo trae. Habla solo con
+  el Worker de pagos (`config-pagos.js`, evento PAR-2026) y su CSP solo deja
+  conectar a esa dirección. No aparece en la cartelera. Al cambiar `compra.js`
+  o `compra.css`, subir su `?v=`.
 - `configuracion.html`: datos, cupos, precios, fechas de venta, transporte e
   interruptor de compra en línea de cada evento (solo SUPERADMIN).
   `panel.html` muestra una ficha por evento y `reportes.html` y
