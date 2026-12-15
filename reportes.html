@@ -1273,6 +1273,13 @@ body {
 .vir-barra{height:8px;border-radius:999px;background:#ebe4f4;overflow:hidden;margin:12px 0 4px}
 .vir-barra i{display:block;height:100%;background:#7c5aa6;border-radius:999px}
 .vir-resumen .alm-plato{border-color:#e6dcf2}
+/* PAR-9 (14/12/2026): resumen por parejas (solo eventos con «Personas por inscripción») */
+.par-resumen{margin-top:0;border-color:#e0d3ec;background:#fbf8fd}
+.par-resumen h3{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.par-chip{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5b3a84;background:#efe7f8;border-radius:999px;padding:3px 9px}
+.par-barra{height:8px;border-radius:999px;background:#ebe4f4;overflow:hidden;margin:12px 0 4px;display:flex}
+.par-barra i{display:block;height:100%}
+.par-resumen .alm-plato{border-color:#e6dcf2}
 /* REP-E1 (02/12/2026): transporte (bus) en el Resumen de los eventos que lo tienen */
 .bus-resumen{margin-top:0;border-color:#cfe3d8;background:#f5faf7}
 .bus-resumen h3{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
@@ -1353,6 +1360,13 @@ body.solo-consulta .alm-anular { display: none !important; }
       <div class="stat-value loading" id="statCompradores">Cargando...</div>
       <div class="stat-breakdown" id="statCompradoresDesglose"></div>
     </div>
+  </section>
+
+  <section class="panel-card alm-resumen par-resumen" id="parResumen" hidden>
+    <h3>Parejas <span class="par-chip">Reserva y saldo</span></h3>
+    <div id="parResumenTexto" class="alm-sub"></div>
+    <div class="par-barra"><i id="parBarraCompletas" style="background:#2f8a57"></i><i id="parBarraReserva" style="background:#d9ad55"></i></div>
+    <div class="alm-platos" id="parResumenCifras"></div>
   </section>
 
   <section class="panel-card alm-resumen vir-resumen" id="virResumen" hidden>
@@ -1778,6 +1792,7 @@ async function cargarResumen() {
     document.getElementById("statCompradores").textContent = compras;
     document.getElementById("statCompradoresDesglose").textContent =
       resultado.asistentes !== undefined ? resultado.asistentes + " asistentes (cédulas distintas)" : "";
+    pintarResumenParejas(resultado.parejas, resultado);
     pintarResumenAlmuerzos(resultado.almuerzos);
   } catch (error) {
     console.warn("No fue posible cargar el resumen:", error);
@@ -2724,6 +2739,57 @@ function pintarResumenVirtuales(r) {
   ];
   document.getElementById("virResumenCifras").innerHTML = cifras.map(function(c) {
     return '<div class="alm-plato"><span>' + c[0] + "</span><strong>" + escaparTexto(String(c[1])) + "</strong></div>";
+  }).join("");
+}
+
+// PAR-9 (14/12/2026, pedido de Mauricio, maqueta A): en el retiro de parejas
+// las tarjetas hablan en parejas y sale el bloque «Parejas» con pagadas
+// completas, reservas y saldo por cobrar. El servidor manda parejas o null;
+// sin él (Fin de Año, Adviento) nada cambia.
+function pintarResumenParejas(p, resultado) {
+  const seccion = document.getElementById("parResumen");
+  if (!p) {
+    seccion.hidden = true;
+    return;
+  }
+  seccion.hidden = false;
+  function poner(id, etiqueta, valor, desglose) {
+    const v = document.getElementById(id);
+    v.previousElementSibling.textContent = etiqueta;
+    v.textContent = valor;
+    document.getElementById(id + "Desglose").textContent = desglose;
+  }
+  const par = function (n) { return n + (n === 1 ? " pareja" : " parejas"); };
+  poner("statInventario", "Cupos", par(p.cupos), p.cuposPersonas + " personas");
+  poner("statVendidas", "Inscritas", par(p.inscritas), p.inscritasPersonas + " personas");
+  poner("statDisponibles", "Disponibles", par(p.disponibles), "de " + p.cupos + " abiertas al público");
+  document.getElementById("statIngresosDesglose").textContent =
+    "Pagos completos: " + formatearMoneda(p.ingresosCompletos) + "\nReservas: " + formatearMoneda(p.ingresosReservas);
+  poner("statCompradores", "Compras", resultado.compras != null ? resultado.compras : p.inscritas,
+    p.completas + p.saldoPagado + " completas · " + p.conReserva + " con reserva");
+  const limite = String(p.saldoHasta || "").match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+  let cuando = "";
+  if (limite) {
+    const dias = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+    const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+    const d = new Date(Number(limite[1]), Number(limite[2]) - 1, Number(limite[3]));
+    const h = Number(limite[4]);
+    cuando = " · el saldo vence el " + dias[d.getDay()] + " " + d.getDate() + " de " + meses[d.getMonth()] + ", " +
+      ((h % 12) || 12) + ":" + limite[5] + (h >= 12 ? " p. m." : " a. m.");
+  }
+  document.getElementById("parResumenTexto").textContent =
+    p.inscritas + " de " + p.cupos + " parejas inscritas" + cuando;
+  const pct = function (n) { return p.cupos ? Math.min(100, n * 100 / p.cupos).toFixed(1) + "%" : "0%"; };
+  document.getElementById("parBarraCompletas").style.width = pct(p.completas + p.saldoPagado);
+  document.getElementById("parBarraReserva").style.width = pct(p.conReserva);
+  const cifras = [
+    ["Pagaron completo", par(p.completas + p.saldoPagado)],
+    ["Con reserva (deben saldo)", par(p.conReserva)],
+    ["Saldo por cobrar", formatearMoneda(p.saldoPorCobrar)],
+    ["Saldo ya pagado", par(p.saldoPagado)]
+  ];
+  document.getElementById("parResumenCifras").innerHTML = cifras.map(function (c) {
+    return '<div class="alm-plato"><span>' + escaparTexto(c[0]) + "</span><strong>" + escaparTexto(String(c[1])) + "</strong></div>";
   }).join("");
 }
 
