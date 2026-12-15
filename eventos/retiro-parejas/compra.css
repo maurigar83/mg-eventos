@@ -20,6 +20,7 @@ h1,h2,h3{margin:0}
 .organiza{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--dorado-texto);text-transform:uppercase}
 .titulo{font-size:34px;line-height:1.08;font-weight:800;color:var(--azul);margin:6px 0 4px}
 .lema{font-size:22px;margin-bottom:16px}
+.solo-parejas{margin:0 0 16px;padding:8px 12px;border-radius:10px;background:#f3e8ff;color:#4a1d6b;font-size:18px}
 .datos{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
 .datos li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:15px}
 .datos svg{width:22px;height:22px;stroke:var(--vino);fill:none;stroke-width:1.8;margin-top:1px}
