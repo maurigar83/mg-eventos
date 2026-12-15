@@ -165,7 +165,7 @@
       var nodo = tpl.content.firstElementChild.cloneNode(true);
       var n = i + 1;
       texto(nodo.querySelector(".js-tit"), "Persona " + n);
-      ["nombre", "apellido", "cedula"].forEach(function (campo) {
+      ["nombre", "apellido", "cedula", "edad"].forEach(function (campo) {
         var input = nodo.querySelector(".js-" + campo);
         var label = input.closest(".campo").querySelector("label");
         input.id = "a" + n + "-" + campo;
@@ -182,6 +182,7 @@
         nodo.querySelector(".js-apellido").value = previo.apellido;
         nodo.querySelector(".js-cedula").value = previo.cedula;
         nodo.querySelector(".js-tipodoc").value = previo.tipoDocumento;
+        nodo.querySelector(".js-edad").value = previo.edad;
         ajustarDocumento(nodo.querySelector(".js-tipodoc"));
         var soy = nodo.querySelector(".js-soyyo-check");
         if (soy) soy.checked = previo.soyYo;
@@ -217,6 +218,7 @@
       apellido: nodo.querySelector(".js-apellido").value.trim(),
       tipoDocumento: nodo.querySelector(".js-tipodoc").value,
       cedula: limpiarDocumento(nodo.querySelector(".js-tipodoc").value, nodo.querySelector(".js-cedula").value),
+      edad: nodo.querySelector(".js-edad").value.replace(/\D/g, ""),
       transporte: hayTransporte() && transporteElegido() === "SI",
       soyYo: !!(soy && soy.checked)
     };
@@ -325,6 +327,9 @@
       var malos = false;
       malos = !marcarMalo(nodo.querySelector(".js-nombre"), a.nombre.length < 2) || malos;
       malos = !marcarMalo(nodo.querySelector(".js-apellido"), a.apellido.length < 2) || malos;
+      // Edad (para ubicar a las parejas por pisos): años cumplidos, de 10 a 99.
+      var edadMala = !a.edad || Number(a.edad) < 10 || Number(a.edad) > 99;
+      if (!marcarMalo(nodo.querySelector(".js-edad"), edadMala)) errores.push("la edad de la persona " + (i + 1) + " (años cumplidos)");
       var cedMala = documentoMalo(a.tipoDocumento, a.cedula);
       var repetida = false;
       // WEB-8: el documento de quien inscribe se puede repetir (entradas a su nombre).
@@ -336,7 +341,7 @@
       malos = !marcarMalo(nodo.querySelector(".js-cedula"), cedMala) || malos;
       if (malos && !cedMala) errores.push("los datos de la persona " + (i + 1));
       else if (cedMala && !repetida) errores.push("el documento de la persona " + (i + 1));
-      return { nombre: a.nombre, apellido: a.apellido, tipoDocumento: a.tipoDocumento, cedula: a.cedula, transporte: a.transporte };
+      return { nombre: a.nombre, apellido: a.apellido, tipoDocumento: a.tipoDocumento, cedula: a.cedula, edad: Number(a.edad), transporte: a.transporte };
     });
     if (hayTransporte()) {
       var sinElegir = !transporteElegido();
