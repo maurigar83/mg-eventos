@@ -2763,11 +2763,14 @@ function pintarResumenParejas(p, resultado) {
   // PAR-12 (17/12/2026, pedido de Mauricio): el cupo se cuenta en habitaciones
   // (una por pareja), así que la tarjeta Cupos dice «habitaciones».
   const hab = function (n) { return n + (n === 1 ? " habitación" : " habitaciones"); };
-  poner("statInventario", "Cupos", hab(p.cupos), p.cuposPersonas + " personas");
   // Habitación compartida (17/12/2026, pedido de Mauricio): las compartidas
   // aparte de las dobles, que son las que tienen cupo.
   const compartidas = Number(p.compartidas) || 0;
   const dobles = p.dobles != null ? p.dobles : p.inscritas - compartidas;
+  const habComp = Number(p.habitacionesCompartidas) || 0;
+  poner("statInventario", "Cupos", hab(p.cupos) + " dobles", habComp
+    ? "y " + habComp + (habComp === 1 ? " habitación compartida" : " habitaciones compartidas") + " · " + p.cuposPersonas + " personas en dobles"
+    : p.cuposPersonas + " personas");
   poner("statVendidas", "Inscritas", par(p.inscritas), p.inscritasPersonas + " personas · " +
     dobles + " dobles + " + compartidas + " en compartidas");
   poner("statDisponibles", "Disponibles", par(p.disponibles), "de " + p.cupos + " habitaciones dobles abiertas al público");
