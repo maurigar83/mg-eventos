@@ -2760,7 +2760,10 @@ function pintarResumenParejas(p, resultado) {
     document.getElementById(id + "Desglose").textContent = desglose;
   }
   const par = function (n) { return n + (n === 1 ? " pareja" : " parejas"); };
-  poner("statInventario", "Cupos", par(p.cupos), p.cuposPersonas + " personas");
+  // PAR-12 (17/12/2026, pedido de Mauricio): el cupo se cuenta en habitaciones
+  // (una por pareja), así que la tarjeta Cupos dice «habitaciones».
+  const hab = function (n) { return n + (n === 1 ? " habitación" : " habitaciones"); };
+  poner("statInventario", "Cupos", hab(p.cupos), p.cuposPersonas + " personas");
   poner("statVendidas", "Inscritas", par(p.inscritas), p.inscritasPersonas + " personas");
   poner("statDisponibles", "Disponibles", par(p.disponibles), "de " + p.cupos + " abiertas al público");
   document.getElementById("statIngresosDesglose").textContent =
