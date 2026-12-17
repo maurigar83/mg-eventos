@@ -69,7 +69,7 @@
       var tr = r.transporte || {};
       if (tr.hora) todos(".js-bus-hora").forEach(function (el) { texto(el, String(tr.hora).trim()); });
       if (tr.salida) todos(".js-bus-salida").forEach(function (el) { texto(el, tr.salida); });
-      if (r.agotado) return cerrarVenta("Los cupos se agotaron.");
+      if (r.agotado) return marcarAgotado();
       if (!r.abierta && r.abre) return avisoApertura(r);
       if (!r.abierta) return cerrarVenta(r.motivo || "La inscripción en línea no está abierta.");
       todos(".js-inscribirme").forEach(function (b) { fijarBoton(b, "Inscribirme", false); });
@@ -87,11 +87,20 @@
     texto(b, txt);
   }
 
-  function cerrarVenta(motivo) {
-    todos(".js-inscribirme").forEach(function (b) { fijarBoton(b, "Inscripción cerrada", true); });
+  function cerrarVenta(motivo, botonTxt) {
+    todos(".js-inscribirme").forEach(function (b) { fijarBoton(b, botonTxt || "Inscripción cerrada", true); });
     var aviso = $("avisoCerrada");
     texto(aviso, motivo);
     aviso.classList.remove("oculto");
+  }
+
+  // Agotado: botón «Cupos agotados», sello sobre el QR del flyer y fuera
+  // los textos que invitan a inscribirse o pagar (.js-venta).
+  function marcarAgotado() {
+    cerrarVenta("Los cupos se agotaron.", "Cupos agotados");
+    var sello = $("selloAgotado");
+    if (sello) sello.classList.remove("oculto");
+    todos(".js-venta").forEach(function (el) { el.classList.add("oculto"); });
   }
 
   // Aún no abre (fila "Venta abre" de la Configuración del evento): aviso

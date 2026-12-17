@@ -176,6 +176,36 @@
             color: #ffffff;
             opacity: .85;
         }
+        .event-card.agotado-card .event-image-link {
+            position: relative;
+        }
+        .sello-agotado {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 11%;
+            padding: 10px 10px 9px;
+            background: rgba(122, 20, 32, .93);
+            border-top: 2px solid #E8B84A;
+            border-bottom: 2px solid #E8B84A;
+            color: #ffffff;
+            line-height: 1.3;
+            text-align: center;
+        }
+        .sello-agotado b {
+            display: block;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: .26em;
+        }
+        .sello-agotado span {
+            display: block;
+            margin-top: 2px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: .08em;
+            color: #F4D58D;
+        }
         .event-image {
             display: block;
             width: 100%;
@@ -382,16 +412,18 @@
                         </div>
                     </div>
                 </article>
-                <article class="event-card">
-                    <a data-umami-event="inscribirme" data-umami-event-lugar="flyer" href="fin-de-ano/index.html" class="event-image-link" aria-label="Inscribirme en el Retiro Espiritual de Fin de Año">
+                <article class="event-card agotado-card">
+                    <a data-umami-event="ver-evento" data-umami-event-lugar="flyer" href="fin-de-ano/index.html" class="event-image-link" aria-label="Ver el Retiro Espiritual de Fin de Año (cupos agotados)">
                         <img src="../images/cartelera-fin-de-ano-v2-600.jpg" srcset="../images/cartelera-fin-de-ano-v2-600.jpg 600w, ../images/cartelera-fin-de-ano-v2.jpg 1080w" sizes="(max-width: 700px) 92vw, 280px" alt="Retiro Espiritual de Fin de Año con la Parroquia Santa María de los Ángeles: sábado 26 de diciembre, 8:00 a. m. a 5:00 p. m., Seminario Mayor de Medellín. Donación $180.000, incluye transporte, media mañana, almuerzo, algo y material de trabajo." class="event-image" width="600" height="900" loading="lazy" decoding="async">
+                        <span class="sello-agotado" aria-hidden="true"><b>AGOTADO</b><span>Cupos presenciales agotados</span></span>
                     </a>
                     <div class="event-content">
                         <h2>RETIRO DE FIN DE AÑO</h2>
                         <span class="event-date">SÁBADO 26 DE DICIEMBRE DE 2026</span>
                         <p>Retiro espiritual con la Parroquia Santa María de los Ángeles en el Seminario Mayor de Medellín.</p>
                         <div class="event-actions">
-                            <a data-umami-event="inscribirme" data-umami-event-lugar="boton" href="fin-de-ano/index.html" class="event-button">INSCRIBIRME</a>
+                            <a data-umami-event="ver-evento" data-umami-event-lugar="boton" href="fin-de-ano/index.html" class="event-button">VER EVENTO</a>
+                            <span class="event-button agotado" aria-disabled="true">AGOTADO</span>
                             <a data-umami-event="whatsapp" data-umami-event-lugar="cartelera" href="https://api.whatsapp.com/send/?phone=573001014450&text=Quiero+m%C3%A1s+informaci%C3%B3n+del+%2ARetiro+Espiritual+de+Fin+de+A%C3%B1o%2A&type=phone_number&app_absent=0" class="event-button more-info-button" target="_blank" rel="noopener noreferrer">MÁS INFO</a>
                         </div>
                     </div>
