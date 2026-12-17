@@ -2764,8 +2764,13 @@ function pintarResumenParejas(p, resultado) {
   // (una por pareja), así que la tarjeta Cupos dice «habitaciones».
   const hab = function (n) { return n + (n === 1 ? " habitación" : " habitaciones"); };
   poner("statInventario", "Cupos", hab(p.cupos), p.cuposPersonas + " personas");
-  poner("statVendidas", "Inscritas", par(p.inscritas), p.inscritasPersonas + " personas");
-  poner("statDisponibles", "Disponibles", par(p.disponibles), "de " + p.cupos + " abiertas al público");
+  // Habitación compartida (17/12/2026, pedido de Mauricio): las compartidas
+  // aparte de las dobles, que son las que tienen cupo.
+  const compartidas = Number(p.compartidas) || 0;
+  const dobles = p.dobles != null ? p.dobles : p.inscritas - compartidas;
+  poner("statVendidas", "Inscritas", par(p.inscritas), p.inscritasPersonas + " personas · " +
+    dobles + " dobles + " + compartidas + " en compartidas");
+  poner("statDisponibles", "Disponibles", par(p.disponibles), "de " + p.cupos + " habitaciones dobles abiertas al público");
   document.getElementById("statIngresosDesglose").textContent =
     "Pagos completos: " + formatearMoneda(p.ingresosCompletos) + "\nReservas: " + formatearMoneda(p.ingresosReservas);
   poner("statCompradores", "Compras", resultado.compras != null ? resultado.compras : p.inscritas,
@@ -2781,9 +2786,9 @@ function pintarResumenParejas(p, resultado) {
       ((h % 12) || 12) + ":" + limite[5] + (h >= 12 ? " p. m." : " a. m.");
   }
   document.getElementById("parResumenTexto").textContent =
-    p.inscritas + " de " + p.cupos + " parejas inscritas" + cuando;
+    dobles + " de " + p.cupos + " habitaciones dobles ocupadas · " + compartidas + " parejas en compartidas" + cuando;
   const pct = function (n) { return p.cupos ? Math.min(100, n * 100 / p.cupos).toFixed(1) + "%" : "0%"; };
-  document.getElementById("parBarraCompletas").style.width = pct(p.completas + p.saldoPagado);
+  document.getElementById("parBarraCompletas").style.width = pct(p.completas + p.saldoPagado - compartidas);
   document.getElementById("parBarraReserva").style.width = pct(p.conReserva);
   const cifras = [
     ["Pagaron completo", par(p.completas + p.saldoPagado)],
