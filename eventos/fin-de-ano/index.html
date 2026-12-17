@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/mg-header.css">
-<link rel="stylesheet" href="compra.css?v=22">
+<link rel="stylesheet" href="compra.css?v=23">
 </head>
 <body>
 <header class="mg-header">
@@ -45,7 +45,10 @@
 <!-- ===================== 1. Página del retiro ===================== -->
 <section class="pantalla" id="p-evento">
   <div class="hero">
-    <img class="flyer" src="../../images/flyer-fin-de-ano.jpg?v=4" alt="Retiro Espiritual de Fin de Año: sábado 26 de diciembre, 8:00 a. m. a 5:00 p. m., Seminario Mayor de Medellín. Donación $180.000, incluye transporte, media mañana, almuerzo, algo y material de trabajo." width="1920" height="1080">
+    <div class="flyer-caja">
+      <img class="flyer" src="../../images/flyer-fin-de-ano.jpg?v=4" alt="Retiro Espiritual de Fin de Año: sábado 26 de diciembre, 8:00 a. m. a 5:00 p. m., Seminario Mayor de Medellín. Donación $180.000, incluye transporte, media mañana, almuerzo, algo y material de trabajo." width="1920" height="1080">
+      <div class="qr-agotado oculto" id="selloAgotado" aria-hidden="true"><b>AGOTADO</b><span>Cupos presenciales</span></div>
+    </div>
     <aside class="lado">
       <div class="organiza">Parroquia Santa María de los Ángeles</div>
       <h1 class="titulo">Retiro Espiritual de Fin de Año</h1>
@@ -58,11 +61,11 @@
       </ul>
       <div class="donacion"><span>DONACIÓN</span><strong class="js-precio">$180.000</strong></div>
       <div class="nota">Por persona. Todo incluido, sin cargos adicionales.</div>
-      <div class="cupos"><div class="barra"><i></i></div><p id="textoCupos">Cupos limitados · se asignan por orden de inscripción</p></div>
+      <div class="cupos js-venta"><div class="barra"><i></i></div><p id="textoCupos">Cupos limitados · se asignan por orden de inscripción</p></div>
       <button type="button" class="boton js-inscribirme" disabled>Cargando…</button>
-      <p class="guia">¿Primera vez? <a href="como-comprar/" target="_blank" rel="noopener">Mira el paso a paso ↗</a></p>
-      <div class="medios"><span><img src="../../images/pagos/pse.svg" alt="" width="20" height="20">PSE</span><span><img src="../../images/pagos/nequi.svg" alt="" width="20" height="20">Nequi</span><span><img src="../../images/pagos/bancolombia.svg" alt="" width="20" height="20">Botón Bancolombia</span></div>
-      <div class="seguro">Pago seguro con <img class="logo-bold" src="../../images/pagos/bold.svg" alt="Bold" width="48" height="17"></div>
+      <p class="guia js-venta">¿Primera vez? <a href="como-comprar/" target="_blank" rel="noopener">Mira el paso a paso ↗</a></p>
+      <div class="medios js-venta"><span><img src="../../images/pagos/pse.svg" alt="" width="20" height="20">PSE</span><span><img src="../../images/pagos/nequi.svg" alt="" width="20" height="20">Nequi</span><span><img src="../../images/pagos/bancolombia.svg" alt="" width="20" height="20">Botón Bancolombia</span></div>
+      <div class="seguro js-venta">Pago seguro con <img class="logo-bold" src="../../images/pagos/bold.svg" alt="Bold" width="48" height="17"></div>
       <div class="cerrada oculto" id="avisoCerrada" role="status"></div>
     </aside>
     <div class="abajo">
@@ -72,7 +75,7 @@
         <div class="bloque"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 18v3"/></svg></div><h3>Tu entrada</h3><p>Te llega por WhatsApp y correo con un QR personal. Si el QR no lee, en la entrada te piden el <b>número de documento</b> que aparece en ella.</p></div>
         <div class="bloque"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v8H7zM5 11h14v3H5zM7 14v7M17 14v7"/></svg></div><h3>Puestos en el auditorio</h3><p>Son <b>por orden de llegada</b>. No se guardan puestos para otras personas.</p></div>
       </div>
-      <div class="aviso-estafa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Inscríbete solo aquí.</b> Las entradas las envía únicamente MG Eventos, desde su WhatsApp oficial o desde boletas@mgeventos.co.</span></div>
+      <div class="aviso-estafa js-venta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Inscríbete solo aquí.</b> Las entradas las envía únicamente MG Eventos, desde su WhatsApp oficial o desde boletas@mgeventos.co.</span></div>
     </div>
   </div>
   <div class="fijo-cel">
@@ -252,7 +255,7 @@
 <script src="config-pagos.js?v=3"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script src="../../assets/mg-header.js"></script>
-<script src="compra.js?v=18"></script>
+<script src="compra.js?v=20"></script>
 <script src="invitacion.js?v=1"></script>
 </body>
 </html>
