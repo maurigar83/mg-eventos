@@ -21,6 +21,25 @@
   var tsIntentos = 0;
   var pendiente = false;
 
+  // PAR-2: código de acceso que trae el QR del encuentro (?c=). Se guarda
+  // solo en esta pestaña y se quita de la barra de direcciones para que no
+  // quede a la vista si alguien comparte el enlace.
+  var ACCESO = (function () {
+    var c = "";
+    try {
+      var u = new URL(location.href);
+      c = (u.searchParams.get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20);
+      if (c) {
+        sessionStorage.setItem("mgAcceso", c);
+        u.searchParams.delete("c");
+        history.replaceState(null, "", u.pathname + u.search + u.hash);
+      } else {
+        c = sessionStorage.getItem("mgAcceso") || "";
+      }
+    } catch (e) { /* sin sessionStorage: solo vale el enlace */ }
+    return c;
+  })();
+
   function $(id) { return document.getElementById(id); }
   function todos(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
   function pesos(n) { return "$" + Math.round(Number(n) || 0).toLocaleString("es-CO").replace(/,/g, "."); }
@@ -59,7 +78,7 @@
 
   /* ---------------- Página del retiro ---------------- */
   function cargarEvento() {
-    api("GET", "/api/evento?evento=" + encodeURIComponent(EVENTO)).then(function (r) {
+    api("GET", "/api/evento?evento=" + encodeURIComponent(EVENTO) + (ACCESO ? "&c=" + encodeURIComponent(ACCESO) : "")).then(function (r) {
       if (!r.ok) return cerrarVenta("La inscripción en línea no está disponible en este momento.");
       info = r;
       todos(".js-precio").forEach(function (el) { texto(el, pesos(r.precio)); });
@@ -306,6 +325,7 @@
       errores: errores,
       pedido: {
         evento: EVENTO,
+        acceso: ACCESO,
         comprador: {
           nombre: nombre.value.trim(),
           apellido: apellido.value.trim(),
