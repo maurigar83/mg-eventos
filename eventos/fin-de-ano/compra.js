@@ -88,7 +88,9 @@
       var tr = r.transporte || {};
       if (tr.hora) todos(".js-bus-hora").forEach(function (el) { texto(el, String(tr.hora).trim()); });
       if (tr.salida) todos(".js-bus-salida").forEach(function (el) { texto(el, tr.salida); });
-      if (r.agotado) return marcarAgotado();
+      // Con código de acceso (cupos reasignados): quien no trae el enlace
+      // correcto ve «agotado», no «abren pronto».
+      if (r.agotado || (r.privada && !r.abierta && !r.abre)) return marcarAgotado();
       if (!r.abierta && r.abre) return avisoApertura(r);
       if (!r.abierta) return cerrarVenta(r.motivo || "La inscripción en línea no está abierta.");
       todos(".js-inscribirme").forEach(function (b) { fijarBoton(b, "Inscribirme", false); });
