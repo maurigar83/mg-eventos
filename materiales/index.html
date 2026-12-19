@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ab152bd646bc4b7294493e31e491c90e"}'></script>
+<!-- End Cloudflare Web Analytics -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Material del retiro | MG Eventos</title>
+<link rel="icon" type="image/png" href="../images/mg-eventos-logo-circulo.png">
+<link rel="stylesheet" href="../assets/mg-header.css">
+<script src="../assets/mg-header.js" defer></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Montserrat',Arial,sans-serif;background:#FBF8F2;color:#141B2D}
+main{max-width:640px;margin:0 auto;padding:26px 18px 48px}
+h1{font-size:1.6rem;line-height:1.2;margin-bottom:6px}
+.sub{color:#8A5E2E;margin-bottom:22px;font-size:1rem}
+.tema{background:#fff;border:1px solid #eee;border-radius:14px;padding:16px;margin-bottom:14px}
+.tema h2{font-size:1.15rem}
+.tema p{color:#555;font-size:.95rem;margin-top:3px}
+.acciones{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.acciones a{flex:1 1 140px;text-align:center;text-decoration:none;font-weight:700;border-radius:9px;padding:12px;font-size:1rem}
+.abrir{background:#C4924F;color:#fff}
+.descargar{background:#fff;color:#8A5E2E;border:2px solid #C4924F}
+.acciones a:focus-visible{outline:3px solid #141B2D;outline-offset:2px}
+.aviso{background:#fff;border:1px dashed #C4924F;border-radius:14px;padding:16px;color:#555;margin-bottom:14px}
+.pie{font-size:.8rem;color:#777;text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<header class="mg-header">
+<div class="mg-header-inner">
+<a href="https://mgeventos.co/index.html" class="mg-brand" aria-label="MG Eventos - Inicio">
+<img class="mg-brand-circulo" src="../images/mg-eventos-logo-circulo.png" alt="">
+<span class="mg-brand-divisor" aria-hidden="true"></span>
+<span class="mg-brand-eslogan" aria-hidden="true">Idəas quə co<span class="sin-espacio">n</span><span class="mg-schwa">ə</span>ctan</span>
+</a>
+</div>
+</header>
+<main>
+<h1 id="titulo">Material del retiro</h1>
+<p class="sub" id="sub">Cargando…</p>
+<div id="lista" aria-live="polite"></div>
+<p class="pie">Material para quienes están inscritos en el retiro. Si no abre, escríbenos por WhatsApp al +57 300 101 4450.</p>
+</main>
+<script src="../config.js"></script>
+<script>
+(function(){
+  var e=(new URLSearchParams(location.search).get('e')||'').replace(/[^A-Za-z0-9-]/g,'');
+  var lista=document.getElementById('lista'),sub=document.getElementById('sub'),titulo=document.getElementById('titulo');
+  function nodo(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n}
+  function enlace(href,txt,cls){var a=nodo('a',cls,txt);a.href=href;a.rel='noopener';return a}
+  function seguro(u){return typeof u==='string'&&u.indexOf('https://drive.google.com/')===0}
+  function pintar(r){
+    lista.textContent='';
+    titulo.textContent=r.evento||'Material del retiro';
+    var n=r.temas.length;
+    if(!n){sub.textContent='Aún no hay material disponible.';lista.appendChild(nodo('p','aviso','Los temas se irán publicando durante el retiro. Vuelve a esta página más tarde.'));return}
+    sub.textContent=r.proximos>0?'Hay más temas por publicar; esta página se actualiza sola.':'Material del retiro';
+    r.temas.forEach(function(t){
+      if(!seguro(t.ver)||!seguro(t.descargar))return;
+      var d=nodo('section','tema');
+      d.appendChild(nodo('h2','',t.titulo));
+      if(t.descripcion)d.appendChild(nodo('p','',t.descripcion));
+      var a=nodo('div','acciones');
+      a.appendChild(enlace(t.ver,'Abrir PDF','abrir'));
+      a.appendChild(enlace(t.descargar,'Descargar','descargar'));
+      d.appendChild(a);lista.appendChild(d);
+    });
+  }
+  function cargar(){
+    if(!e){sub.textContent='Este enlace no está completo.';return}
+    fetch(CONFIG.SEGURIDAD_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion:'material_listar',evento:e})})
+      .then(function(r){return r.json()})
+      .then(function(r){if(r&&r.ok)pintar(r);else sub.textContent=(r&&r.mensaje)||'No pudimos cargar el material.'})
+      .catch(function(){if(!lista.children.length)sub.textContent='No pudimos cargar el material. Revisa tu conexión e intenta de nuevo.'});
+  }
+  cargar();setInterval(cargar,60000);
+})();
+</script>
+</body>
+</html>

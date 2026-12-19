@@ -92,6 +92,12 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
   («Cambiar de evento») abre las fichas; el login de `index.html` olvida el
   evento. El Resumen de `reportes.html` pinta el bloque de virtuales, de
   transporte (bus) y de almuerzos solo si el evento los tiene.
+- `materiales/`: material de los retiros (`mgeventos.co/materiales/?e=<ID del evento>`).
+  Lo abre el botón «Ver material» de la plantilla de WhatsApp `material_retiro`.
+  Pide la lista a la acción pública `material_listar` de la API: solo llegan los
+  temas cuya hora ya pasó (el candado está en el servidor, los PDF viven en
+  Drive y no en este repo). Cada tema trae «Abrir PDF» y «Descargar»; la página
+  se actualiza sola cada minuto. Sin CSP propia, con analítica, `noindex`.
 - `adviento/almuerzo/`: destino del botón "Pedir mi almuerzo" de la plantilla
   de WhatsApp (Meta no acepta enlaces wa.me en los botones). La página
   redirige al chat de quien toma los pedidos. No cambiar la URL mientras la
