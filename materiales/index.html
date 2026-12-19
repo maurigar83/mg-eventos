@@ -14,17 +14,26 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Montserrat',Arial,sans-serif;background:#FBF8F2;color:#141B2D}
-main{max-width:640px;margin:0 auto;padding:26px 18px 48px}
-h1{font-size:1.6rem;line-height:1.2;margin-bottom:6px}
-.sub{color:#8A5E2E;margin-bottom:22px;font-size:1rem}
-.tema{background:#fff;border:1px solid #eee;border-radius:14px;padding:16px;margin-bottom:14px}
-.tema h2{font-size:1.15rem}
-.tema p{color:#555;font-size:.95rem;margin-top:3px}
+.hero{background:linear-gradient(135deg,#7A1B3A 0%,#5E1630 55%,#1F3A6B 140%);color:#fff;text-align:center;padding:26px 18px 34px;border-radius:0 0 28px 28px}
+.hero img{width:150px;height:auto;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.hero h1{font-size:1.55rem;line-height:1.2;margin-top:16px}
+.hero .sub{color:#F3D9A4;margin-top:8px;font-size:1rem;font-weight:600}
+main{max-width:640px;margin:0 auto;padding:22px 18px 48px}
+.tema{background:#fff;border:1px solid #eadfcd;border-radius:16px;padding:16px;margin-bottom:14px;display:flex;gap:14px;box-shadow:0 2px 8px rgba(94,22,48,.06)}
+.num{flex:0 0 38px;height:38px;border-radius:50%;background:#7A1B3A;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.cuerpo{flex:1;min-width:0}
+.tema h2{font-size:1.1rem;line-height:1.25;color:#5E1630}
+.tema p{color:#555;font-size:.92rem;margin-top:4px}
 .acciones{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.acciones a{flex:1 1 140px;text-align:center;text-decoration:none;font-weight:700;border-radius:9px;padding:12px;font-size:1rem}
-.abrir{background:#C4924F;color:#fff}
-.descargar{background:#fff;color:#8A5E2E;border:2px solid #C4924F}
+.acciones a{flex:1 1 130px;text-align:center;text-decoration:none;font-weight:700;border-radius:10px;padding:12px;font-size:1rem}
+.abrir{background:#7A1B3A;color:#fff}
+.descargar{background:#fff;color:#7A1B3A;border:2px solid #7A1B3A}
 .acciones a:focus-visible{outline:3px solid #141B2D;outline-offset:2px}
+.tema.cerrado{background:#f4f1ea;border-style:dashed}
+.tema.cerrado .num{background:#b9b2a4}
+.tema.cerrado h2{color:#6b6b6b}
+.tema.cerrado .acciones a{background:#e6e1d6;color:#8a8a8a;border:2px solid #e6e1d6;cursor:not-allowed;pointer-events:none}
+.cuando{color:#8A5E2E!important;font-weight:700;margin-top:8px!important}
 .aviso{background:#fff;border:1px dashed #C4924F;border-radius:14px;padding:16px;color:#555;margin-bottom:14px}
 .pie{font-size:.8rem;color:#777;text-align:center;margin-top:24px}
 </style>
@@ -39,9 +48,12 @@ h1{font-size:1.6rem;line-height:1.2;margin-bottom:6px}
 </a>
 </div>
 </header>
-<main>
+<section class="hero">
+<img src="../images/parroquia-logo.png" alt="Parroquia Santa María de los Ángeles, Medellín">
 <h1 id="titulo">Material del retiro</h1>
 <p class="sub" id="sub">Cargando…</p>
+</section>
+<main>
 <div id="lista" aria-live="polite"></div>
 <p class="pie">Si no abre, escríbenos por WhatsApp al +57 300 101 4450.</p>
 </main>
@@ -56,19 +68,39 @@ h1{font-size:1.6rem;line-height:1.2;margin-bottom:6px}
   function pintar(r){
     lista.textContent='';
     titulo.textContent=r.evento||'Material del retiro';
-    var n=r.temas.length;
-    if(!n){sub.textContent='Aún no hay material disponible.';lista.appendChild(nodo('p','aviso','Los temas se irán publicando durante el retiro. Vuelve a esta página más tarde.'));return}
+    var n=r.temas.length,cer=r.cerrados||[];
+    if(!n&&!cer.length){sub.textContent='Aún no hay material disponible.';lista.appendChild(nodo('p','aviso','Los temas se irán publicando durante el retiro. Vuelve a esta página más tarde.'));return}
     sub.textContent=r.proximos>0?'Hay más temas por publicar; esta página se actualiza sola.':'Material del retiro';
     r.temas.forEach(function(t){
       if(!seguro(t.ver)||!seguro(t.descargar))return;
-      var d=nodo('section','tema');
-      d.appendChild(nodo('h2','',t.titulo));
-      if(t.descripcion)d.appendChild(nodo('p','',t.descripcion));
+      var d=nodo('section','tema'),c=nodo('div','cuerpo');
+      d.appendChild(nodo('div','num',String(t.orden||'')));
+      c.appendChild(nodo('h2','',t.titulo));
+      if(t.descripcion)c.appendChild(nodo('p','',t.descripcion));
       var a=nodo('div','acciones');
       a.appendChild(enlace(t.ver,'Abrir PDF','abrir'));
       a.appendChild(enlace(t.descargar,'Descargar','descargar'));
-      d.appendChild(a);lista.appendChild(d);
+      c.appendChild(a);d.appendChild(c);lista.appendChild(d);
     });
+    cer.forEach(function(t){
+      var d=nodo('section','tema cerrado'),c=nodo('div','cuerpo');
+      d.appendChild(nodo('div','num',String(t.orden||'')));
+      c.appendChild(nodo('h2','',t.titulo));
+      if(t.descripcion)c.appendChild(nodo('p','',t.descripcion));
+      c.appendChild(nodo('p','cuando',t.abre?'🔒 Se abre '+cuando(t.abre):'🔒 Aún no está disponible'));
+      var a=nodo('div','acciones');
+      [['Abrir PDF','abrir'],['Descargar','descargar']].forEach(function(b){var x=nodo('a',b[1],b[0]);x.setAttribute('aria-disabled','true');a.appendChild(x)});
+      c.appendChild(a);d.appendChild(c);lista.appendChild(d);
+    });
+  }
+  function cuando(ms){
+    try{
+      var o={timeZone:'America/Bogota'},f=new Date(ms);
+      var dia=f.toLocaleDateString('es-CO',Object.assign({weekday:'long',day:'numeric',month:'long'},o));
+      var hora=f.toLocaleTimeString('es-CO',Object.assign({hour:'numeric',minute:'2-digit',hour12:true},o)).replace(/\u202f|\u00a0/g,' ');
+      var hoy=new Date().toLocaleDateString('es-CO',o)===f.toLocaleDateString('es-CO',o);
+      return (hoy?'hoy':'el '+dia)+' a las '+hora;
+    }catch(x){return 'más tarde'}
   }
   function cargar(){
     if(!e){sub.textContent='Este enlace no está completo.';return}
