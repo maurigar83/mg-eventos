@@ -8,12 +8,21 @@
   var CFG = window.MG_PAGOS || {};
   var API = String(CFG.url || "").replace(/\/+$/, "");
   var EVENTO = CFG.evento || "";
+  // Vista de demostración (solo en pruebas): ?demo=virtual simula la respuesta
+  // del servidor para ver la compra virtual sin depender de la API. No paga ni
+  // crea órdenes.
+  var DEMO = /(^|[?&])demo=virtual(&|$)/.test(location.search) && /(pages\.dev|localhost)$/.test(location.hostname);
   var CONSULTA_MS = 4000;
   var CONSULTA_MAX_MS = 10 * 60 * 1000;
 
   var info = { precio: 180000, maximo: 5, transporte: { activo: false } };
   var cantidad = 1;
   var enviando = false;
+  // VIR-FDA: modo «entrada virtual» (la página de la compra se reutiliza).
+  var virtualModo = false;
+  function virt() { return info.virtual || {}; }
+  function precioActual() { return Number(virtualModo ? virt().precio : info.precio) || 0; }
+  function maximoActual() { return Number(virtualModo ? virt().maximo : info.maximo) || 5; }
   // SEG-P4: verificación «no soy un robot» de Cloudflare Turnstile. El
   // Worker no crea la orden sin el token (vale una vez y 5 minutos).
   var tsId = null;
@@ -77,10 +86,78 @@
   }
 
   /* ---------------- Página del retiro ---------------- */
+  // El sello «AGOTADO» ya viene puesto sobre el QR del flyer desde el HTML (así
+  // no se ve el QR un instante y luego se tapa). Solo se quita cuando la venta
+  // NO está agotada.
+  function quitarSello() {
+    var sello = $("selloAgotado");
+    if (sello) sello.classList.add("oculto");
+  }
+
+  // VIR-FDA: aviso grande de presencial agotado y bloque de la entrada virtual.
+  function pintarVirtual(r) {
+    var v = r.virtual || {};
+    var agotadoPres = !!(r.agotado || (r.privada && !r.abierta && !r.abre));
+    var modoVirtual = agotadoPres && !!v.activa;
+    var sec = $("p-evento");
+    // Presencial agotado: franja vino bajo el flyer. Con la virtual activa, la
+    // página pasa a «modo virtual»: se esconde todo lo de la inscripción
+    // presencial y se muestra la tarjeta de compra y «Así funciona».
+    sec.classList.toggle("pres-agotado", agotadoPres);
+    sec.classList.toggle("modo-virtual", modoVirtual);
+    todos(".fijo-cel").forEach(function (el) { el.hidden = agotadoPres; });
+    if (!v.activa) return;
+    texto($("precioVirtual"), pesos(v.precio));
+    todos(".js-precio-virtual").forEach(function (el) { texto(el, pesos(v.precio)); });
+    var b = $("abrirVirtual"), f = $("abrirVirtualFijo");
+    if (v.abierta) { fijarBoton(b, "Quiero verlo desde casa", false); fijarBoton(f, "Comprar", false); }
+    else {
+      var t = v.agotado ? "Entradas virtuales agotadas" : "Aún no abre";
+      fijarBoton(b, t, true); fijarBoton(f, v.agotado ? "Agotadas" : t, true);
+    }
+  }
+
+  function aplicarModo() {
+    var v = virtualModo;
+    $("cajaVirtual").classList.toggle("oculto", !v);
+    $("cajaAsistentes").classList.toggle("oculto", v);
+    $("filaEntiendoVirtual").classList.toggle("oculto", !v);
+    $("avisoCesion").classList.toggle("oculto", v);
+    $("subCantidad2").classList.toggle("oculto", v);
+    $("lineaTransporte").hidden = v || !hayTransporte();
+    texto($("tituloCantidad"), v ? "¿Cuántos códigos virtuales?" : "¿Cuántas personas van?");
+    texto($("tituloComprador"), v ? "Quien compra" : "Quien hace la inscripción");
+    texto($("subComprador"), v ? "A este WhatsApp y correo llegan los códigos." : "A este WhatsApp y correo llegan las entradas. Documento: CC cédula de ciudadanía, CE cédula de extranjería, PPT permiso por protección temporal, TI tarjeta de identidad (menores).");
+    texto($("subCantidad1"), v ? "Máximo " + maximoActual() + " por compra. Cada código se usa en una sola pantalla a la vez." : "Máximo " + (Number(info.maximo) || 5) + " por inscripción. Cada entrada va a nombre de quien asiste, o a tu nombre si aún no sabes quién va.");
+    texto($("textoAcepta"), v
+      ? "Leí y acepto las condiciones de la entrada virtual y autorizo el tratamiento de mis datos. Sé que no hay devoluciones."
+      : "Leí y acepto las condiciones de la donación y de la entrada: no hay devoluciones si decido no asistir; puedo ceder mi entrada a otra persona hasta el 22 de diciembre.");
+    texto($("paso3"), v ? "3. TU CÓDIGO" : "3. TU ENTRADA");
+    cantidad = 1;
+    if (!v) pintarAsistentes(); else actualizarResumen();
+  }
+
+  function abrirLectura() {
+    var d = $("lectura");
+    $("entendiLectura").checked = false;
+    $("continuarVirtual").disabled = true;
+    if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+  }
+
+  function cerrarLectura() {
+    var d = $("lectura");
+    if (d.close) d.close(); else d.removeAttribute("open");
+  }
+
   function cargarEvento() {
-    api("GET", "/api/evento?evento=" + encodeURIComponent(EVENTO) + (ACCESO ? "&c=" + encodeURIComponent(ACCESO) : "")).then(function (r) {
-      if (!r.ok) return cerrarVenta("La inscripción en línea no está disponible en este momento.");
+    var pedir = DEMO
+      ? Promise.resolve({ ok: true, precio: 180000, maximo: 5, agotado: true, abierta: false,
+          transporte: { activo: true }, virtual: { activa: true, abierta: true, agotado: false, precio: 55000, maximo: 5 } })
+      : api("GET", "/api/evento?evento=" + encodeURIComponent(EVENTO) + (ACCESO ? "&c=" + encodeURIComponent(ACCESO) : ""));
+    pedir.then(function (r) {
+      if (!r.ok) { quitarSello(); return cerrarVenta("La inscripción en línea no está disponible en este momento."); }
       info = r;
+      pintarVirtual(r);
       todos(".js-precio").forEach(function (el) { texto(el, pesos(r.precio)); });
       texto($("maximo"), String(r.maximo || 5));
       // TRA-2: hora y punto de salida del bus salen de la Configuración
@@ -91,11 +168,13 @@
       // Con código de acceso (cupos reasignados): quien no trae el enlace
       // correcto ve «agotado», no «abren pronto».
       if (r.agotado || (r.privada && !r.abierta && !r.abre)) return marcarAgotado();
+      quitarSello();
       if (!r.abierta && r.abre) return avisoApertura(r);
       if (!r.abierta) return cerrarVenta(r.motivo || "La inscripción en línea no está abierta.");
       todos(".js-inscribirme").forEach(function (b) { fijarBoton(b, "Inscribirme", false); });
       pintarAsistentes();
     }).catch(function () {
+      quitarSello();
       cerrarVenta("No pudimos conectarnos. Revisa tu conexión y recarga la página.");
     });
   }
@@ -119,8 +198,6 @@
   // los textos que invitan a inscribirse o pagar (.js-venta).
   function marcarAgotado() {
     cerrarVenta("Los cupos se agotaron.", "Cupos agotados");
-    var sello = $("selloAgotado");
-    if (sello) sello.classList.remove("oculto");
     todos(".js-venta").forEach(function (el) { el.classList.add("oculto"); });
   }
 
@@ -149,6 +226,7 @@
   function hayTransporte() { return !!(info.transporte && info.transporte.activo); }
 
   function pintarAsistentes() {
+    if (virtualModo) { actualizarResumen(); return; }
     var caja = $("asistentes");
     var tpl = $("tplAsistente");
     // Conserva lo escrito al subir o bajar la cantidad.
@@ -266,17 +344,21 @@
   }
 
   function actualizarResumen() {
-    var total = cantidad * (Number(info.precio) || 0);
+    var total = cantidad * precioActual();
     texto($("cantidad"), String(cantidad));
-    texto($("lineaDonacion"), cantidad + " × donación de " + pesos(info.precio));
+    texto($("lineaDonacion"), virtualModo
+      ? cantidad + " × entrada virtual de " + pesos(precioActual())
+      : cantidad + " × donación de " + pesos(info.precio));
     texto($("subtotal"), pesos(total));
     texto($("total"), pesos(total));
-    texto($("pagar"), "Donar " + pesos(total));
+    texto($("pagar"), (virtualModo ? "Pagar " : "Donar ") + pesos(total));
     var conBus = todos("#asistentes .js-transporte").filter(function (c) { return c.checked; }).length;
     texto($("cuantosTransporte"), conBus === 1 ? "1 persona" : conBus + " personas");
-    texto($("textoApartado"), cantidad === 1 ? "tu cupo queda apartado" : "tus " + cantidad + " cupos quedan apartados");
+    texto($("textoApartado"), virtualModo
+      ? (cantidad === 1 ? "tu código queda apartado" : "tus " + cantidad + " códigos quedan apartados")
+      : (cantidad === 1 ? "tu cupo queda apartado" : "tus " + cantidad + " cupos quedan apartados"));
     $("menos").disabled = cantidad <= 1;
-    $("mas").disabled = cantidad >= (Number(info.maximo) || 5);
+    $("mas").disabled = cantidad >= maximoActual();
   }
 
   function marcarMalo(input, malo) {
@@ -301,7 +383,7 @@
     if (!marcarMalo(correo, !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo.value.trim()))) errores.push("un correo válido");
 
     var cedulas = {};
-    var asistentes = todos("#asistentes .asistente").map(function (nodo, i) {
+    var asistentes = virtualModo ? [] : todos("#asistentes .asistente").map(function (nodo, i) {
       ["js-nombre", "js-apellido"].forEach(function (c) { var el = nodo.querySelector("." + c); el.value = nombrePropio(el.value); });
       var a = leerAsistente(nodo);
       var malos = false;
@@ -320,6 +402,7 @@
       else if (cedMala && !repetida) errores.push("el documento de la persona " + (i + 1));
       return { nombre: a.nombre, apellido: a.apellido, tipoDocumento: a.tipoDocumento, cedula: a.cedula, transporte: a.transporte };
     });
+    if (virtualModo && !$("entiendoVirtual").checked) errores.push("confirmar que entiendes que el código es personal");
     if (!$("aceptaCondiciones").checked) errores.push("aceptar las condiciones");
     if (!$("autorizaDatos").checked) errores.push("autorizar el tratamiento de datos");
 
@@ -337,6 +420,8 @@
           correo: correo.value.trim()
         },
         asistentes: asistentes,
+        tipo: virtualModo ? "VIRTUAL" : "GENERAL",
+        cantidad: cantidad,
         aceptaCondiciones: $("aceptaCondiciones").checked,
         autorizaDatos: $("autorizaDatos").checked,
         volver: location.pathname.replace(/index\.html$/, "").replace(/([^/])$/, "$1/")
@@ -394,6 +479,7 @@
       if (malo) malo.focus();
       return;
     }
+    if (DEMO) { errorForm("Vista de demostración: aquí no se paga ni se crea ninguna orden."); return; }
     if (CFG.turnstile && !tsToken) {
       errorForm("Espera un momento: estamos verificando que no eres un robot (la casilla de abajo del formulario).");
       return;
@@ -494,8 +580,12 @@
   function pintarListo(r) {
     mostrar("p-listo");
     var n = (r.entradas || []).length || r.cantidad || 1;
-    texto($("listoTitulo"), n === 1 ? "¡Listo! Ya estás inscrito" : "¡Listo! Ya están inscritos");
-    texto($("listoTexto"), (r.nombre ? r.nombre + ", " : "") + "gracias por tu donación de " + pesos(r.monto) + ". " +
+    var esVirtual = r.tipo === "VIRTUAL" || r.modalidad === "VIRTUAL";
+    texto($("listoTitulo"), esVirtual
+      ? (n === 1 ? "¡Listo! Tu entrada virtual está pagada" : "¡Listo! Tus entradas virtuales están pagadas")
+      : (n === 1 ? "¡Listo! Ya estás inscrito" : "¡Listo! Ya están inscritos"));
+    texto($("listoTexto"), (r.nombre ? r.nombre + ", " : "") + (esVirtual ? "gracias por tu compra de " : "gracias por tu donación de ") + pesos(r.monto) + ". " +
+      (esVirtual ? "Tu código personal llega por WhatsApp y correo; entras con él en mgeventos.co/envivo el sábado 26 de diciembre desde las 8:00 a. m. Recuerda: es para ver desde casa, no para asistir, y no lo compartas. " : "") +
       (r.estado === "ENVIADA" ? "Ya te enviamos " + (n === 1 ? "la entrada" : "las " + n + " entradas") + "." : (n === 1 ? "En unos minutos te llega la entrada" : "En unos minutos te llegan las " + n + " entradas") + "."));
     var lista = $("listaEntradas");
     lista.textContent = "";
@@ -579,11 +669,36 @@
     $("formulario").addEventListener("submit", enviar);
     $("copiarRef").addEventListener("click", copiarReferencia);
     todos(".js-inscribirme").forEach(function (b) {
-      b.addEventListener("click", function () { mostrar("p-form"); $("cNombre").focus(); });
+      b.addEventListener("click", function () {
+        if (virtualModo) { virtualModo = false; aplicarModo(); }
+        mostrar("p-form"); $("cNombre").focus();
+      });
     });
-    $("volverEvento").addEventListener("click", function (ev) { ev.preventDefault(); mostrar("p-evento"); });
+    $("volverEvento").addEventListener("click", function (ev) {
+      ev.preventDefault();
+      if (virtualModo) { virtualModo = false; aplicarModo(); }
+      mostrar("p-evento");
+    });
+    $("abrirVirtual").addEventListener("click", abrirLectura);
+    $("abrirVirtualFijo").addEventListener("click", abrirLectura);
+    // La barra fija del celular se esconde mientras la tarjeta de compra se ve.
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (e) {
+        $("fijoVirtual").classList.toggle("tapada", e[0].isIntersecting);
+      }).observe($("abrirVirtual"));
+    }
+    $("cerrarLectura").addEventListener("click", cerrarLectura);
+    $("entendiLectura").addEventListener("change", function () { $("continuarVirtual").disabled = !$("entendiLectura").checked; });
+    $("continuarVirtual").addEventListener("click", function () {
+      if (!$("entendiLectura").checked) return;
+      cerrarLectura();
+      virtualModo = true;
+      aplicarModo();
+      mostrar("p-form");
+      $("cNombre").focus();
+    });
     $("menos").addEventListener("click", function () { if (cantidad > 1) { cantidad--; pintarAsistentes(); } });
-    $("mas").addEventListener("click", function () { if (cantidad < (Number(info.maximo) || 5)) { cantidad++; pintarAsistentes(); } });
+    $("mas").addEventListener("click", function () { if (cantidad < maximoActual()) { cantidad++; pintarAsistentes(); } });
     $("asistentes").addEventListener("change", function (ev) {
       if (ev.target.classList.contains("js-soyyo-check")) copiarSoyYo();
       actualizarResumen();

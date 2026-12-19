@@ -66,6 +66,11 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
   `config-pagos.js` y en la CSP de `index.html`. Sin analítica (la CSP la
   bloquea). `condiciones.html` son las condiciones de compra. Al cambiar
   `compra.js` o `compra.css`, subir su `?v=`.
+  Modo virtual: cuando `compra_info` dice que la presencial está agotada y la
+  virtual abierta, la página muestra la franja «PRESENCIAL AGOTADO», la
+  tarjeta «Vive el retiro desde casa», la ventana de lectura obligatoria y el
+  formulario virtual (clases `pres-agotado` y `modo-virtual`). El selector de
+  países del celular está en `assets/paises-telefono.*`.
   Invitación en video del padre (`invitacion.js`, `<dialog>` con
   `videos/invitacion-padre-freddy.mp4`; `#invitacion` la abre): la CSP
   lleva `media-src 'self'`. Al cambiar `invitacion.js`, subir su `?v=`.
