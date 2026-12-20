@@ -23,7 +23,9 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
   claves apuntan a la misma URL; no crear otra implementación.
 - `_config.yml`: le dice a GitHub Pages que no publique este `CLAUDE.md`.
 - Páginas públicas: `index.html` (inicio con intro animada y video),
-  `eventos/` (cartelera), `eventos/adviento/` (evento actual; los videos de los
+  `eventos/` (cartelera; las tarjetas realizadas usan `.event-card.realizado`
+  con el sello «EVENTO REALIZADO» y SOLD OUT: Adviento y, desde el 20/12/2026,
+  Retiro de Parejas), `eventos/adviento/` (evento actual; los videos de los
   sacerdotes están en la lista `SLIDES` al final del HTML), `servicios/`,
   `contacto/`, `politica-privacidad.html`, `terminos-servicio.html`,
   `eliminacion-datos.html`. Si cambia un proveedor que trata datos, actualizar
