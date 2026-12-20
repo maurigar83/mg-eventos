@@ -8,12 +8,12 @@
        Cloudflare Stream (video firmado). Sin analítica. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: https://*.cloudflarestream.com https://videodelivery.net https://*.videodelivery.net; connect-src https://*.workers.dev https://*.cloudflarestream.com https://videodelivery.net https://*.videodelivery.net; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>Transmisión en vivo · Retiro de Adviento · MG Eventos</title>
+  <title>Transmisión en vivo · Retiro Espiritual de Fin de Año · MG Eventos</title>
   <link rel="icon" href="../images/favicon-mg.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/mg-header.css">
-  <link rel="stylesheet" href="envivo.css?v=13">
+  <link rel="stylesheet" href="envivo.css?v=14">
 </head>
 <body>
   <header class="mg-header">
@@ -32,15 +32,14 @@
     <section id="pCodigo" class="panel entrada">
       <div class="col-codigo">
         <div class="titular">
-          <h1><img class="letras" src="img/letras-adviento.jpg" width="1080" height="330"
-            alt="Adviento: tiempo de volver a empezar a través del perdón y la sanación. Retiro de Adviento"></h1>
-          <p class="cuando"><span>Transmisión en vivo</span>Sábado 28 de noviembre · 8:00 a. m.</p>
+          <h1 class="titulo-retiro">Retiro Espiritual<br>de Fin de Año</h1>
+          <p class="cuando"><span>Transmisión en vivo</span>Sábado 26 de diciembre · 8:00 a. m.</p>
         </div>
         <div class="zona-codigo">
           <form id="formCodigo" class="tarjeta" autocomplete="off" novalidate>
             <label for="inputCodigo">Tu código personal</label>
             <input id="inputCodigo" type="text" inputmode="text" autocapitalize="characters"
-              spellcheck="false" placeholder="ADV-XXXX-XXXX" maxlength="20" aria-describedby="ayudaCodigo">
+              spellcheck="false" placeholder="FDA-XXXX-XXXX" maxlength="20" aria-describedby="ayudaCodigo">
             <button id="btnEntrar" type="submit" class="btn">▶&#xFE0E;&nbsp; Ver transmisión</button>
             <p id="errorCodigo" class="error oculto" role="alert"></p>
             <p id="ayudaCodigo" class="ayuda">Está en tu entrada virtual (el PDF que te llegó por WhatsApp desde
@@ -50,10 +49,10 @@
       <p class="soporte">¿No te llegó tu entrada? Escribe al WhatsApp de MG Eventos
         <a href="https://wa.me/573001014450" rel="noopener">+57 300 101 4450</a>.</p>
       </div>
-      <img class="flyer" src="../images/flyer_adviento_v4_600.jpg"
-        srcset="../images/flyer_adviento_v4_600.jpg 600w, ../images/flyer_adviento_v4.jpg 1024w"
+      <img class="flyer" src="../images/cartelera-fin-de-ano-virtual-600.jpg"
+        srcset="../images/cartelera-fin-de-ano-virtual-600.jpg 600w, ../images/cartelera-fin-de-ano-virtual.jpg 1080w"
         sizes="(min-width: 900px) 480px, 100vw" width="600" height="900"
-        alt="Flyer del Retiro de Adviento: sábado 28 de noviembre con los padres Freddy Bustamante, Juan José Montoya, Juan Felipe Zapata y Wilson Lopera">
+        alt="Flyer del Retiro Espiritual de Fin de Año: sábado 26 de diciembre, 8:00 a. m. a 5:00 p. m., dirige el Pbro. Freddy Bustamante">
     </section>
 
     <!-- 2. VIENDO -->
@@ -76,8 +75,7 @@
         <p id="graciasSenal" class="gracias oculto" role="status"></p>
       </div>
       <aside class="lado">
-        <img class="letras-lado" src="img/letras-adviento.jpg" width="1080" height="330"
-          alt="Adviento: tiempo de volver a empezar a través del perdón y la sanación">
+        <p class="letras-lado titulo-retiro">Retiro Espiritual<br>de Fin de Año</p>
         <!-- VIR-6: pregunta del momento (la publica Mauricio desde su panel) -->
         <div id="pregunta" class="tarjeta pregunta oculto" aria-live="polite">
           <p class="eyebrow">Pregunta del momento</p>
@@ -105,7 +103,7 @@
         <ul class="tips">
           <li>Si se congela, toca el video o recarga la página: no tienes que volver a escribir el código.</li>
           <li>Tu código funciona en una pantalla a la vez. Si lo abres en otra, esta se detiene.</li>
-          <li id="tipGrabacion">La grabación queda disponible hasta el viernes 5 de diciembre.</li>
+          <li id="tipGrabacion">La grabación queda disponible hasta el miércoles 30 de diciembre.</li>
         </ul>
         <button id="btnSalir" type="button" class="enlace">Usar otro código</button>
       </aside>
@@ -114,8 +112,7 @@
     <!-- 3. AVISOS (otro aparato, antes de la hora, terminó, bloqueado) -->
     <section id="pAviso" class="panel aviso oculto">
       <!-- Solo en la espera y en celular: el cabezote del retiro en vez del flyer -->
-      <img class="letras letras-espera" src="img/letras-adviento.jpg" width="1080" height="330"
-        alt="Adviento: tiempo de volver a empezar a través del perdón y la sanación. Retiro de Adviento">
+      <p class="letras-espera titulo-retiro">Retiro Espiritual<br>de Fin de Año</p>
       <div class="tarjeta centro">
         <div id="avisoIcono" class="icono"></div>
         <p id="avisoEyebrow" class="eyebrow"></p>
@@ -130,21 +127,18 @@
         <button id="btnAviso" type="button" class="btn oculto"></button>
         <p id="avisoAyuda" class="ayuda"></p>
         <div id="acompanan" class="acompanan oculto">
-          <p class="eyebrow">Te acompañan</p>
+          <p class="eyebrow">Te acompaña</p>
           <ul>
             <li><img src="img/sacerdote-freddy.jpg" alt="" width="160" height="160"><span>Pbro. Freddy<br>Bustamante</span></li>
-            <li><img src="img/sacerdote-montoya.jpg" alt="" width="160" height="160"><span>Pbro. Juan José<br>Montoya</span></li>
-            <li><img src="img/sacerdote-zapata.jpg" alt="" width="160" height="160"><span>Pbro. Juan Felipe<br>Zapata</span></li>
-            <li><img src="img/sacerdote-lopera.jpg" alt="" width="160" height="160"><span>Pbro. Wilson<br>Lopera</span></li>
           </ul>
         </div>
         <button id="btnOtroCodigo" type="button" class="enlace">Usar otro código</button>
       </div>
       <!-- Solo en la espera (ANTES): el flyer, como en la pantalla del código -->
-      <img id="flyerEspera" class="flyer oculto" src="../images/flyer_adviento_v4_600.jpg"
-        srcset="../images/flyer_adviento_v4_600.jpg 600w, ../images/flyer_adviento_v4.jpg 1024w"
+      <img id="flyerEspera" class="flyer oculto" src="../images/cartelera-fin-de-ano-virtual-600.jpg"
+        srcset="../images/cartelera-fin-de-ano-virtual-600.jpg 600w, ../images/cartelera-fin-de-ano-virtual.jpg 1080w"
         sizes="(min-width: 900px) 480px, 100vw" width="600" height="900" loading="lazy"
-        alt="Flyer del Retiro de Adviento: sábado 28 de noviembre con los padres Freddy Bustamante, Juan José Montoya, Juan Felipe Zapata y Wilson Lopera">
+        alt="Flyer del Retiro Espiritual de Fin de Año: sábado 26 de diciembre, 8:00 a. m. a 5:00 p. m., dirige el Pbro. Freddy Bustamante">
     </section>
   </main>
 
@@ -152,6 +146,6 @@
 
   <script src="config-envivo.js?v=10"></script>
   <script src="vendor/hls-1.5.17.min.js"></script>
-  <script src="envivo.js?v=15"></script>
+  <script src="envivo.js?v=16"></script>
 </body>
 </html>

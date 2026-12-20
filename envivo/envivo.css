@@ -267,3 +267,16 @@ label { display: block; font: 500 14px 'Oswald', Arial, sans-serif; letter-spaci
   .acompanan span { font-size: 12.5px; }
   .aviso.espera .enlace { margin-top: 8px; }
 }
+
+/* Fin de Año (20/12/2026): título en texto en vez de las letras de Adviento */
+.titulo-retiro {
+  -webkit-mask-image: none; mask-image: none;
+  font: 700 34px/1.1 'Oswald', Arial, sans-serif;
+  letter-spacing: .04em; text-transform: uppercase; text-align: center;
+  color: var(--oro2); text-shadow: 0 2px 18px rgba(226, 180, 95, .25);
+  margin: 6px auto 4px;
+}
+.letras-lado.titulo-retiro { font-size: 26px; margin-bottom: 14px; }
+.acompanan ul:has(> li:only-child) { grid-template-columns: 1fr; }
+.acompanan ul:has(> li:only-child) img { width: 84px; height: 84px; }
+.acompanan ul:has(> li:only-child) span { font-size: 13px; }

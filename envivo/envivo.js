@@ -1,4 +1,4 @@
-/* Transmisión en vivo · Retiro de Adviento (MG Eventos)
+/* Transmisión en vivo · Retiro Espiritual de Fin de Año (MG Eventos)
  *
  * Flujo (Plan de auditoría VIR-1, 18/11/2026):
  * 1. La persona escribe su código (o llega en el enlace ?c=...).
@@ -40,7 +40,7 @@
   function normalizar(codigo) { return String(codigo || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
   function bonito(codigo) {
     var c = normalizar(codigo);
-    if (c.length === 11 && c.indexOf("ADV") === 0) return "ADV-" + c.slice(3, 7) + "-" + c.slice(7);
+    if (c.length === 11 && /^(ADV|FDA)/.test(c)) return c.slice(0, 3) + "-" + c.slice(3, 7) + "-" + c.slice(7);
     return c;
   }
   function oculto(el, si) { el.classList.toggle("oculto", !!si); }
@@ -250,7 +250,7 @@
   function pintarConexion(bien) {
     conexion.classList.toggle("alerta", !bien);
     conexion.lastChild.textContent = bien
-      ? "Conectado · código " + bonito(estado.codigo).replace(/^(ADV-)\w{4}/, "$1••••")
+      ? "Conectado · código " + bonito(estado.codigo).replace(/^([A-Z]{3}-)\w{4}/, "$1••••")
       : "Reconectando…";
   }
 
@@ -516,7 +516,7 @@
       boton: "Ver aquí", ayuda: "Si tocas «Ver aquí», la otra pantalla se detiene. Si no fuiste tú, alguien tiene tu código: escribe al WhatsApp de MG Eventos +57 300 101 4450." },
     ANTES: { icono: "◷", clase: "dorado", eyebrow: "Todo listo", titulo: "Tu código funciona", boton: "", ayuda: "" },
     GRABACION_PRONTO: { icono: "◷", clase: "dorado", eyebrow: "Gracias por acompañarnos", titulo: "La transmisión en vivo terminó", boton: "Revisar de nuevo", ayuda: "" },
-    TERMINO: { icono: "✓", clase: "", eyebrow: "Retiro de Adviento", titulo: "La grabación ya no está disponible", boton: "", ayuda: "" },
+    TERMINO: { icono: "✓", clase: "", eyebrow: "Retiro Espiritual de Fin de Año", titulo: "La grabación ya no está disponible", boton: "", ayuda: "" },
     BLOQUEADO: { icono: "!", clase: "rojo", eyebrow: "Código bloqueado", titulo: "Este código se abrió en demasiadas pantallas", boton: "",
       ayuda: "Escribe al WhatsApp de MG Eventos +57 300 101 4450 para revisarlo." },
     SIN_CONFIGURAR: { icono: "◷", clase: "dorado", eyebrow: "Un momento", titulo: "La transmisión se está preparando", boton: "Intentar de nuevo", ayuda: "" },
