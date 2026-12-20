@@ -27,6 +27,7 @@ main{max-width:640px;margin:0 auto;padding:22px 18px 48px}
 .acciones{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 .acciones a{flex:1 1 130px;text-align:center;text-decoration:none;font-weight:700;border-radius:10px;padding:12px;font-size:1rem}
 .abrir{background:#7A1B3A;color:#fff}
+.ayuda{font-size:.85rem;color:#555;margin:.5rem 0 0}
 .descargar{background:#fff;color:#7A1B3A;border:2px solid #7A1B3A}
 .acciones a:focus-visible{outline:3px solid #141B2D;outline-offset:2px}
 .tema.cerrado{background:#f4f1ea;border-style:dashed}
@@ -64,6 +65,7 @@ main{max-width:640px;margin:0 auto;padding:22px 18px 48px}
   var lista=document.getElementById('lista'),sub=document.getElementById('sub'),titulo=document.getElementById('titulo');
   function nodo(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n}
   function enlace(href,txt,cls){var a=nodo('a',cls,txt);a.href=href;a.rel='noopener';return a}
+  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   function seguro(u){return typeof u==='string'&&u.indexOf('https://drive.google.com/')===0}
   function pintar(r){
     lista.textContent='';
@@ -79,8 +81,13 @@ main{max-width:640px;margin:0 auto;padding:22px 18px 48px}
       if(t.descripcion)c.appendChild(nodo('p','',t.descripcion));
       var a=nodo('div','acciones');
       a.appendChild(enlace(t.ver,'Abrir PDF','abrir'));
-      a.appendChild(enlace(t.descargar,'Descargar','descargar'));
-      c.appendChild(a);d.appendChild(c);lista.appendChild(d);
+      /* En iPhone/iPad (y el navegador interno de WhatsApp) el enlace de descarga directa de Drive
+         muestra el PDF como texto crudo; ahí se abre el visor de Drive, que sí tiene su propio
+         botón de descarga y de compartir/guardar. */
+      a.appendChild(enlace(ios?t.ver:t.descargar,ios?'Guardar / compartir':'Descargar','descargar'));
+      c.appendChild(a);
+      if(ios)c.appendChild(nodo('p','ayuda','Se abre el visor: toca el botón de compartir o los tres puntos para guardarlo en Archivos.'));
+      d.appendChild(c);lista.appendChild(d);
     });
     cer.forEach(function(t){
       var d=nodo('section','tema cerrado'),c=nodo('div','cuerpo');
