@@ -177,7 +177,7 @@ footer a{color:var(--suave)}
   .bloque{display:grid;grid-template-columns:38px 1fr;column-gap:12px;align-items:center;align-content:start}
   .bloque .ic{margin:0}
   .bloque p{grid-column:1/-1;margin-top:6px}
-  .lado .boton,.lado .medios,.lado .seguro{display:none}
+  .lado .boton:not(.boton-virtual),.lado .medios,.lado .seguro{display:none}
   .fijo-cel{display:flex;gap:12px;align-items:center;position:sticky;bottom:0;margin:16px -16px -110px;background:#fff;border-top:1px solid var(--borde);padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.08);z-index:60}
   .fijo-cel div{flex-shrink:0}
   .fijo-cel small{display:block;font-size:11px;color:var(--suave);font-weight:700;letter-spacing:.1em}
@@ -336,3 +336,132 @@ select.input{appearance:auto}
 .qr-agotado{position:absolute;left:74.5%;top:39%;width:23.5%;height:21%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#7A1420;border:2px solid #E8B84A;border-radius:10px;color:#fff;text-align:center;line-height:1.1;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .qr-agotado b{font-size:clamp(11px,2.1vw,24px);letter-spacing:.12em}
 .qr-agotado span{font-size:clamp(8px,1.2vw,13px);color:#F4D58D;margin-top:3px}
+
+/* VIR-FDA (19/12/2026): entrada virtual del Retiro de Fin de Año */
+.agotado-grande{margin:14px 0 6px;padding:16px 18px;background:#7A1420;border:3px solid #E8B84A;border-radius:14px;color:#fff;text-align:center;box-shadow:0 4px 14px rgba(122,20,32,.35)}
+.agotado-grande b{display:block;font-size:clamp(24px,5.4vw,34px);letter-spacing:.08em;line-height:1.1;color:#F4D58D}
+.agotado-grande span{display:block;margin-top:8px;font-size:clamp(16px,3.6vw,19px);font-weight:600;line-height:1.35}
+.virtual-bloque{margin:16px 0 0;padding:18px;border:3px solid #6A4BA8;border-radius:14px;background:#F5F1FC;color:var(--texto)}
+.virtual-bloque h2{margin:8px 0 6px;font-size:clamp(20px,4.6vw,24px);color:#43296F;line-height:1.2}
+.virtual-bloque p{margin:6px 0;font-size:16px;line-height:1.45}
+.virtual-etiqueta{display:inline-block;background:#43296F;color:#fff;font-weight:800;font-size:13px;letter-spacing:.1em;padding:5px 10px;border-radius:99px}
+.virtual-precio{margin:10px 0 4px}
+.virtual-precio strong{font-size:32px;color:#43296F}
+.virtual-precio span{font-size:15px;color:var(--suave)}
+.boton-virtual{background:#43296F}
+.boton-virtual:disabled{background:#8c7fa8}
+.virtual-bloque .virtual-medios{font-size:13px;color:var(--suave)}
+.virtual-lista{margin:8px 0 0;padding-left:20px;font-size:16px;line-height:1.5}
+.virtual-lista li{margin:7px 0}
+#cajaVirtual{border:2px solid #6A4BA8;background:#F5F1FC}
+.lectura{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;margin:0}
+.lectura[open]{display:grid;place-items:center}
+.lectura::backdrop{background:rgba(10,14,30,.88)}
+.lectura-caja{background:#fff;border-radius:16px;border:4px solid #6A4BA8;max-width:560px;width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow:auto;padding:22px 20px}
+.lectura-ante{margin:0;font-weight:800;letter-spacing:.12em;font-size:13px;color:#6A4BA8}
+.lectura-caja h2{margin:8px 0 12px;font-size:clamp(22px,5.4vw,28px);line-height:1.2;color:var(--vino)}
+.lectura-caja ul{margin:0 0 14px;padding-left:22px;font-size:clamp(18px,4.4vw,20px);line-height:1.45}
+.lectura-caja li{margin:9px 0}
+.lectura-acciones{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.lectura-cerrar{background:transparent;border:0;color:var(--suave);font:700 16px 'Archivo',sans-serif;padding:10px;cursor:pointer}
+.lectura button:focus-visible,.lectura input:focus-visible{outline:3px solid #E3B04B;outline-offset:2px}
+
+.lectura-caja li.lectura-nodev{list-style:none;margin:14px -4px;padding:12px 14px;border-radius:12px;background:#FDF1F3;border:2px solid var(--vino);color:var(--texto)}
+.lectura-caja li.lectura-nodev b{display:block;color:var(--vino);font-size:1.1em}
+.fijo-cel[hidden]{display:none!important}
+
+/* VIR-FDA: modo virtual (presencial agotado + entrada virtual activa).
+   Franja vino bajo el flyer, tarjeta de compra morada y «Así funciona». */
+.solo-agotado,.solo-virtual{display:none}
+.pres-agotado .franja-agotado.solo-agotado{display:flex}
+.modo-virtual .solo-virtual{display:block}
+.modo-virtual .franja-agotado a.solo-virtual{display:inline-block}
+.modo-virtual .lado .datos,.modo-virtual .lado .donacion,.modo-virtual .lado .nota,.modo-virtual .lado .cupos,
+.modo-virtual .lado .js-inscribirme,.modo-virtual .lado .guia,.modo-virtual .lado .js-venta,.modo-virtual #avisoCerrada,
+.modo-virtual .fijo-cel,.modo-virtual .bloques,.modo-virtual .aviso-estafa{display:none!important}
+.modo-virtual.pantalla .hero{grid-template-rows:auto 1fr}
+.franja-agotado{margin-top:14px;border-radius:14px;align-items:center;gap:14px;padding:14px 18px;background:linear-gradient(90deg,#7A1420,#8A1F35);border:1px solid #6C1528;box-shadow:0 8px 22px rgba(122,20,32,.25);color:#fff}
+.franja-agotado svg{width:30px;height:30px;flex:none;fill:none;stroke:#F4D58D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.franja-agotado .t{display:flex;flex-direction:column;line-height:1.2;text-align:left}
+.franja-agotado .t b{font-size:22px;letter-spacing:.12em;font-weight:800;color:#F4D58D}
+.franja-agotado .t span{font-size:14px;margin-top:3px}
+.franja-agotado a{margin-left:auto;white-space:nowrap;font-weight:700;font-size:14px;text-decoration:none;border-radius:99px;padding:9px 16px;background:#F4D58D;color:#5A0F1C}
+.franja-agotado a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.modo-virtual .vid-boton{margin-bottom:14px}
+.pv{border:1px solid #D9CCEE;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 10px 26px rgba(75,42,123,.12);scroll-margin-top:16px}
+.pv-top{background:linear-gradient(135deg,#4B2A7B,#6A4BA8);color:#fff;padding:14px 18px}
+.pv-et{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.16em;color:#E9DDFB}
+.pv-et i{width:8px;height:8px;border-radius:50%;background:#FF5A6E;box-shadow:0 0 0 4px rgba(255,90,110,.25)}
+.pv-top h2{font-size:24px;line-height:1.15;margin:6px 0 0;color:#fff}
+.pv-body{padding:14px 18px 16px}
+.pv ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:9px}
+.pv li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:14.5px;line-height:1.35;color:var(--texto)}
+.pv li svg{width:20px;height:20px;fill:none;stroke:#6A4BA8;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pv li small{display:block;color:var(--suave);font-size:13px}
+.pv-precio{display:flex;align-items:baseline;justify-content:space-between;border-top:1px dashed #D9CCEE;padding-top:12px;margin-bottom:10px}
+.pv-precio span{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--suave)}
+.pv-precio strong{font-size:30px;font-weight:800;color:#4B2A7B}
+.pv .boton{background:#4B2A7B;width:100%}
+.pv .boton:hover{background:#3A1F61}
+.pv .medios{display:flex;margin-top:10px}
+.pv .seguro{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:8px}
+.pv .aclara{margin:10px 0 0;font-size:12.5px;color:var(--suave);text-align:center}
+.pv .aclara b{color:var(--vino)}
+.como{margin-top:16px}
+.como h3.tt{font-size:13px;letter-spacing:.16em;color:var(--dorado-texto);font-weight:800;margin:0 0 8px}
+.como-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.paso{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:28px 1fr;column-gap:10px;row-gap:2px;align-content:center}
+.paso .n{grid-row:1/3;width:28px;height:28px;border-radius:50%;background:#4B2A7B;color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
+.paso b{grid-column:2;align-self:end;display:block;color:var(--azul);font-size:15px;line-height:1.2}
+.paso p{grid-column:2;margin:0;font-size:13px;color:var(--suave);line-height:1.4}
+.nodev{margin-top:10px;display:flex;gap:10px;align-items:center;background:#FDF1F3;border:1px solid #EAB8C2;border-radius:12px;padding:12px 16px;font-size:14px;color:#5A0F1C}
+.nodev svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--vino);stroke-width:1.8}
+@media (max-width:820px){
+  .franja-agotado{margin-top:10px;padding:10px 14px;gap:10px;border-radius:12px}
+  .franja-agotado svg{width:22px;height:22px}
+  .franja-agotado .t b{font-size:15px;letter-spacing:.1em}
+  .franja-agotado .t span{font-size:12.5px;margin-top:2px}
+  .modo-virtual .franja-agotado a.solo-virtual{display:none}
+  .modo-virtual .lado{position:static}
+  .como-g{grid-template-columns:1fr}
+}
+/* Barra fija de compra virtual (solo celular). */
+.modo-virtual .fijo-virtual{display:none}
+@media (max-width:820px){
+  .modo-virtual .fijo-virtual{display:flex;gap:12px;align-items:center;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #D9CCEE;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.10);z-index:60;transition:transform .25s}
+  .modo-virtual .fijo-virtual.tapada{transform:translateY(110%)}
+  .fijo-virtual div{flex-shrink:0}
+  .fijo-virtual small{display:block;font-size:11px;color:var(--suave);font-weight:700;letter-spacing:.1em}
+  .fijo-virtual strong{font-size:20px;color:#4B2A7B}
+  .fijo-virtual .boton{flex:1;padding:13px;background:#4B2A7B}
+}
+@media (prefers-reduced-motion:reduce){.fijo-virtual{transition:none}}
+/* Celular más compacto en modo virtual (pedido de Maurigar: menos espacios e interlineado). */
+@media (max-width:820px){
+  .modo-virtual .hero{gap:10px}
+  .modo-virtual .flyer-caja{display:flow-root;line-height:0}
+  .modo-virtual .flyer-caja .franja-agotado{line-height:1.2}
+  .modo-virtual .lado{padding:16px}
+  .modo-virtual .organiza{font-size:11px;letter-spacing:.12em;line-height:1.3}
+  .modo-virtual .titulo{font-size:24px;line-height:1.1;margin:4px 0 2px}
+  .modo-virtual .lema{font-size:19px;line-height:1.2;margin-bottom:10px}
+  .modo-virtual .vid-boton{margin-bottom:10px;padding:6px 10px 6px 6px}
+  .modo-virtual .vid-boton .mini{width:44px;height:44px}
+  .modo-virtual .vid-boton b{font-size:14px;line-height:1.25}
+  .pv-top{padding:12px 14px}
+  .pv-top h2{font-size:21px;line-height:1.1;margin-top:4px}
+  .pv-body{padding:12px 14px 14px}
+  .pv ul{gap:7px;margin-bottom:10px}
+  .pv li{font-size:14px;line-height:1.3;gap:8px}
+  .pv li small{font-size:12.5px;line-height:1.3}
+  .pv-precio{padding-top:10px;margin-bottom:8px}
+  .pv-precio strong{font-size:26px}
+  .pv .medios{margin-top:8px}
+  .pv .aclara{margin-top:8px;line-height:1.35}
+  .como{margin-top:4px}
+  .como-g{gap:8px}
+  .paso{padding:10px 12px}
+  .paso b{font-size:14.5px}
+  .paso p{font-size:12.5px;line-height:1.35}
+  .nodev{margin-top:8px;padding:10px 12px;font-size:13px;line-height:1.35}
+}

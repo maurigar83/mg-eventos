@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Retiro Espiritual de Fin de Año · El padre Freddy te invita">
 <meta property="og:description" content="Sábado 26 de diciembre, Seminario Mayor de Medellín. Mira la invitación del Pbro. Freddy Bustamante e inscríbete.">
-<meta property="og:image" content="https://mgeventos.co/images/flyer-fin-de-ano.jpg">
+<meta property="og:image" content="https://mgeventos.co/images/flyer-fin-de-ano-virtual.jpg">
 <meta property="og:url" content="https://mgeventos.co/eventos/fin-de-ano/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Retiro Espiritual de Fin de Año · MG Eventos</title>
@@ -18,7 +18,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/mg-header.css">
-<link rel="stylesheet" href="compra.css?v=23">
+<link rel="stylesheet" href="../../assets/paises-telefono.css?v=1">
+<link rel="stylesheet" href="compra.css?v=33">
 </head>
 <body>
 <header class="mg-header">
@@ -46,14 +47,29 @@
 <section class="pantalla" id="p-evento">
   <div class="hero">
     <div class="flyer-caja">
-      <img class="flyer" src="../../images/flyer-fin-de-ano.jpg?v=4" alt="Retiro Espiritual de Fin de Año: sábado 26 de diciembre, 8:00 a. m. a 5:00 p. m., Seminario Mayor de Medellín. Donación $180.000, incluye transporte, media mañana, almuerzo, algo y material de trabajo." width="1920" height="1080">
-      <div class="qr-agotado oculto" id="selloAgotado" aria-hidden="true"><b>AGOTADO</b><span>Cupos presenciales</span></div>
+      <img class="flyer" src="../../images/flyer-fin-de-ano-virtual.jpg?v=1" alt="Retiro Espiritual de Fin de Año, virtual: sábado 26 de diciembre, 8:00 a. m. a 5:00 p. m. Donación $55.000, una pantalla a la vez y 18 horas de visualización. Dirige el Pbro. Freddy Bustamante." width="1920" height="1080">
+      <div class="franja-agotado solo-agotado" id="bannerAgotado" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg><div class="t"><b>PRESENCIAL AGOTADO</b><span>Gracias a Dios, se llenaron los 1.000 cupos del Seminario.</span></div></div>
     </div>
     <aside class="lado">
       <div class="organiza">Parroquia Santa María de los Ángeles</div>
       <h1 class="titulo">Retiro Espiritual de Fin de Año</h1>
       <div class="lema cursiva">Terminar el año con el Señor</div>
       <button type="button" class="vid-boton" id="abrirInvitacion" aria-haspopup="dialog"><span class="mini"><img src="../../images/invitacion-padre-freddy-poster.jpg" alt="" width="52" height="52"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span><b>Mira la invitación del padre Freddy</b><small>Video de 1 minuto</small></span></button>
+      <div class="pv solo-virtual" id="bloqueVirtual">
+        <div class="pv-top"><span class="pv-et"><i></i>TRANSMISIÓN EN VIVO · SÁB 26</span><h2>Vive el retiro desde casa</h2></div>
+        <div class="pv-body">
+          <ul>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>En vivo el sábado 26 de diciembre<small>8:00 a. m. a 5:00 p. m.</small></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M10 9l5 3-5 3z"/></svg><span>Grabación hasta el 30 de diciembre<small>18 horas de visualización por código</small></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Código personal, una pantalla a la vez<small>Te llega por WhatsApp y correo</small></span></li>
+          </ul>
+          <div class="pv-precio"><span>POR CÓDIGO</span><strong id="precioVirtual">$55.000</strong></div>
+          <button type="button" class="boton boton-virtual" id="abrirVirtual" disabled>Cargando…</button>
+          <div class="medios"><span><img src="../../images/pagos/pse.svg" alt="" width="20" height="20">PSE</span><span><img src="../../images/pagos/nequi.svg" alt="" width="20" height="20">Nequi</span><span><img src="../../images/pagos/bancolombia.svg" alt="" width="20" height="20">Botón Bancolombia</span></div>
+          <div class="seguro">Pago seguro con <img class="logo-bold" src="../../images/pagos/bold.svg" alt="Bold" width="48" height="17"></div>
+          <p class="aclara"><b>No es para asistir al Seminario.</b> Desde fuera de Colombia también con tarjeta.</p>
+        </div>
+      </div>
       <ul class="datos">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>FECHA</b>Sábado 26 de diciembre de 2026</div></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>HORA</b>8:00 a. m. a 5:00 p. m.</div></li>
@@ -69,6 +85,16 @@
       <div class="cerrada oculto" id="avisoCerrada" role="status"></div>
     </aside>
     <div class="abajo">
+      <div class="como solo-virtual">
+        <h3 class="tt">ASÍ FUNCIONA LA ENTRADA VIRTUAL</h3>
+        <div class="como-g">
+          <div class="paso"><div class="n">1</div><b>Compra</b><p>Llena tus datos y paga en línea con Bold.</p></div>
+          <div class="paso"><div class="n">2</div><b>Recibe tu código</b><p>Llega a tu WhatsApp y a tu correo.</p></div>
+          <div class="paso"><div class="n">3</div><b>Míralo en vivo</b><p>Sábado 26, de 8:00 a. m. a 5:00 p. m.</p></div>
+          <div class="paso"><div class="n">4</div><b>Repite si quieres</b><p>Grabación hasta el 30/12, con 18 h por código.</p></div>
+        </div>
+        <div class="nodev"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg><span><b>No hay devoluciones.</b> Si compartes tu código, otra persona gasta tus horas y pierdes tu cupo.</span></div>
+      </div>
       <div class="bloques">
         <div class="bloque"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></div><h3>Qué incluye</h3><p>Transporte, media mañana, almuerzo, algo y material de trabajo.</p></div>
         <div class="bloque"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M8 18v3M16 18v3M8 14.5h.01M16 14.5h.01"/></svg></div><h3>Transporte</h3><p>¿Necesitas bus? <b>Marca «Necesito transporte» al inscribirte</b>. Sale a las <b class="js-bus-hora">6:45 a. m.</b> desde la <b class="js-bus-salida">Parroquia Santa María de los Ángeles</b>; todos los que lo marquen tienen puesto. Si no, llegas por tu cuenta: <b>el Seminario tiene parqueadero</b>.</p></div>
@@ -77,6 +103,10 @@
       </div>
       <div class="aviso-estafa js-venta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Inscríbete solo aquí.</b> Las entradas las envía únicamente MG Eventos, desde su WhatsApp oficial o desde boletas@mgeventos.co.</span></div>
     </div>
+  </div>
+  <div class="fijo-virtual solo-virtual" id="fijoVirtual">
+    <div><small>ENTRADA VIRTUAL</small><strong class="js-precio-virtual">$55.000</strong></div>
+    <button type="button" class="boton" id="abrirVirtualFijo" disabled>Cargando…</button>
   </div>
   <div class="fijo-cel">
     <div><small>DONACIÓN</small><strong class="js-precio">$180.000</strong></div>
@@ -95,23 +125,44 @@
   </div>
 </dialog>
 
+<!-- Ventana de lectura obligatoria antes de comprar la entrada virtual. -->
+<dialog class="lectura" id="lectura" aria-labelledby="lecturaTitulo">
+  <div class="lectura-caja">
+    <p class="lectura-ante">ANTES DE SEGUIR, LEE ESTO</p>
+    <h2 id="lecturaTitulo">Esta entrada es para VER el retiro desde casa. No es para asistir.</h2>
+    <ul>
+      <li><b>No entras al Seminario.</b> Los cupos presenciales están agotados.</li>
+      <li>Recibes un <b>código personal</b> para ver por internet el sábado 26, de 8:00 a. m. a 5:00 p. m.</li>
+      <li><b>Una pantalla a la vez.</b> Si lo abres en otra, se cierra la anterior.</li>
+      <li>Tienes <b>18 horas</b> de visualización: el vivo y la grabación una vez, hasta el <b>30 de diciembre</b>.</li>
+      <li><b>Si compartes el código, se gastan tus horas</b> y pierdes tu cupo. Al agotarse el tiempo o pasar de 5 cambios de pantalla, el código se bloquea.</li>
+      <li class="lectura-nodev"><b>NO HAY DEVOLUCIONES.</b> Si no alcanzaste a verlo, no pudiste entrar o se gastó tu tiempo, no se devuelve el dinero. Solo si la organización cancela el retiro.</li>
+    </ul>
+    <label class="check legal"><input type="checkbox" id="entendiLectura"><span>Entendí: es una entrada virtual, no para asistir, y no hay devoluciones.</span></label>
+    <div class="lectura-acciones">
+      <button type="button" class="boton" id="continuarVirtual" disabled>Entendido, continuar</button>
+      <button type="button" class="lectura-cerrar" id="cerrarLectura">Volver</button>
+    </div>
+  </div>
+</dialog>
+
 <!-- ===================== 2. Formulario ===================== -->
 <section class="pantalla" id="p-form" hidden>
   <div class="migas"><a href="./" id="volverEvento">‹ Retiro Espiritual de Fin de Año</a></div>
-  <ol class="pasos"><li class="ahora">1. TUS DATOS</li><li>2. PAGO</li><li>3. TU ENTRADA</li></ol>
+  <ol class="pasos"><li class="ahora">1. TUS DATOS</li><li>2. PAGO</li><li id="paso3">3. TU ENTRADA</li></ol>
   <p class="guia">¿Primera vez? <a href="como-comprar/" target="_blank" rel="noopener">Mira el paso a paso ↗</a></p>
   <form id="formulario" class="form-grid" novalidate>
     <div>
       <div class="caja">
-        <h2>¿Cuántas personas van?</h2>
-        <p class="sub">Máximo <span id="maximo">5</span> por inscripción. Cada entrada va a nombre de quien asiste, o a tu nombre si aún no sabes quién va.</p>
-        <p class="sub">¿Van más de 5? Termina esta inscripción y su donación; después haces otra para el resto.</p>
+        <h2 id="tituloCantidad">¿Cuántas personas van?</h2>
+        <p class="sub" id="subCantidad1">Máximo <span id="maximo">5</span> por inscripción. Cada entrada va a nombre de quien asiste, o a tu nombre si aún no sabes quién va.</p>
+        <p class="sub" id="subCantidad2">¿Van más de 5? Termina esta inscripción y su donación; después haces otra para el resto.</p>
         <div class="cantidad"><button type="button" id="menos" aria-label="Una persona menos">−</button><output id="cantidad" aria-live="polite">1</output><button type="button" id="mas" aria-label="Una persona más">+</button></div>
       </div>
 
       <div class="caja">
-        <h2>Quien hace la inscripción</h2>
-        <p class="sub">A este WhatsApp y correo llegan las entradas. Documento: CC cédula de ciudadanía, CE cédula de extranjería, PPT permiso por protección temporal, TI tarjeta de identidad (menores).</p>
+        <h2 id="tituloComprador">Quien hace la inscripción</h2>
+        <p class="sub" id="subComprador">A este WhatsApp y correo llegan las entradas. Documento: CC cédula de ciudadanía, CE cédula de extranjería, PPT permiso por protección temporal, TI tarjeta de identidad (menores).</p>
         <div class="campos">
           <div class="campo"><label class="et" for="cNombre">Nombres</label><input class="input" id="cNombre" autocomplete="given-name" maxlength="60"></div>
           <div class="campo"><label class="et" for="cApellido">Apellidos</label><input class="input" id="cApellido" autocomplete="family-name" maxlength="60"></div>
@@ -133,7 +184,18 @@
         </div>
       </div>
 
-      <div class="caja">
+      <div class="caja oculto" id="cajaVirtual">
+        <h2>Cómo funciona tu entrada virtual</h2>
+        <ul class="virtual-lista">
+          <li>Recibes un <b>código personal</b> por WhatsApp y correo. Entras con él en <b>mgeventos.co/envivo</b>.</li>
+          <li><b>Una pantalla a la vez:</b> si abres el código en otra pantalla, se cierra la anterior.</li>
+          <li>Tu código tiene <b>18 horas de visualización</b> (vivo y grabación juntos). El vivo dura 9 horas, así que te sobran 9 para repasar.</li>
+          <li>Puedes repetir la grabación <b>hasta el 30 de diciembre</b>.</li>
+          <li><b>No compartas tu código ni el enlace.</b> Si lo pasas, quien lo use gasta tus horas y te quedas sin cupo. Cambiar de pantalla más de 5 veces lo bloquea.</li>
+        </ul>
+      </div>
+
+      <div class="caja" id="cajaAsistentes">
         <h2>Asistentes</h2>
         <p class="sub" id="subAsistentes">Marca el transporte de cada persona que lo necesite.</p>
         <p class="nota-mi-nombre">¿Aún no sabes quién va? Marca <b>«A mi nombre»</b> y esa entrada sale con tus datos. Luego le reenvías la entrada a quien vaya.</p>
@@ -148,8 +210,9 @@
         <div class="linea" id="lineaTransporte"><span>Transporte</span><span id="cuantosTransporte">0 personas</span></div>
         <div class="linea total"><span>Total</span><span id="total">$180.000</span></div>
         <div class="reloj"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C2A55" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Al continuar, <span id="textoApartado">tu cupo queda apartado</span> <strong>15 minutos</strong> mientras pagas.</span></div>
-        <div class="importante" role="note"><b>¿Y si al final no puedes ir?</b> No hay devoluciones, pero puedes <strong>ceder tu entrada a otra persona hasta el martes 22 de diciembre</strong> por el WhatsApp de MG Eventos.</div>
-        <label class="check legal"><input type="checkbox" id="aceptaCondiciones"><span>Leí y acepto las <a href="condiciones.html" target="_blank" rel="noopener">condiciones de la donación y de la entrada</a>: no hay devoluciones si decido no asistir; puedo ceder mi entrada a otra persona hasta el 22 de diciembre.</span></label>
+        <div class="importante" id="avisoCesion" role="note"><b>¿Y si al final no puedes ir?</b> No hay devoluciones, pero puedes <strong>ceder tu entrada a otra persona hasta el martes 22 de diciembre</strong> por el WhatsApp de MG Eventos.</div>
+        <label class="check legal oculto" id="filaEntiendoVirtual"><input type="checkbox" id="entiendoVirtual"><span>Entiendo que mi código es <b>personal</b>: tiene 18 horas de visualización y, si lo comparto, esas horas se gastan y pierdo mi cupo. No hay devoluciones.</span></label>
+        <label class="check legal"><input type="checkbox" id="aceptaCondiciones"><span id="textoAcepta">Leí y acepto las <a href="condiciones.html" target="_blank" rel="noopener">condiciones de la donación y de la entrada</a>: no hay devoluciones si decido no asistir; puedo ceder mi entrada a otra persona hasta el 22 de diciembre.</span></label>
         <label class="check legal"><input type="checkbox" id="autorizaDatos"><span>Autorizo el tratamiento de mis datos y los de los asistentes para emitir las entradas, organizar el transporte y controlar el ingreso (<a href="../../politica-privacidad.html" target="_blank" rel="noopener">política de privacidad</a>).</span></label>
         <div class="turnstile" id="turnstile"></div>
         <div class="error-form" id="errorForm" role="alert"></div>
@@ -255,7 +318,8 @@
 <script src="config-pagos.js?v=3"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script src="../../assets/mg-header.js"></script>
-<script src="compra.js?v=22"></script>
+<script src="../../assets/paises-telefono.js?v=1" defer></script>
+<script src="compra.js?v=29"></script>
 <script src="invitacion.js?v=1"></script>
 </body>
 </html>
