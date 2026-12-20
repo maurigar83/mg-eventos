@@ -129,10 +129,16 @@
     texto($("tituloComprador"), v ? "Quien compra" : "Quien hace la inscripción");
     texto($("subComprador"), v ? "A este WhatsApp y correo llegan los códigos." : "A este WhatsApp y correo llegan las entradas. Documento: CC cédula de ciudadanía, CE cédula de extranjería, PPT permiso por protección temporal, TI tarjeta de identidad (menores).");
     texto($("subCantidad1"), v ? "Máximo " + maximoActual() + " por compra. Cada código se usa en una sola pantalla a la vez." : "Máximo " + (Number(info.maximo) || 5) + " por inscripción. Cada entrada va a nombre de quien asiste, o a tu nombre si aún no sabes quién va.");
-    texto($("textoAcepta"), v
-      ? "Leí y acepto las condiciones de la entrada virtual y autorizo el tratamiento de mis datos. Sé que no hay devoluciones."
-      : "Leí y acepto las condiciones de la donación y de la entrada: no hay devoluciones si decido no asistir; puedo ceder mi entrada a otra persona hasta el 22 de diciembre.");
+    // Con enlace a las condiciones (texto fijo nuestro, sin datos del usuario).
+    $("textoAcepta").innerHTML = v
+      ? 'Leí y acepto las <a href="condiciones.html#entrada-virtual" target="_blank" rel="noopener">condiciones de la entrada virtual</a>.'
+      : 'Leí y acepto las <a href="condiciones.html" target="_blank" rel="noopener">condiciones de la donación y de la entrada</a>: no hay devoluciones si decido no asistir; puedo ceder mi entrada a otra persona hasta el 22 de diciembre.';
     texto($("paso3"), v ? "3. TU CÓDIGO" : "3. TU ENTRADA");
+    // La entrada virtual no lleva transporte ni ingreso al Seminario.
+    texto($("lugarResumen"), v ? "Sáb. 26 dic · Transmisión en vivo" : "Sáb. 26 dic · Seminario Mayor");
+    texto($("textoAutoriza"), v
+      ? "mis datos para emitir y enviar mi código y dar acceso a la transmisión"
+      : "mis datos y los de los asistentes para emitir las entradas, organizar el transporte y controlar el ingreso");
     cantidad = 1;
     if (!v) pintarAsistentes(); else actualizarResumen();
   }

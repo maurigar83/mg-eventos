@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/mg-header.css">
 <link rel="stylesheet" href="../../assets/paises-telefono.css?v=1">
-<link rel="stylesheet" href="compra.css?v=33">
+<link rel="stylesheet" href="compra.css?v=35">
 </head>
 <body>
 <header class="mg-header">
@@ -68,6 +68,7 @@
           <div class="medios"><span><img src="../../images/pagos/pse.svg" alt="" width="20" height="20">PSE</span><span><img src="../../images/pagos/nequi.svg" alt="" width="20" height="20">Nequi</span><span><img src="../../images/pagos/bancolombia.svg" alt="" width="20" height="20">Botón Bancolombia</span></div>
           <div class="seguro">Pago seguro con <img class="logo-bold" src="../../images/pagos/bold.svg" alt="Bold" width="48" height="17"></div>
           <p class="aclara"><b>No es para asistir al Seminario.</b> Desde fuera de Colombia también con tarjeta.</p>
+          <p class="pv-guia">¿Primera vez? <a href="como-comprar/" target="_blank" rel="noopener">Mira el paso a paso ↗</a></p>
         </div>
       </div>
       <ul class="datos">
@@ -205,7 +206,7 @@
 
     <div class="resumen al-final">
       <div class="caja">
-        <div class="mini"><img src="../../images/miniatura-fin-de-ano.jpg?v=1" alt="" width="84" height="84"><div><b>Retiro Espiritual de Fin de Año</b><span>Sáb. 26 dic · Seminario Mayor</span></div></div>
+        <div class="mini"><img src="../../images/miniatura-fin-de-ano.jpg?v=1" alt="" width="84" height="84"><div><b>Retiro Espiritual de Fin de Año</b><span id="lugarResumen">Sáb. 26 dic · Seminario Mayor</span></div></div>
         <div class="linea"><span id="lineaDonacion">1 × donación de $180.000</span><span id="subtotal">$180.000</span></div>
         <div class="linea" id="lineaTransporte"><span>Transporte</span><span id="cuantosTransporte">0 personas</span></div>
         <div class="linea total"><span>Total</span><span id="total">$180.000</span></div>
@@ -213,7 +214,7 @@
         <div class="importante" id="avisoCesion" role="note"><b>¿Y si al final no puedes ir?</b> No hay devoluciones, pero puedes <strong>ceder tu entrada a otra persona hasta el martes 22 de diciembre</strong> por el WhatsApp de MG Eventos.</div>
         <label class="check legal oculto" id="filaEntiendoVirtual"><input type="checkbox" id="entiendoVirtual"><span>Entiendo que mi código es <b>personal</b>: tiene 18 horas de visualización y, si lo comparto, esas horas se gastan y pierdo mi cupo. No hay devoluciones.</span></label>
         <label class="check legal"><input type="checkbox" id="aceptaCondiciones"><span id="textoAcepta">Leí y acepto las <a href="condiciones.html" target="_blank" rel="noopener">condiciones de la donación y de la entrada</a>: no hay devoluciones si decido no asistir; puedo ceder mi entrada a otra persona hasta el 22 de diciembre.</span></label>
-        <label class="check legal"><input type="checkbox" id="autorizaDatos"><span>Autorizo el tratamiento de mis datos y los de los asistentes para emitir las entradas, organizar el transporte y controlar el ingreso (<a href="../../politica-privacidad.html" target="_blank" rel="noopener">política de privacidad</a>).</span></label>
+        <label class="check legal"><input type="checkbox" id="autorizaDatos"><span>Autorizo el tratamiento de <span id="textoAutoriza">mis datos y los de los asistentes para emitir las entradas, organizar el transporte y controlar el ingreso</span> (<a href="../../politica-privacidad.html" target="_blank" rel="noopener">política de privacidad</a>).</span></label>
         <div class="turnstile" id="turnstile"></div>
         <div class="error-form" id="errorForm" role="alert"></div>
         <div class="espacio"></div>
@@ -319,7 +320,7 @@
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script src="../../assets/mg-header.js"></script>
 <script src="../../assets/paises-telefono.js?v=1" defer></script>
-<script src="compra.js?v=29"></script>
+<script src="compra.js?v=31"></script>
 <script src="invitacion.js?v=1"></script>
 </body>
 </html>
