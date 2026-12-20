@@ -74,7 +74,8 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
   Invitación en video del padre (`invitacion.js`, `<dialog>` con
   `videos/invitacion-padre-freddy.mp4`; `#invitacion` la abre): la CSP
   lleva `media-src 'self'`. Al cambiar `invitacion.js`, subir su `?v=`.
-  `como-comprar/`: paso a paso de la compra de la **entrada virtual** desde el
+  `como-comprar-presencial/`: el paso a paso de la inscripción presencial (agotada;
+  queda como consulta, sus tarjetas son las 12 de `img/`). `como-comprar/`: paso a paso de la compra de la **entrada virtual** desde el
   20/12/2026 (antes explicaba la inscripción presencial, ya agotada; las 10
   tarjetas en `img/` y el mismo paso escrito al lado, porque el agente de
   WhatsApp lee texto). Atajos `#paso-1` … `#paso-8` y `#si-algo-sale-mal`. Página normal (sin CSP, con analítica). Si cambia la
