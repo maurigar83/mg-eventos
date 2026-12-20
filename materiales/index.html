@@ -84,7 +84,7 @@ main{max-width:640px;margin:0 auto;padding:22px 18px 48px}
       /* En iPhone/iPad (y el navegador interno de WhatsApp) el enlace de descarga directa de Drive
          muestra el PDF como texto crudo; ahí se abre el visor de Drive, que sí tiene su propio
          botón de descarga y de compartir/guardar. */
-      a.appendChild(enlace(ios?t.ver:t.descargar,ios?'Guardar / compartir':'Descargar','descargar'));
+      if(!ios)a.appendChild(enlace(t.descargar,'Descargar','descargar'));
       c.appendChild(a);
       if(ios)c.appendChild(nodo('p','ayuda','Se abre el visor: toca el botón de compartir o los tres puntos para guardarlo en Archivos.'));
       d.appendChild(c);lista.appendChild(d);
