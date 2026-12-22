@@ -12,6 +12,8 @@
   // del servidor para ver la compra virtual sin depender de la API. No paga ni
   // crea órdenes.
   var DEMO = /(^|[?&])demo=virtual(&|$)/.test(location.search) && /(pages\.dev|localhost)$/.test(location.hostname);
+  // ENL-1: ?demo=enlace simula un enlace único (solo en pruebas, sin API).
+  var DEMO_ENLACE = /(^|[?&])demo=enlace(&|$)/.test(location.search) && /(pages\.dev|localhost)$/.test(location.hostname);
   var CONSULTA_MS = 4000;
   var CONSULTA_MAX_MS = 10 * 60 * 1000;
 
@@ -20,6 +22,9 @@
   var enviando = false;
   // VIR-FDA: modo «entrada virtual» (la página de la compra se reutiliza).
   var virtualModo = false;
+  // ENL-1 (21/12/2026): enlace único de cupos extra (?c=<código>). Trae la
+  // cantidad fija, el primer nombre y sin transporte; null = compra normal.
+  var ENLACE = null;
   function virt() { return info.virtual || {}; }
   function precioActual() { return Number(virtualModo ? virt().precio : info.precio) || 0; }
   function maximoActual() { return Number(virtualModo ? virt().maximo : info.maximo) || 5; }
@@ -156,14 +161,19 @@
   }
 
   function cargarEvento() {
-    var pedir = DEMO
+    var pedir = DEMO_ENLACE
+      ? Promise.resolve({ ok: true, precio: 180000, maximo: 2, agotado: false, abierta: true, privada: true, personasPorInscripcion: 2,
+          transporte: { activo: false }, virtual: { activa: true, abierta: true, agotado: false, precio: 55000, maximo: 5 },
+          evento: { enlace: { nombre: "Ana", cantidad: 2, estado: "DISPONIBLE", venceTexto: "9:15 p. m." } } })
+      : DEMO
       ? Promise.resolve({ ok: true, precio: 180000, maximo: 5, agotado: true, abierta: false,
           transporte: { activo: true }, virtual: { activa: true, abierta: true, agotado: false, precio: 55000, maximo: 5 } })
       : api("GET", "/api/evento?evento=" + encodeURIComponent(EVENTO) + (ACCESO ? "&c=" + encodeURIComponent(ACCESO) : ""));
     pedir.then(function (r) {
       if (!r.ok) { quitarSello(); return cerrarVenta("La inscripción en línea no está disponible en este momento."); }
       info = r;
-      pintarVirtual(r);
+      ENLACE = (r.evento && r.evento.enlace) || null;
+      if (!ENLACE) pintarVirtual(r);
       todos(".js-precio").forEach(function (el) { texto(el, pesos(r.precio)); });
       texto($("maximo"), String(r.maximo || 5));
       // TRA-2: hora y punto de salida del bus salen de la Configuración
@@ -171,6 +181,7 @@
       var tr = r.transporte || {};
       if (tr.hora) todos(".js-bus-hora").forEach(function (el) { texto(el, String(tr.hora).trim()); });
       if (tr.salida) todos(".js-bus-salida").forEach(function (el) { texto(el, tr.salida); });
+      if (ENLACE) return pintarEnlace(r);
       // Con código de acceso (cupos reasignados): quien no trae el enlace
       // correcto ve «agotado», no «abren pronto».
       if (r.agotado || (r.privada && !r.abierta && !r.abre)) return marcarAgotado();
@@ -205,6 +216,42 @@
   function marcarAgotado() {
     cerrarVenta("Los cupos se agotaron.", "Cupos agotados");
     todos(".js-venta").forEach(function (el) { el.classList.add("oculto"); });
+  }
+
+  // ENL-1: enlace único. Abierto: aviso azul con el nombre, la cantidad fija y
+  // la hora en que vence. Usado, vencido o anulado: el motivo del servidor.
+  function pintarEnlace(r) {
+    quitarSello();
+    // La página llega en «agotado / modo virtual» (index.html): con el enlace
+    // se ve la inscripción presencial normal.
+    var sec = $("p-evento");
+    sec.classList.remove("pres-agotado");
+    sec.classList.remove("modo-virtual");
+    todos(".fijo-cel").forEach(function (el) { el.hidden = !r.abierta; });
+    if (!r.abierta) {
+      cerrarVenta(r.motivo || "Este enlace ya no está disponible.", "Enlace no disponible");
+      todos(".js-venta").forEach(function (el) { el.classList.add("oculto"); });
+      return;
+    }
+    cantidad = Math.max(1, Number(ENLACE.cantidad) || 1);
+    var n = cantidad === 1 ? "1 persona" : cantidad + " personas";
+    var aviso = $("avisoCerrada");
+    aviso.textContent = "";
+    aviso.className = "cerrada abre";
+    aviso.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>');
+    var caja = document.createElement("div");
+    var b = document.createElement("b");
+    b.textContent = (ENLACE.nombre ? "Hola " + ENLACE.nombre + ": este" : "Este") + " es tu enlace personal para " + n + ".";
+    var span = document.createElement("span");
+    span.textContent = "Es de un solo uso" + (ENLACE.venceTexto ? " y vence a las " + String(ENLACE.venceTexto).replace(/\.$/, "") : "") +
+      ". Este cupo no incluye transporte en bus: llegas por tu cuenta al Seminario Mayor.";
+    caja.appendChild(b);
+    caja.appendChild(span);
+    aviso.appendChild(caja);
+    texto($("tituloCantidad"), "Personas de tu enlace");
+    texto($("subCantidad1"), "Tu enlace es para " + n + ". Cada entrada va a nombre de quien asiste, o a tu nombre si aún no sabes quién va.");
+    todos(".js-inscribirme").forEach(function (b2) { fijarBoton(b2, "Inscribirme", false); });
+    pintarAsistentes();
   }
 
   // Aún no abre (fila "Venta abre" de la Configuración del evento): aviso
@@ -363,8 +410,9 @@
     texto($("textoApartado"), virtualModo
       ? (cantidad === 1 ? "tu código queda apartado" : "tus " + cantidad + " códigos quedan apartados")
       : (cantidad === 1 ? "tu cupo queda apartado" : "tus " + cantidad + " cupos quedan apartados"));
-    $("menos").disabled = cantidad <= 1;
-    $("mas").disabled = cantidad >= maximoActual();
+    // ENL-1: con enlace único la cantidad no se cambia.
+    $("menos").disabled = !!ENLACE || cantidad <= 1;
+    $("mas").disabled = !!ENLACE || cantidad >= maximoActual();
   }
 
   function marcarMalo(input, malo) {
@@ -703,8 +751,8 @@
       mostrar("p-form");
       $("cNombre").focus();
     });
-    $("menos").addEventListener("click", function () { if (cantidad > 1) { cantidad--; pintarAsistentes(); } });
-    $("mas").addEventListener("click", function () { if (cantidad < maximoActual()) { cantidad++; pintarAsistentes(); } });
+    $("menos").addEventListener("click", function () { if (!ENLACE && cantidad > 1) { cantidad--; pintarAsistentes(); } });
+    $("mas").addEventListener("click", function () { if (!ENLACE && cantidad < maximoActual()) { cantidad++; pintarAsistentes(); } });
     $("asistentes").addEventListener("change", function (ev) {
       if (ev.target.classList.contains("js-soyyo-check")) copiarSoyYo();
       actualizarResumen();
