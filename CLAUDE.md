@@ -54,6 +54,12 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
     allá primero.
   - hls.js **completo** en `vendor/` (el *light* no lee la pista de audio
     aparte de Stream). La firma solo se renueva en las listas `.m3u8`.
+  - Botón «Temario y talleres del retiro» (25/12/2026): abre
+    `../materiales/fin-de-ano/` en otra pestaña; sale debajo del video y en
+    la espera (`.material-espera`, oculto en los demás avisos). La portada del
+    video es `poster-envivo.jpg` (1600×900; al cambiarla subir su `?v=`).
+    El Retiro de Fin de Año se hizo directo aquí: `mg-eventos-pruebas/envivo/`
+    sigue con la versión de Adviento.
   - CSP estricta y sin analítica. Al cambiar `envivo.js` o `envivo.css`,
     subir su `?v=` en `envivo/index.html`; si cambia la dirección del
     Worker, cambiarla en `config-envivo.js` y en la CSP.
