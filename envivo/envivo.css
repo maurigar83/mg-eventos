@@ -306,4 +306,6 @@ label { display: block; font: 500 14px 'Oswald', Arial, sans-serif; letter-spaci
 @keyframes latir { 50% { opacity: .25; transform: scale(.7); } }
 .minutos { margin-bottom: 14px; }
 .minutos .cuantos { font: 700 30px/1.1 'Oswald', Arial, sans-serif; color: var(--oro2); margin: 2px 0 6px; }
-.minutos p:last-child { font-size: 14px; line-height: 1.5; color: var(--texto-suave); }
+.minutos .cuantos + p, .minutos .hasta { font-size: 14px; line-height: 1.5; color: var(--texto-suave); }
+.minutos .hasta { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--linea); }
+.minutos .hasta b { color: var(--oro2); }
