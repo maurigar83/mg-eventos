@@ -58,6 +58,9 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
     `../materiales/fin-de-ano/` en otra pestaña; sale debajo del video y en
     la espera (`.material-espera`, oculto en los demás avisos). La portada del
     video es `poster-envivo.jpg` (1600×900; al cambiarla subir su `?v=`).
+    La misma imagen va en la pantalla del código y en la espera
+    (`.flyer.ancha`, en lugar del flyer vertical), y la pantalla del código
+    también trae el botón del temario.
     El Retiro de Fin de Año se hizo directo aquí: `mg-eventos-pruebas/envivo/`
     sigue con la versión de Adviento.
   - CSP estricta y sin analítica. Al cambiar `envivo.js` o `envivo.css`,

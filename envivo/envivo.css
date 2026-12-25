@@ -290,3 +290,8 @@ label { display: block; font: 500 14px 'Oswald', Arial, sans-serif; letter-spaci
 .material:focus-visible { outline: 3px solid var(--oro2); outline-offset: 2px; }
 /* En los avisos solo sale en la espera («Tu código funciona») */
 .aviso:not(.espera) .material-espera { display: none; }
+
+/* Imagen apaisada «Volver a empezar» en lugar del flyer (código y espera) */
+@media (min-width: 900px) {
+  .entrada .flyer.ancha, .aviso.espera .flyer.ancha { flex: 0 1 600px; min-width: 0; width: 600px; max-width: 52%; height: auto; }
+}
