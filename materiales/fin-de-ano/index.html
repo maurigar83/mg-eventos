@@ -42,8 +42,8 @@ main{max-width:980px;margin:0 auto;padding:12px 12px 28px}
 @media(min-width:700px){.laminas{grid-template-columns:1fr 1fr}}
 .laminas img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 2px 8px rgba(28,42,85,.12)}
 .pie{font-size:.78rem;color:#777;text-align:center;margin-top:16px}
-.rec-btn{position:fixed;right:14px;bottom:14px;z-index:20;background:#1C2A55;color:#fff;border:0;border-radius:999px;padding:11px 16px;font:700 .85rem Montserrat,Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}
-.rec-velo{position:fixed;inset:0;z-index:30;background:rgba(20,27,45,.62);display:none;align-items:center;justify-content:center;padding:14px}
+.rec-btn{position:fixed;right:14px;bottom:14px;z-index:90000;background:#1C2A55;color:#fff;border:0;border-radius:999px;padding:11px 16px;font:700 .85rem Montserrat,Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}
+.rec-velo{position:fixed;inset:0;z-index:100000;background:rgba(20,27,45,.62);display:none;align-items:center;justify-content:center;padding:14px}
 .rec-velo.abierto{display:flex}
 .rec-modal{background:#fff;border-radius:18px;max-width:520px;width:100%;max-height:94vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .rec-cab{background:#8A1F35;color:#fff;padding:16px 46px 12px 18px;position:relative}
@@ -61,6 +61,13 @@ main{max-width:980px;margin:0 auto;padding:12px 12px 28px}
 .rec-ok{display:block;width:100%;background:#8A1F35;color:#fff;border:0;border-radius:10px;padding:12px;font:700 1rem Montserrat,Arial,sans-serif;cursor:pointer}
 .rec-nota{font-size:.75rem;color:#777;text-align:center;margin-top:8px}
 .rec-modal button:focus-visible,.rec-btn:focus-visible{outline:3px solid #C4924F;outline-offset:2px}
+.rec-franja{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 4px;background:#C4924F;color:#fff;border:0;border-radius:12px;padding:12px 14px;font:700 .95rem Montserrat,Arial,sans-serif;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer}
+.rec-franja .t{flex:1;line-height:1.25}.rec-franja small{display:block;font-weight:500;font-size:.78rem}
+.rec-franja .go{background:#8A1F35;border-radius:8px;padding:8px 12px;font-size:.85rem;white-space:nowrap}
+.rec-franja:focus-visible{outline:3px solid #141B2D;outline-offset:2px}
+.rec-btn{left:12px;right:12px;bottom:12px;border-radius:14px;padding:14px;background:#8A1F35;font-size:1rem;font-weight:800;text-align:center}
+@media(min-width:700px){.rec-btn{display:none}}
+body{padding-bottom:72px}
 </style>
 </head>
 <body>
@@ -79,11 +86,12 @@ main{max-width:980px;margin:0 auto;padding:12px 12px 28px}
 <a href="img/portada.jpg" target="_blank" rel="noopener"><img src="img/portada.jpg" alt="Portada del Retiro Espiritual de Fin de Año" width="1600" height="900"></a>
 <a href="img/programa.jpg" target="_blank" rel="noopener"><img src="img/programa.jpg" alt="Minuto a minuto del retiro" width="1600" height="900"></a>
 </section>
+<button type="button" class="rec-franja" id="recFranja"><span aria-hidden="true">📋</span><span class="t">Antes del retiro, lee las recomendaciones<small>Presencial y virtual · 1 minuto</small></span><span class="go">Verlas</span></button>
 <p class="nota"><span id="sub"></span> Toca una imagen para verla grande. Los PDF se abren en otra pestaña; desde ahí puedes descargarlos.</p>
 <div id="lista" aria-live="polite"></div>
 <p class="pie">Si no abre, escríbenos por WhatsApp al +57 300 101 4450.</p>
 </main>
-<button type="button" class="rec-btn" id="recAbrir">ℹ️ Recomendaciones</button>
+<button type="button" class="rec-btn" id="recAbrir">📋 Ver recomendaciones del retiro</button>
 <div class="rec-velo" id="recVelo"><div class="rec-modal" role="dialog" aria-modal="true" aria-labelledby="recTit">
 <div class="rec-cab"><h2 id="recTit">Recomendaciones para el retiro</h2><p>Sábado 26 de diciembre · 8:00 a. m. a 5:00 p. m.</p><button type="button" class="rec-x" id="recX" aria-label="Cerrar">×</button></div>
 <div class="rec-tabs" role="tablist"><button type="button" role="tab" id="tabP" aria-selected="true" data-t="P">Voy presencial</button><button type="button" role="tab" id="tabV" aria-selected="false" data-t="V">Voy virtual</button></div>
@@ -167,8 +175,8 @@ main{max-width:980px;margin:0 auto;padding:12px 12px 28px}
 <script>
 (function(){
   var v=document.getElementById('recVelo'),K='mg_rec_fda_v1';
-  function abrir(){v.classList.add('abierto');document.getElementById('recOk').focus()}
-  function cerrar(){v.classList.remove('abierto');try{localStorage.setItem(K,'1')}catch(x){}document.getElementById('recAbrir').focus()}
+  function abrir(){v.classList.add('abierto');document.getElementById('recOk').focus({preventScroll:true})}
+  function cerrar(){v.classList.remove('abierto');try{localStorage.setItem(K,'1')}catch(x){}(document.getElementById('recAbrir').offsetParent?document.getElementById('recAbrir'):document.getElementById('recFranja')).focus()}
   function tab(t){
     ['P','V'].forEach(function(k){
       document.getElementById('tab'+k).setAttribute('aria-selected',k===t?'true':'false');
@@ -176,6 +184,7 @@ main{max-width:980px;margin:0 auto;padding:12px 12px 28px}
     });
   }
   document.getElementById('recAbrir').addEventListener('click',abrir);
+  document.getElementById('recFranja').addEventListener('click',abrir);
   document.getElementById('recX').addEventListener('click',cerrar);
   document.getElementById('recOk').addEventListener('click',cerrar);
   v.addEventListener('click',function(e){if(e.target===v)cerrar()});
