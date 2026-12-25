@@ -32,6 +32,7 @@
   var fallasSeguidas = 0;
   var urlVideo = "";
   var hayImagen = false;      // ¿ya llegó video desde la última carga?
+  var huboImagen = false;     // ¿alguna vez se vio video en esta visita?
   var ultimaSenal = 0;        // última vez que llegó o avanzó el video
   var temporizadorSenal = null;
 
@@ -146,7 +147,7 @@
      vuelve a pedir el video cada 10 s: hls.js no reintenta solo la lista
      cuando falló la primera vez. */
   function llegoVideo() {
-    hayImagen = true;
+    hayImagen = huboImagen = true;
     ultimaSenal = Date.now();
     oculto($("sinSenal"), true);
   }
@@ -156,6 +157,10 @@
     if (fallasSeguidas) { oculto($("sinSenal"), true); return; } // sin internet: lo dice «Reconectando»
     var sin = Date.now() - ultimaSenal;
     if (sin < (hayImagen ? 20000 : 4000)) return;
+    if (huboImagen) { // ya había empezado: se cortó la señal
+      $("sinSenalTitulo").textContent = "Se fue la señal un momento";
+      $("sinSenalTexto").textContent = "El video vuelve solo; no cierres esta página.";
+    }
     oculto($("sinSenal"), false);
     if (sin >= (hayImagen ? 30000 : 10000)) cargarVideo(conFirmaNueva(urlVideo), true);
   }
