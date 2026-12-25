@@ -106,6 +106,10 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
   temas cuya hora ya pasó (el candado está en el servidor, los PDF viven en
   Drive y no en este repo). Cada tema trae solo «Abrir PDF» (abre el visor de Drive en otra pestaña; desde ahí se descarga); la página
   se actualiza sola cada minuto. Sin CSP propia, con analítica, `noindex`.
+  `materiales/fin-de-ano/`: página propia del Retiro de Fin de Año (colores del flyer;
+  la portada y el minuto a minuto van como imágenes abiertas en `img/`, el resto igual
+  que arriba con el evento fijo). `materiales/?e=FDA-2026` redirige a ella, así que el
+  enlace de las plantillas no cambia. Parejas conserva `?e=PAR-2026`.
 - `adviento/almuerzo/`: destino del botón "Pedir mi almuerzo" de la plantilla
   de WhatsApp (Meta no acepta enlaces wa.me en los botones). La página
   redirige al chat de quien toma los pedidos. No cambiar la URL mientras la
