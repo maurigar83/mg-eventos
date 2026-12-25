@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/mg-header.css">
-  <link rel="stylesheet" href="envivo.css?v=16">
+  <link rel="stylesheet" href="envivo.css?v=17">
 </head>
 <body>
   <header class="mg-header">
@@ -63,6 +63,14 @@
       <div class="escena">
         <div class="marco">
           <video id="video" playsinline controls preload="none" poster="poster-envivo.jpg?v=3"></video>
+          <!-- Aún no llega señal (OBS sin transmitir): en vez de la rueda sola -->
+          <div id="sinSenal" class="sinsenal oculto" role="status">
+            <div>
+              <i aria-hidden="true"></i>
+              <b>Esperando la señal…</b>
+              <span>Todo está bien con tu código. El video empieza solo, no cierres esta página.</span>
+            </div>
+          </div>
           <button id="btnSonido" type="button" class="sonido oculto">🔊 Toca para activar el sonido</button>
         </div>
         <p id="conexion" class="conexion"><i></i><span>Conectado</span></p>
@@ -157,6 +165,6 @@
 
   <script src="config-envivo.js?v=10"></script>
   <script src="vendor/hls-1.5.17.min.js"></script>
-  <script src="envivo.js?v=17"></script>
+  <script src="envivo.js?v=18"></script>
 </body>
 </html>
