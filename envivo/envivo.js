@@ -519,6 +519,8 @@
     TERMINO: { icono: "✓", clase: "", eyebrow: "Retiro Espiritual de Fin de Año", titulo: "La grabación ya no está disponible", boton: "", ayuda: "" },
     BLOQUEADO: { icono: "!", clase: "rojo", eyebrow: "Código bloqueado", titulo: "Este código se abrió en demasiadas pantallas", boton: "",
       ayuda: "Escribe al WhatsApp de MG Eventos +57 300 101 4450 para revisarlo." },
+    SIN_MINUTOS: { icono: "◷", clase: "rojo", eyebrow: "Tiempo agotado", titulo: "Este código ya usó todo su tiempo de transmisión", boton: "",
+      ayuda: "Cada entrada virtual incluye un tiempo limitado, que se gasta al verla y también si el código se comparte. Escribe al WhatsApp de MG Eventos +57 300 101 4450 si crees que es un error." },
     SIN_CONFIGURAR: { icono: "◷", clase: "dorado", eyebrow: "Un momento", titulo: "La transmisión se está preparando", boton: "Intentar de nuevo", ayuda: "" },
     ERROR: { icono: "!", clase: "rojo", eyebrow: "Algo falló", titulo: "No pudimos conectar", boton: "Intentar de nuevo", ayuda: "" }
   };
