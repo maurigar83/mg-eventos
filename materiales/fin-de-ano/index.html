@@ -68,6 +68,12 @@ main{max-width:980px;margin:0 auto;padding:12px 12px 28px}
 .rec-btn{left:12px;right:12px;bottom:12px;border-radius:14px;padding:14px;background:#8A1F35;font-size:1rem;font-weight:800;text-align:center}
 @media(min-width:700px){.rec-btn{display:none}}
 body{padding-bottom:72px}
+#lista{display:block}
+.grupo{border:2px solid #8A1F35;border-radius:16px;padding:0 10px 10px;margin:0 0 14px;background:#fffaf0}
+.grupo .rot{display:inline-block;background:#8A1F35;color:#fff;font-weight:800;font-size:.85rem;border-radius:0 0 10px 10px;padding:4px 14px;margin:0 0 8px 6px;letter-spacing:.03em}
+.grupo .par{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:700px){.grupo .par{grid-template-columns:1fr 1fr}}
+.grupo .tema{box-shadow:none}
 </style>
 </head>
 <body>
@@ -130,29 +136,40 @@ body{padding-bottom:72px}
     var n=r.temas.length,cer=r.cerrados||[];
     if(!n&&!cer.length){sub.textContent='Aún no hay material disponible.';lista.appendChild(nodo('p','aviso','Los temas se irán publicando durante el retiro. Vuelve a esta página más tarde.'));return}
     sub.textContent=r.proximos>0?'Hay más temas por publicar; esta página se actualiza sola.':'Material del retiro';
-    r.temas.forEach(function(t){
-      if(!seguro(t.ver))return;
-      var d=nodo('section','tema'),c=nodo('div','cuerpo');
-      d.appendChild(nodo('div','num',String(t.orden||'')));
-      c.appendChild(nodo('h2','',t.titulo));
-      if(t.descripcion)c.appendChild(nodo('p','',t.descripcion));
-      var a=nodo('div','acciones');
-      a.appendChild(enlace(t.ver,'Abrir PDF','abrir'));
-      /* Solo «Abrir PDF», en otra pestaña: el enlace de descarga directa de Drive se ve como texto
-         crudo en el navegador interno de WhatsApp de iPhone. Desde el visor de Drive se descarga. */
-      c.appendChild(a);
-      d.appendChild(c);lista.appendChild(d);
+    var todos=[];
+    r.temas.forEach(function(t){if(seguro(t.ver))todos.push({t:t,abierto:true})});
+    cer.forEach(function(t){todos.push({t:t,abierto:false})});
+    todos.sort(function(a,b){return (a.t.orden||0)-(b.t.orden||0)});
+    /* Cada tema con su taller en un mismo recuadro: un «Taller …» se agrupa con el tema anterior. */
+    var grupos=[];
+    todos.forEach(function(x){
+      var esTaller=/^taller/i.test(x.t.titulo||'');
+      if(esTaller&&grupos.length)grupos[grupos.length-1].push(x);else grupos.push([x]);
     });
-    cer.forEach(function(t){
-      var d=nodo('section','tema cerrado'),c=nodo('div','cuerpo');
-      d.appendChild(nodo('div','num',String(t.orden||'')));
-      c.appendChild(nodo('h2','',t.titulo));
-      if(t.descripcion)c.appendChild(nodo('p','',t.descripcion));
-      c.appendChild(nodo('p','cuando',t.abre?'🔒 Abre '+cuando(t.abre):'🔒 Aún no está disponible'));
-      var a=nodo('div','acciones');
-      [['Abrir PDF','abrir']].forEach(function(b){var x=nodo('a',b[1],b[0]);x.setAttribute('aria-disabled','true');a.appendChild(x)});
-      c.appendChild(a);d.appendChild(c);lista.appendChild(d);
+    grupos.forEach(function(g,i){
+      var caja=nodo('div','grupo'),par=nodo('div','par');
+      caja.appendChild(nodo('span','rot','TEMA '+(i+1)));
+      g.forEach(function(x){par.appendChild(x.abierto?tarjeta(x.t):tarjetaCerrada(x.t))});
+      caja.appendChild(par);lista.appendChild(caja);
     });
+  }
+  function tarjeta(t){
+    var d=nodo('section','tema'),c=nodo('div','cuerpo');
+    c.appendChild(nodo('h2','',t.titulo));
+    if(t.descripcion)c.appendChild(nodo('p','',t.descripcion));
+    var a=nodo('div','acciones');
+    a.appendChild(enlace(t.ver,'Abrir PDF','abrir'));
+    /* Solo «Abrir PDF», en otra pestaña: el enlace de descarga directa de Drive se ve como texto
+       crudo en el navegador interno de WhatsApp de iPhone. Desde el visor de Drive se descarga. */
+    c.appendChild(a);d.appendChild(c);return d;
+  }
+  function tarjetaCerrada(t){
+    var d=nodo('section','tema cerrado'),c=nodo('div','cuerpo');
+    c.appendChild(nodo('h2','',t.titulo));
+    if(t.descripcion)c.appendChild(nodo('p','',t.descripcion));
+    c.appendChild(nodo('p','cuando',t.abre?'🔒 Abre '+cuando(t.abre):'🔒 Aún no está disponible'));
+    var a=nodo('div','acciones'),x=nodo('a','abrir','Abrir PDF');x.setAttribute('aria-disabled','true');a.appendChild(x);
+    c.appendChild(a);d.appendChild(c);return d;
   }
   function cuando(ms){
     try{
