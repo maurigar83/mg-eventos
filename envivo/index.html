@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/mg-header.css">
-  <link rel="stylesheet" href="envivo.css?v=16">
+  <link rel="stylesheet" href="envivo.css?v=17">
 </head>
 <body>
   <header class="mg-header">
@@ -63,6 +63,14 @@
       <div class="escena">
         <div class="marco">
           <video id="video" playsinline controls preload="none" poster="poster-envivo.jpg?v=3"></video>
+          <!-- Aún no llega señal (OBS sin transmitir): en vez de la rueda sola -->
+          <div id="sinSenal" class="sinsenal oculto" role="status">
+            <div>
+              <i aria-hidden="true"></i>
+              <b id="sinSenalTitulo">La producción del evento aún no ha iniciado</b>
+              <span id="sinSenalTexto">Todo está bien con tu código. El video aparece solo cuando empiece; no cierres esta página.</span>
+            </div>
+          </div>
           <button id="btnSonido" type="button" class="sonido oculto">🔊 Toca para activar el sonido</button>
         </div>
         <p id="conexion" class="conexion"><i></i><span>Conectado</span></p>
@@ -84,6 +92,12 @@
       </div>
       <aside class="lado">
         <p class="letras-lado titulo-retiro">Retiro Espiritual<br>de Fin de Año</p>
+        <div class="tarjeta minutos">
+          <p class="eyebrow">Tu tiempo de transmisión</p>
+          <p class="cuantos">1.080 minutos</p>
+          <p>Cada entrada incluye 18 horas, entre el vivo y la grabación. Si compartes tu código, se gasta tu tiempo.</p>
+          <p class="hasta">La grabación queda disponible hasta el <b>miércoles 30 de diciembre a las 11:59&nbsp;p.&nbsp;m., hora de Bogotá</b>.</p>
+        </div>
         <!-- VIR-6: pregunta del momento (la publica Mauricio desde su panel) -->
         <div id="pregunta" class="tarjeta pregunta oculto" aria-live="polite">
           <p class="eyebrow">Pregunta del momento</p>
@@ -111,7 +125,6 @@
         <ul class="tips">
           <li>Si se congela, toca el video o recarga la página: no tienes que volver a escribir el código.</li>
           <li>Tu código funciona en una pantalla a la vez. Si lo abres en otra, esta se detiene.</li>
-          <li id="tipGrabacion">La grabación queda disponible hasta el miércoles 30 de diciembre.</li>
         </ul>
         <button id="btnSalir" type="button" class="enlace">Usar otro código</button>
       </aside>
@@ -157,6 +170,6 @@
 
   <script src="config-envivo.js?v=10"></script>
   <script src="vendor/hls-1.5.17.min.js"></script>
-  <script src="envivo.js?v=17"></script>
+  <script src="envivo.js?v=18"></script>
 </body>
 </html>

@@ -63,6 +63,12 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
     también trae el botón del temario.
     El Retiro de Fin de Año se hizo directo aquí: `mg-eventos-pruebas/envivo/`
     sigue con la versión de Adviento.
+  - Sin señal en el vivo (25/12/2026): letrero sobre el video («La producción
+    del evento aún no ha iniciado»; si ya se había visto video, «Se fue la
+    señal un momento») y `envivo.js` vuelve a pedir el video solo (hls.js no
+    reintenta la lista si falló la primera vez). La tarjeta lateral dice el
+    tiempo por entrada (1.080 min, `MAX_MINUTOS` del Worker) y hasta cuándo
+    queda la grabación (30/12 11:59 p. m., Bogotá): cambiarlos con el Worker.
   - CSP estricta y sin analítica. Al cambiar `envivo.js` o `envivo.css`,
     subir su `?v=` en `envivo/index.html`; si cambia la dirección del
     Worker, cambiarla en `config-envivo.js` y en la CSP.

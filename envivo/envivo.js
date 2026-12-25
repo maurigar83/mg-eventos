@@ -30,6 +30,11 @@
   var temporizadorLatido = null;
   var temporizadorReloj = null;
   var fallasSeguidas = 0;
+  var urlVideo = "";
+  var hayImagen = false;      // ¿ya llegó video desde la última carga?
+  var huboImagen = false;     // ¿alguna vez se vio video en esta visita?
+  var ultimaSenal = 0;        // última vez que llegó o avanzó el video
+  var temporizadorSenal = null;
 
   /* ---------- almacenamiento (puede fallar en modo privado) ---------- */
   function leer(clave) { try { return localStorage.getItem(clave) || ""; } catch (e) { return ""; } }
@@ -137,8 +142,39 @@
     return estado.base + "/" + estado.token + resto.slice(primero.length);
   }
 
-  function cargarVideo(url) {
+  /* ---------- «Esperando la señal» ----------
+     Si el vivo aún no tiene señal (o se cae), se muestra el letrero y se
+     vuelve a pedir el video cada 10 s: hls.js no reintenta solo la lista
+     cuando falló la primera vez. */
+  function llegoVideo() {
+    hayImagen = huboImagen = true;
+    ultimaSenal = Date.now();
+    oculto($("sinSenal"), true);
+  }
+  function vigilarSenal() {
+    if (estado.modo !== "VIVO" || pVideo.classList.contains("oculto") || document.hidden) return;
+    if (hayImagen && (video.paused || video.ended)) return; // pausó la persona
+    if (fallasSeguidas) { oculto($("sinSenal"), true); return; } // sin internet: lo dice «Reconectando»
+    var sin = Date.now() - ultimaSenal;
+    if (sin < (hayImagen ? 20000 : 4000)) return;
+    if (huboImagen) { // ya había empezado: se cortó la señal
+      $("sinSenalTitulo").textContent = "Se fue la señal un momento";
+      $("sinSenalTexto").textContent = "El video vuelve solo; no cierres esta página.";
+    }
+    oculto($("sinSenal"), false);
+    if (sin >= (hayImagen ? 30000 : 10000)) cargarVideo(conFirmaNueva(urlVideo), true);
+  }
+  video.addEventListener("loadeddata", llegoVideo);
+  video.addEventListener("playing", llegoVideo);
+  video.addEventListener("timeupdate", function () { if (video.currentTime > 0 && !video.paused) llegoVideo(); });
+
+  function cargarVideo(url, reintento) {
     detenerVideo();
+    urlVideo = url;
+    hayImagen = false;
+    ultimaSenal = Date.now();
+    if (!reintento) oculto($("sinSenal"), true);
+    temporizadorSenal = setInterval(vigilarSenal, 2000);
     if (window.Hls && window.Hls.isSupported()) {
       hls = new window.Hls({
         lowLatencyMode: false,
@@ -169,7 +205,7 @@
           latido(); // pide firma nueva y vuelve a cargar
         }
       });
-      hls.on(window.Hls.Events.FRAG_LOADED, function () { pintarConexion(true); });
+      hls.on(window.Hls.Events.FRAG_LOADED, function () { ultimaSenal = Date.now(); pintarConexion(true); });
       hls.loadSource(url);
       hls.attachMedia(video);
     } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
@@ -191,6 +227,7 @@
   }
 
   function detenerVideo() {
+    clearInterval(temporizadorSenal);
     if (hls) { try { hls.destroy(); } catch (e) { /* nada */ } hls = null; }
     try { video.pause(); video.removeAttribute("src"); video.load(); } catch (e) { /* nada */ }
   }
