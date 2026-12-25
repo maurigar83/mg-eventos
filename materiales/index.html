@@ -7,6 +7,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<script>if(/^FDA-2026$/i.test(new URLSearchParams(location.search).get('e')||''))location.replace('fin-de-ano/');</script>
 <title>Material del retiro | MG Eventos</title>
 <link rel="icon" type="image/png" href="../images/mg-eventos-logo-circulo.png">
 <link rel="stylesheet" href="../assets/mg-header.css">
@@ -93,7 +94,7 @@ main{max-width:640px;margin:0 auto;padding:22px 18px 48px}
       if(t.descripcion)c.appendChild(nodo('p','',t.descripcion));
       c.appendChild(nodo('p','cuando',t.abre?'🔒 Se abre '+cuando(t.abre):'🔒 Aún no está disponible'));
       var a=nodo('div','acciones');
-      [['Abrir PDF','abrir'],['Descargar','descargar']].forEach(function(b){var x=nodo('a',b[1],b[0]);x.setAttribute('aria-disabled','true');a.appendChild(x)});
+      [['Abrir PDF','abrir']].forEach(function(b){var x=nodo('a',b[1],b[0]);x.setAttribute('aria-disabled','true');a.appendChild(x)});
       c.appendChild(a);d.appendChild(c);lista.appendChild(d);
     });
   }

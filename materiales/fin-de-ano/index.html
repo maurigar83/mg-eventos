@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ab152bd646bc4b7294493e31e491c90e"}'></script>
+<!-- End Cloudflare Web Analytics -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Material del Retiro de Fin de Año | MG Eventos</title>
+<link rel="icon" type="image/png" href="../../images/mg-eventos-logo-circulo.png">
+<link rel="stylesheet" href="../../assets/mg-header.css">
+<script src="../../assets/mg-header.js" defer></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Montserrat',Arial,sans-serif;background:#FBF5EA;color:#141B2D}
+.hero{background:linear-gradient(135deg,#8A1F35 0%,#1C2A55 55%,#4A7FC1 140%);color:#fff;text-align:center;padding:26px 18px 34px;border-radius:0 0 28px 28px}
+.hero img{width:150px;height:auto;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.hero h1{font-size:1.55rem;line-height:1.2;margin-top:16px}
+.hero .sub{color:#FFE9B0;margin-top:8px;font-size:1rem;font-weight:600}
+main{max-width:640px;margin:0 auto;padding:22px 18px 48px}
+.tema{background:#fff;border:1px solid #E8DCC4;border-radius:16px;padding:16px;margin-bottom:14px;display:flex;gap:14px;box-shadow:0 2px 8px rgba(94,22,48,.06)}
+.num{flex:0 0 38px;height:38px;border-radius:50%;background:#8A1F35;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.cuerpo{flex:1;min-width:0}
+.tema h2{font-size:1.1rem;line-height:1.25;color:#1C2A55}
+.tema p{color:#555;font-size:.92rem;margin-top:4px}
+.acciones{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.acciones a{flex:1 1 130px;text-align:center;text-decoration:none;font-weight:700;border-radius:10px;padding:12px;font-size:1rem}
+.abrir{background:#8A1F35;color:#fff}
+.ayuda{font-size:.85rem;color:#555;margin:.5rem 0 0}
+.descargar{background:#fff;color:#8A1F35;border:2px solid #8A1F35}
+.acciones a:focus-visible{outline:3px solid #141B2D;outline-offset:2px}
+.tema.cerrado{background:#f4f1ea;border-style:dashed}
+.tema.cerrado .num{background:#b9b2a4}
+.tema.cerrado h2{color:#6b6b6b}
+.tema.cerrado .acciones a{background:#e6e1d6;color:#8a8a8a;border:2px solid #e6e1d6;cursor:not-allowed;pointer-events:none}
+.cuando{color:#8A5E2E!important;font-weight:700;margin-top:8px!important}
+.aviso{background:#fff;border:1px dashed #C4924F;border-radius:14px;padding:16px;color:#555;margin-bottom:14px}
+.laminas img{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(28,42,85,.12)}
+.pie{font-size:.8rem;color:#777;text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<header class="mg-header">
+<div class="mg-header-inner">
+<a href="https://mgeventos.co/index.html" class="mg-brand" aria-label="MG Eventos - Inicio">
+<img class="mg-brand-circulo" src="../../images/mg-eventos-logo-circulo.png" alt="">
+<span class="mg-brand-divisor" aria-hidden="true"></span>
+<span class="mg-brand-eslogan" aria-hidden="true">Idəas quə co<span class="sin-espacio">n</span><span class="mg-schwa">ə</span>ctan</span>
+</a>
+</div>
+</header>
+<section class="hero">
+<img src="../../images/parroquia-logo.png" alt="Parroquia Santa María de los Ángeles, Medellín">
+<h1 id="titulo">Retiro Espiritual de Fin de Año</h1>
+<p class="sub" id="sub">Cargando…</p>
+</section>
+<main>
+<section class="laminas" aria-label="Portada y minuto a minuto">
+<img src="img/portada.jpg" alt="Portada del Retiro Espiritual de Fin de Año" width="1600" height="900">
+<img src="img/programa.jpg" alt="Minuto a minuto del retiro" width="1600" height="900">
+</section>
+<div id="lista" aria-live="polite"></div>
+<p class="pie">Si no abre, escríbenos por WhatsApp al +57 300 101 4450.</p>
+</main>
+<script src="../../config.js"></script>
+<script>
+(function(){
+  var e='FDA-2026';
+  var lista=document.getElementById('lista'),sub=document.getElementById('sub'),titulo=document.getElementById('titulo');
+  function nodo(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n}
+  function enlace(href,txt,cls){var a=nodo('a',cls,txt);a.href=href;a.target='_blank';a.rel='noopener';return a}
+  function seguro(u){return typeof u==='string'&&u.indexOf('https://drive.google.com/')===0}
+  function pintar(r){
+    lista.textContent='';
+    titulo.textContent=r.evento||'Material del retiro';
+    var n=r.temas.length,cer=r.cerrados||[];
+    if(!n&&!cer.length){sub.textContent='Aún no hay material disponible.';lista.appendChild(nodo('p','aviso','Los temas se irán publicando durante el retiro. Vuelve a esta página más tarde.'));return}
+    sub.textContent=r.proximos>0?'Hay más temas por publicar; esta página se actualiza sola.':'Material del retiro';
+    r.temas.forEach(function(t){
+      if(!seguro(t.ver))return;
+      var d=nodo('section','tema'),c=nodo('div','cuerpo');
+      d.appendChild(nodo('div','num',String(t.orden||'')));
+      c.appendChild(nodo('h2','',t.titulo));
+      if(t.descripcion)c.appendChild(nodo('p','',t.descripcion));
+      var a=nodo('div','acciones');
+      a.appendChild(enlace(t.ver,'Abrir PDF','abrir'));
+      /* Solo «Abrir PDF», en otra pestaña: el enlace de descarga directa de Drive se ve como texto
+         crudo en el navegador interno de WhatsApp de iPhone. Desde el visor de Drive se descarga. */
+      c.appendChild(a);
+      c.appendChild(nodo('p','ayuda','Se abre en otra pestaña. Desde ahí puedes descargarlo o guardarlo.'));
+      d.appendChild(c);lista.appendChild(d);
+    });
+    cer.forEach(function(t){
+      var d=nodo('section','tema cerrado'),c=nodo('div','cuerpo');
+      d.appendChild(nodo('div','num',String(t.orden||'')));
+      c.appendChild(nodo('h2','',t.titulo));
+      if(t.descripcion)c.appendChild(nodo('p','',t.descripcion));
+      c.appendChild(nodo('p','cuando',t.abre?'🔒 Se abre '+cuando(t.abre):'🔒 Aún no está disponible'));
+      var a=nodo('div','acciones');
+      [['Abrir PDF','abrir']].forEach(function(b){var x=nodo('a',b[1],b[0]);x.setAttribute('aria-disabled','true');a.appendChild(x)});
+      c.appendChild(a);d.appendChild(c);lista.appendChild(d);
+    });
+  }
+  function cuando(ms){
+    try{
+      var o={timeZone:'America/Bogota'},f=new Date(ms);
+      var dia=f.toLocaleDateString('es-CO',Object.assign({weekday:'long',day:'numeric',month:'long'},o));
+      var hora=f.toLocaleTimeString('es-CO',Object.assign({hour:'numeric',minute:'2-digit',hour12:true},o)).replace(/\u202f|\u00a0/g,' ');
+      var hoy=new Date().toLocaleDateString('es-CO',o)===f.toLocaleDateString('es-CO',o);
+      return (hoy?'hoy':'el '+dia)+' a las '+hora;
+    }catch(x){return 'más tarde'}
+  }
+  function cargar(){
+    if(!e){sub.textContent='Este enlace no está completo.';return}
+    fetch(CONFIG.SEGURIDAD_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion:'material_listar',evento:e})})
+      .then(function(r){return r.json()})
+      .then(function(r){if(r&&r.ok)pintar(r);else sub.textContent=(r&&r.mensaje)||'No pudimos cargar el material.'})
+      .catch(function(){if(!lista.children.length)sub.textContent='No pudimos cargar el material. Revisa tu conexión e intenta de nuevo.'});
+  }
+  cargar();setInterval(cargar,60000);
+})();
+</script>
+</body>
+</html>
