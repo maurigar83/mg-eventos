@@ -64,8 +64,7 @@ main{max-width:640px;margin:0 auto;padding:22px 18px 48px}
   var e=(new URLSearchParams(location.search).get('e')||'').replace(/[^A-Za-z0-9-]/g,'');
   var lista=document.getElementById('lista'),sub=document.getElementById('sub'),titulo=document.getElementById('titulo');
   function nodo(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n}
-  function enlace(href,txt,cls){var a=nodo('a',cls,txt);a.href=href;a.rel='noopener';return a}
-  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  function enlace(href,txt,cls){var a=nodo('a',cls,txt);a.href=href;a.target='_blank';a.rel='noopener';return a}
   function seguro(u){return typeof u==='string'&&u.indexOf('https://drive.google.com/')===0}
   function pintar(r){
     lista.textContent='';
@@ -74,19 +73,17 @@ main{max-width:640px;margin:0 auto;padding:22px 18px 48px}
     if(!n&&!cer.length){sub.textContent='Aún no hay material disponible.';lista.appendChild(nodo('p','aviso','Los temas se irán publicando durante el retiro. Vuelve a esta página más tarde.'));return}
     sub.textContent=r.proximos>0?'Hay más temas por publicar; esta página se actualiza sola.':'Material del retiro';
     r.temas.forEach(function(t){
-      if(!seguro(t.ver)||!seguro(t.descargar))return;
+      if(!seguro(t.ver))return;
       var d=nodo('section','tema'),c=nodo('div','cuerpo');
       d.appendChild(nodo('div','num',String(t.orden||'')));
       c.appendChild(nodo('h2','',t.titulo));
       if(t.descripcion)c.appendChild(nodo('p','',t.descripcion));
       var a=nodo('div','acciones');
       a.appendChild(enlace(t.ver,'Abrir PDF','abrir'));
-      /* En iPhone/iPad (y el navegador interno de WhatsApp) el enlace de descarga directa de Drive
-         muestra el PDF como texto crudo; ahí se abre el visor de Drive, que sí tiene su propio
-         botón de descarga y de compartir/guardar. */
-      if(!ios)a.appendChild(enlace(t.descargar,'Descargar','descargar'));
+      /* Solo «Abrir PDF», en otra pestaña: el enlace de descarga directa de Drive se ve como texto
+         crudo en el navegador interno de WhatsApp de iPhone. Desde el visor de Drive se descarga. */
       c.appendChild(a);
-      if(ios)c.appendChild(nodo('p','ayuda','Se abre el visor: toca el botón de compartir o los tres puntos para guardarlo en Archivos.'));
+      c.appendChild(nodo('p','ayuda','Se abre en otra pestaña. Desde ahí puedes descargarlo o guardarlo.'));
       d.appendChild(c);lista.appendChild(d);
     });
     cer.forEach(function(t){
