@@ -35,6 +35,10 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
   fecha", almuerzos; escribir «cortesías» en Buscar comprador las lista todas; `reportes.html#ventas` abre esa pestaña; REP-C2: la tarjeta «Compras» cuenta cobros y «Asistentes» cédulas), `usuarios.html`
   (usuarios y roles), `activar.html` (enlace de un solo uso para definir la
   contraseña), `politica-password.js` (política de claves).
+- `sesion-recordada.js`: casilla «Recordar en este celular (12 horas)» del
+  acceso (`index.html`): copia la sesión a `localStorage` y la restaura en
+  `panel`, `reportes`, `usuarios` y `configuracion`. Se carga antes de los
+  scripts de cada página; cerrar sesión la borra. Al cambiarlo, subir su `?v=`.
 - `lector/`: lector de QR de la puerta (`mgeventos.co/lector`). Vive aquí porque
   la sesión se guarda por dominio. Librería html5-qrcode guardada en
   `lector/vendor/` y CSP estricta. `lector/puerta.js` valida en el Worker de

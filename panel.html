@@ -812,6 +812,7 @@ body {
   <div class="loading-text">Cargando Ventas...</div>
 </div>
 <script src="config.js"></script>
+<script src="sesion-recordada.js?v=1"></script>
 <script src="politica-password.js"></script>
 <script>
 const API_URL = CONFIG.SEGURIDAD_API_URL;
@@ -848,6 +849,7 @@ function guardarNombreReal(nombre) {
 }
 
 function limpiarSesion() {
+  if (window.MGSesionRecordada) MGSesionRecordada.olvidar();
   sessionStorage.removeItem("mg_eventos_token");
   sessionStorage.removeItem("mg_eventos_usuario");
   sessionStorage.removeItem("mg_eventos_nombre");

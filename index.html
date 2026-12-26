@@ -321,6 +321,28 @@ outline: none;
 border-color: #C4924F;
 box-shadow: 0 0 0 2px rgba(196, 146, 79, 0.15);
 }
+.login-modal-content .login-recordar {
+display: flex;
+align-items: center;
+gap: 10px;
+margin: -4px 0 4px;
+font-size: 15px;
+font-weight: 600;
+cursor: pointer;
+}
+.login-modal-content .login-recordar input {
+width: 22px;
+height: 22px;
+margin: 0;
+padding: 0;
+accent-color: #C4924F;
+flex: 0 0 auto;
+}
+.login-recordar-ayuda {
+margin: 0 0 16px 32px;
+font-size: 13px;
+color: #6b7280;
+}
 .login-submit {
 width: 100%;
 padding: 12px 20px;
@@ -521,6 +543,8 @@ transition: none;
 <input type="text" id="loginUsuario" name="usuario" autocomplete="username" required>
 <label for="loginPassword">Contraseña</label>
 <input type="password" id="loginPassword" name="password" autocomplete="current-password" required>
+<label class="login-recordar" for="loginRecordar"><input type="checkbox" id="loginRecordar"> Recordar en este celular (12 horas)</label>
+<p class="login-recordar-ayuda">No la marques en un computador o celular prestado.</p>
 <button type="submit" class="login-submit">INGRESAR</button>
 <p id="loginMessage" class="login-message" aria-live="polite"></p>
 </form>
@@ -563,6 +587,7 @@ transition: none;
 <div class="mg-copy">© 2026 MG Eventos · Todos los derechos reservados</div>
 </footer>
 <script src="config.js"></script>
+<script src="sesion-recordada.js?v=1"></script>
 <script>
 const API_URL = CONFIG.SEGURIDAD_API_URL;
 const PANEL_URL = "https://mgeventos.co/panel.html";
@@ -573,6 +598,7 @@ const loginModalOverlay = document.getElementById("loginModalOverlay");
 const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 function limpiarSesion() {
+  if (window.MGSesionRecordada) MGSesionRecordada.olvidar();
 sessionStorage.removeItem("mg_eventos_token");
 sessionStorage.removeItem("mg_eventos_usuario");
 sessionStorage.removeItem("mg_eventos_nombre");
@@ -679,6 +705,14 @@ sessionStorage.setItem("mg_eventos_nombre", data.nombre);
 sessionStorage.setItem("mg_eventos_rol", data.rol);
 sessionStorage.setItem("mg_eventos_permisos", JSON.stringify(data.permisos || []));
 sessionStorage.setItem("mg_eventos_expira", data.expira);
+// SES-R1: «Recordar en este celular» guarda una copia por 12 h; sin la casilla se borra.
+if (window.MGSesionRecordada) {
+if (document.getElementById("loginRecordar").checked) {
+MGSesionRecordada.guardar();
+} else {
+MGSesionRecordada.olvidar();
+}
+}
 // PAN-1: cada inicio de sesión empieza en las fichas de los eventos.
 sessionStorage.removeItem("mg_eventos_evento");
 sessionStorage.removeItem("mg_eventos_evento_nombre");

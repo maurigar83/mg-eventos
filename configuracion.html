@@ -169,6 +169,7 @@ td .in[readonly]{background:#f9fafb;color:#6b7280}
 <div class="pie"><div class="pc"><p id="pieTexto">Cada cambio queda en Auditoria con quién lo hizo, el valor de antes y el de después.</p><button class="gold" id="btnGuardar" type="button" onclick="guardar()" disabled>Guardar cambios</button></div></div>
 
 <script src="config.js"></script>
+<script src="sesion-recordada.js?v=1"></script>
 <script>
 const API_URL = CONFIG.SEGURIDAD_API_URL;
 const PUBLIC_URL = "https://mgeventos.co/index.html";
@@ -205,6 +206,7 @@ async function llamarAPI(datos) {
 
 function cerrarSesion() {
   const t = token();
+  if (window.MGSesionRecordada) MGSesionRecordada.olvidar();
   ["mg_eventos_token", "mg_eventos_usuario", "mg_eventos_nombre", "mg_eventos_nombre_real", "mg_eventos_rol",
     "mg_eventos_permisos", "mg_eventos_expira", "mg_eventos_evento", "mg_eventos_evento_nombre"]
     .forEach(function (k) { sessionStorage.removeItem(k); });
