@@ -452,7 +452,7 @@
     var nota = $("preguntaNota");
     if (texto.length < 2) {
       nota.classList.add("error");
-      nota.textContent = "Escribe el nombre de tu ciudad o país.";
+      nota.textContent = "Escribe tu respuesta (máximo 25 letras).";
       return;
     }
     if (/\d/.test(texto)) {
