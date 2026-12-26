@@ -128,7 +128,7 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
   temas cuya hora ya pasó (el candado está en el servidor, los PDF viven en
   Drive y no en este repo). Cada tema trae solo «Abrir PDF» (abre el visor de Drive en otra pestaña; desde ahí se descarga); la página
   se actualiza sola cada minuto. Sin CSP propia, con analítica, `noindex`.
-  `materiales/fin-de-ano/`: página propia del Retiro de Fin de Año (cada tema con su taller en un recuadro «TEMA N» (un título que empieza por «Taller» se agrupa con el tema anterior; se ordena por la columna Orden); con ventana «Recomendaciones» para presencial y virtual: sale sola la primera vez, se recuerda en `localStorage` con la clave `mg_rec_fda_v1` y se reabre con una franja dorada bajo las imágenes y, en celular, un botón fijo abajo; sin enlace a /envivo) (colores del flyer;
+  `materiales/fin-de-ano/`: página propia del Retiro de Fin de Año (cada tema con su taller en un recuadro «TEMA N» (un título que empieza por «Taller» se agrupa con el tema anterior; se ordena por la columna Orden); con ventana «Recomendaciones» para presencial y virtual: sale sola la primera vez, se recuerda en `localStorage` con la clave `mg_rec_fda_v1` y se reabre con una franja dorada bajo las imágenes y, en celular, un botón fijo abajo; al final, el recuadro «MEMORIAS» con las 6 láminas de la introducción, `img/memorias-1.jpg` a `memorias-6.jpg`; sin enlace a /envivo) (colores del flyer;
   la portada y el minuto a minuto van como imágenes abiertas en `img/`, el resto igual
   que arriba con el evento fijo). `materiales/?e=FDA-2026` redirige a ella, así que el
   enlace de las plantillas no cambia. Parejas conserva `?e=PAR-2026`.
