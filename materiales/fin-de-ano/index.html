@@ -74,6 +74,10 @@ body{padding-bottom:72px}
 .grupo .par{display:grid;grid-template-columns:1fr;gap:8px}
 @media(min-width:700px){.grupo .par{grid-template-columns:1fr 1fr}}
 .grupo .tema{box-shadow:none}
+/* Memorias: las láminas de la introducción, al final de la página. */
+.memorias{border-color:#C4924F}
+.memorias .rot{background:#C4924F;color:#141B2D;font-size:1rem}
+@media(min-width:700px){.memorias .laminas{grid-template-columns:1fr 1fr 1fr}}
 .rec-modal li.rec-grande{background:#FFF1D0;border:2px solid #C4924F;border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:1.3rem;font-weight:700;line-height:1.2;align-items:center}
 .rec-modal li.rec-grande .i{flex:0 0 36px;font-size:1.9rem}
 .rec-modal li.rec-grande b{color:#8A1F35;font-size:1.45rem}
@@ -98,6 +102,17 @@ body{padding-bottom:72px}
 <button type="button" class="rec-franja" id="recFranja"><span aria-hidden="true">📋</span><span class="t">Antes del retiro, lee las recomendaciones<small>Presencial y virtual · 1 minuto</small></span><span class="go">Verlas</span></button>
 <p class="nota"><span id="sub"></span> Toca una imagen para verla grande. Los PDF se abren en otra pestaña; desde ahí puedes descargarlos.</p>
 <div id="lista" aria-live="polite"></div>
+<section class="grupo memorias" aria-labelledby="memTit">
+<h2 class="rot" id="memTit">MEMORIAS</h2>
+<div class="laminas">
+<a href="img/memorias-1.jpg" target="_blank" rel="noopener"><img src="img/memorias-1.jpg" alt="¿Un retiro espiritual, para qué?" width="1600" height="900" loading="lazy"></a>
+<a href="img/memorias-2.jpg" target="_blank" rel="noopener"><img src="img/memorias-2.jpg" alt="1. Para pensar la vida a la luz de Dios" width="1600" height="900" loading="lazy"></a>
+<a href="img/memorias-3.jpg" target="_blank" rel="noopener"><img src="img/memorias-3.jpg" alt="2. Para descansar de las fatigas y las cargas del camino" width="1600" height="900" loading="lazy"></a>
+<a href="img/memorias-4.jpg" target="_blank" rel="noopener"><img src="img/memorias-4.jpg" alt="3. Para proyectar la vida a la luz del Espíritu Santo" width="1600" height="900" loading="lazy"></a>
+<a href="img/memorias-5.jpg" target="_blank" rel="noopener"><img src="img/memorias-5.jpg" alt="¿Qué necesito para un buen retiro espiritual?" width="1600" height="900" loading="lazy"></a>
+<a href="img/memorias-6.jpg" target="_blank" rel="noopener"><img src="img/memorias-6.jpg" alt="7 cosas son esenciales: silencio, confianza, docilidad, desconexión, discernimiento, escucha atenta y reconocer este momento como un tiempo de gracia" width="1600" height="900" loading="lazy"></a>
+</div>
+</section>
 <p class="pie">Si no abre, escríbenos por WhatsApp al +57 300 101 4450.</p>
 </main>
 <button type="button" class="rec-btn" id="recAbrir">📋 Ver recomendaciones del retiro</button>
