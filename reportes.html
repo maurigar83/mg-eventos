@@ -1600,6 +1600,7 @@ body.solo-consulta .alm-anular { display: none !important; }
 </div>
 
 <script src="config.js"></script>
+<script src="sesion-recordada.js?v=1"></script>
 <script>
 const API_URL = CONFIG.SEGURIDAD_API_URL;
 const PUBLIC_URL = "https://mgeventos.co/index.html";
@@ -1615,6 +1616,7 @@ function obtenerNombreReal() {
 }
 
 function limpiarSesion() {
+  if (window.MGSesionRecordada) MGSesionRecordada.olvidar();
   sessionStorage.removeItem("mg_eventos_token");
   sessionStorage.removeItem("mg_eventos_usuario");
   sessionStorage.removeItem("mg_eventos_nombre");
