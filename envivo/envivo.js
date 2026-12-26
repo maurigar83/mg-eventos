@@ -466,8 +466,35 @@
   /* ---------- latido: un aparato a la vez y firma nueva ---------- */
   function programarLatido() {
     clearTimeout(temporizadorLatido);
+    // GRAB-FDA (26/12/2026): en la grabación, si la persona pausó el video
+    // no se late. El Worker suma los minutos del tope (1.080) por latido
+    // con la página abierta, así que una pausa larga gastaba su tiempo. Al
+    // darle play se vuelve a latir (ver «play» abajo); si la pausa pasó de
+    // 3 min, el Worker no cobra ese rato.
+    if (estado.modo === "GRABACION" && hayImagen && video.paused) {
+      estado.enPausa = Date.now();
+      return;
+    }
     temporizadorLatido = setTimeout(latido, estado.latido * 1000);
   }
+
+  video.addEventListener("play", function () {
+    if (!estado.enPausa) return;
+    var pausa = Date.now() - estado.enPausa;
+    estado.enPausa = 0;
+    if (pVideo.classList.contains("oculto")) return;
+    // Pausa corta: sigue el latido normal. Pausa larga: firma nueva (y, si
+    // pasó de 10 h, video recargado en el minuto donde iba, porque los
+    // pedazos traen el permiso de la firma vieja, que dura 12 h).
+    if (pausa >= 15000) {
+      estado.reconectar = true;
+      estado.recargar = pausa >= 10 * 60 * 60 * 1000;
+      clearTimeout(temporizadorLatido);
+      latido();
+    } else {
+      programarLatido();
+    }
+  });
 
   function latido() {
     llamar("/api/latido", { codigo: estado.codigo, sesion: estado.sesion, parte: estado.parte }).then(function (r) {
@@ -485,7 +512,8 @@
         estado.reconectar = false;
         var mismoModo = r.modo === estado.modo;
         var minuto = video.currentTime || 0;
-        var sano = !!hls && !video.error && !video.ended;
+        var sano = !!hls && !video.error && !video.ended && !estado.recargar;
+        estado.recargar = false;
         estado.modo = r.modo;
         estado.base = p.base;
         pintarModo(r.modo);
