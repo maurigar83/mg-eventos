@@ -117,8 +117,11 @@
     var b = $("abrirVirtual"), f = $("abrirVirtualFijo");
     if (v.abierta) { fijarBoton(b, "Quiero verlo desde casa", false); fijarBoton(f, "Comprar", false); }
     else {
-      var t = v.agotado ? "Entradas virtuales agotadas" : "Aún no abre";
-      fijarBoton(b, t, true); fijarBoton(f, v.agotado ? "Agotadas" : t, true);
+      // VIR-FDA-C (26/12/2026): la venta virtual se cierra por la fila «Venta
+      // cierra» de la Configuración; el servidor manda «La venta se cerró…».
+      var cerrada = !v.agotado && /cerr/i.test(v.motivo || "");
+      var t = v.agotado ? "Entradas virtuales agotadas" : cerrada ? "Venta cerrada" : "Aún no abre";
+      fijarBoton(b, t, true); fijarBoton(f, v.agotado ? "Agotadas" : cerrada ? "Cerrada" : t, true);
     }
   }
 
