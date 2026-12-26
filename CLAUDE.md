@@ -73,6 +73,9 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
     reintenta la lista si falló la primera vez). La tarjeta lateral dice el
     tiempo por entrada (1.080 min, `MAX_MINUTOS` del Worker) y hasta cuándo
     queda la grabación (30/12 11:59 p. m., Bogotá): cambiarlos con el Worker.
+  - Pregunta escrita (26/12/2026, en vivo): la caja ya no trae el ejemplo
+    «Tu ciudad o país» (confundía con la intención); dice «Escribe tu
+    respuesta». El Worker sigue pidiendo solo letras y máximo 25.
   - CSP estricta y sin analítica. Al cambiar `envivo.js` o `envivo.css`,
     subir su `?v=` en `envivo/index.html`; si cambia la dirección del
     Worker, cambiarla en `config-envivo.js` y en la CSP.
