@@ -606,7 +606,10 @@
     icono.textContent = a.icono;
     $("avisoEyebrow").textContent = a.eyebrow;
     $("avisoTitulo").textContent = a.titulo;
-    $("avisoTexto").textContent = r.mensaje || "";
+    // Aviso de la grabación (27/12/2026): quitar al publicar la grabación.
+    $("avisoTexto").textContent = r.estado === "GRABACION_PRONTO"
+      ? "La grabación estará disponible hoy domingo 27 de diciembre a las 9:00 a. m., en este mismo enlace y con tu mismo código."
+      : (r.mensaje || "");
     $("avisoAyuda").textContent = a.ayuda;
     var btn = $("btnAviso");
     btn.textContent = a.boton;
