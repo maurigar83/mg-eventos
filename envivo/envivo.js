@@ -486,7 +486,7 @@
   function programarLatido() {
     clearTimeout(temporizadorLatido);
     // GRAB-FDA (26/12/2026): en la grabación, si la persona pausó el video
-    // no se late. El Worker suma los minutos del tope (1.080) por latido
+    // no se late. El Worker suma los minutos del tope (1.200) por latido
     // con la página abierta, así que una pausa larga gastaba su tiempo. Al
     // darle play se vuelve a latir (ver «play» abajo); si la pausa pasó de
     // 3 min, el Worker no cobra ese rato.
