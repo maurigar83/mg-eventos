@@ -71,7 +71,7 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
     del evento aún no ha iniciado»; si ya se había visto video, «Se fue la
     señal un momento») y `envivo.js` vuelve a pedir el video solo (hls.js no
     reintenta la lista si falló la primera vez). La tarjeta lateral dice el
-    tiempo por entrada (1.080 min, `MAX_MINUTOS` del Worker) y hasta cuándo
+    tiempo por entrada (1.200 min desde el 27/12/2026, antes 1.080; `MAX_MINUTOS` del Worker) y hasta cuándo
     queda la grabación (30/12 11:59 p. m., Bogotá): cambiarlos con el Worker.
   - Pregunta escrita (26/12/2026, en vivo): la caja ya no trae el ejemplo
     «Tu ciudad o país» (confundía con la intención); dice «Escribe tu

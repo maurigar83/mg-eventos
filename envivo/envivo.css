@@ -314,3 +314,6 @@ label { display: block; font: 500 14px 'Oswald', Arial, sans-serif; letter-spaci
 .aviso-grabacion { max-width: 560px; margin: 14px auto 0; padding: 14px 18px; border: 2px solid var(--oro); border-radius: 14px; background: rgba(226, 180, 95, .14); text-align: center; }
 .aviso-grabacion strong { display: block; font: 600 17px/1.35 'Oswald', Arial, sans-serif; letter-spacing: .03em; color: var(--oro2); }
 .aviso-grabacion span { display: block; margin-top: 6px; font-size: 14px; opacity: .9; }
+
+/* Tope subido a 1.200 min (27/12/2026) */
+.minutos .subio { margin: 0 0 8px; padding: 6px 10px; border-radius: 8px; background: rgba(226, 180, 95, .16); color: var(--oro2); font-size: 14px; font-weight: 600; line-height: 1.4; }
