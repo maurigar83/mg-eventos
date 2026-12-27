@@ -80,7 +80,10 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
     grabación la página deja de latir, así no gasta los minutos del tope
     (el Worker cobra por latido con la página abierta). Al dar play vuelve
     a latir y, si la pausa pasó de 10 h, recarga en el minuto donde iba.
-    `envivo.js` v=20.
+    `envivo.js` v=20. Desde el 27/12/2026 la parte 1 de la grabación
+    arranca en el minuto 25 y no deja devolverse antes (`SALTAR_INICIO`;
+    los primeros 25 min eran espera). Si se sube un video ya editado,
+    quitarlo. `envivo.js` v=22.
   - CSP estricta y sin analítica. Al cambiar `envivo.js` o `envivo.css`,
     subir su `?v=` en `envivo/index.html`; si cambia la dirección del
     Worker, cambiarla en `config-envivo.js` y en la CSP.
