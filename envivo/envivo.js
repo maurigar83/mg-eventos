@@ -167,15 +167,20 @@
   video.addEventListener("loadeddata", llegoVideo);
   video.addEventListener("playing", llegoVideo);
   video.addEventListener("timeupdate", function () { if (video.currentTime > 0 && !video.paused) llegoVideo(); });
-  // GRAB-FDA (27/12/2026, pedido de Maurigar): la grabación del Retiro
-  // trae 25 min de espera al comienzo; arranca en el minuto 25 y no deja
-  // volver antes. Solo en la parte 1 de la grabación.
-  var SALTAR_INICIO = 25 * 60;
+  // GRAB-FDA (27/12/2026, pedidos de Maurigar): tramos vacíos de la
+  // grabación del Retiro que se saltan solos (segundos, parte 1): los
+  // 25 min de espera del comienzo y 1:11:36–1:16:35. Si se sube un video
+  // ya editado, vaciar esta lista.
+  var SALTOS = [[0, 25 * 60], [1 * 3600 + 11 * 60 + 36, 1 * 3600 + 16 * 60 + 35]];
   function saltarInicio() {
     if (estado.modo !== "GRABACION" || (estado.parte || 1) !== 1) return;
-    if (!(video.duration > SALTAR_INICIO + 60)) return;
-    if (video.currentTime < SALTAR_INICIO - 1) {
-      try { video.currentTime = SALTAR_INICIO; } catch (e) { /* nada */ }
+    if (!(video.duration > 3600)) return;
+    var t = video.currentTime;
+    for (var i = 0; i < SALTOS.length; i++) {
+      if (t >= SALTOS[i][0] && t < SALTOS[i][1] - 1) {
+        try { video.currentTime = SALTOS[i][1]; } catch (e) { /* nada */ }
+        return;
+      }
     }
   }
   video.addEventListener("loadedmetadata", saltarInicio);

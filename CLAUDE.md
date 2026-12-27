@@ -83,7 +83,7 @@ a `main`, GitHub Pages publica solo (no hay más pasos).
     `envivo.js` v=20. Desde el 27/12/2026 la parte 1 de la grabación
     arranca en el minuto 25 y no deja devolverse antes (`SALTAR_INICIO`;
     los primeros 25 min eran espera). Si se sube un video ya editado,
-    quitarlo. `envivo.js` v=22.
+    quitarlo. Desde el mismo día también salta 1:11:36–1:16:35 (lista `SALTOS`). `envivo.js` v=23.
   - CSP estricta y sin analítica. Al cambiar `envivo.js` o `envivo.css`,
     subir su `?v=` en `envivo/index.html`; si cambia la dirección del
     Worker, cambiarla en `config-envivo.js` y en la CSP.
