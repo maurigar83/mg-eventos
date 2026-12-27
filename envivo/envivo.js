@@ -171,7 +171,7 @@
   // grabación del Retiro que se saltan solos (segundos, parte 1): los
   // 25 min de espera del comienzo y 1:11:36–1:16:35. Si se sube un video
   // ya editado, vaciar esta lista.
-  var SALTOS = [[0, 25 * 60], [1 * 3600 + 11 * 60 + 36, 1 * 3600 + 16 * 60 + 35]];
+  var SALTOS = [[0, 25 * 60], [1 * 3600 + 11 * 60 + 36, 1 * 3600 + 16 * 60 + 35], [2 * 3600 + 28 * 60, 2 * 3600 + 59 * 60]];
   function saltarInicio() {
     if (estado.modo !== "GRABACION" || (estado.parte || 1) !== 1) return;
     if (!(video.duration > 3600)) return;
