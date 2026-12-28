@@ -35,6 +35,9 @@
   var huboImagen = false;     // ¿alguna vez se vio video en esta visita?
   var ultimaSenal = 0;        // última vez que llegó o avanzó el video
   var temporizadorSenal = null;
+  var entrando = false;       // hay un «entrar» en camino: no mandar otro
+  var posicion = 0;           // último minuto del video que sí avanzó
+  var ultimoAvance = 0;       // cuándo avanzó por última vez (grabación)
 
   /* ---------- almacenamiento (puede fallar en modo privado) ---------- */
   function leer(clave) { try { return localStorage.getItem(clave) || ""; } catch (e) { return ""; } }
@@ -77,10 +80,19 @@
       inputCodigo.focus();
       return;
     }
+    // Un solo intento a la vez: varios toques seguidos contaban como
+    // varias pantallas y bloqueaban el código (28/12/2026).
+    if (entrando) return;
+    entrando = true;
     oculto(errorCodigo, true);
     btnEntrar.disabled = true;
+    $("btnAviso").disabled = true;
     btnEntrar.textContent = "Conectando…";
-    llamar("/api/entrar", { codigo: codigo }).then(function (r) {
+    // La sesión guardada en este navegador: si sigue siendo la activa, el
+    // Worker sabe que es el mismo aparato y no cuenta cambio de pantalla.
+    var pedido = { codigo: codigo };
+    if (leer(CLAVE_CODIGO) === codigo && leer(CLAVE_SESION)) pedido.anterior = leer(CLAVE_SESION);
+    llamar("/api/entrar", pedido).then(function (r) {
       if (r.ok) {
         estado.codigo = codigo;
         estado.sesion = r.sesion;
@@ -101,7 +113,9 @@
       errorCodigo.textContent = "No pudimos conectar. Revisa tu internet e intenta de nuevo.";
       oculto(errorCodigo, false);
     }).finally(function () {
+      entrando = false;
       btnEntrar.disabled = false;
+      $("btnAviso").disabled = false;
       btnEntrar.innerHTML = "▶&nbsp; Ver transmisión";
     });
   }
@@ -152,6 +166,7 @@
     oculto($("sinSenal"), true);
   }
   function vigilarSenal() {
+    if (estado.modo === "GRABACION") { vigilarGrabacion(); return; }
     if (estado.modo !== "VIVO" || pVideo.classList.contains("oculto") || document.hidden) return;
     if (hayImagen && (video.paused || video.ended)) return; // pausó la persona
     if (fallasSeguidas) { oculto($("sinSenal"), true); return; } // sin internet: lo dice «Reconectando»
@@ -164,6 +179,31 @@
     oculto($("sinSenal"), false);
     if (sin >= (hayImagen ? 30000 : 10000)) cargarVideo(conFirmaNueva(urlVideo), true);
   }
+  /* ---------- grabación trabada ----------
+     Si el video debería estar andando y lleva 15 s sin avanzar, se vuelve a
+     cargar en el mismo minuto, sin que la persona toque nada (28/12/2026). */
+  function vigilarGrabacion() {
+    if (pVideo.classList.contains("oculto") || document.hidden || fallasSeguidas ||
+        (!video.error && (video.paused || video.ended))) { ultimoAvance = Date.now(); return; }
+    var quieto = Date.now() - ultimoAvance;
+    // Con internet lento los pedazos siguen llegando: ahí se espera más.
+    if (quieto < 15000 || (quieto < 45000 && Date.now() - ultimaSenal < 10000)) return;
+    var minuto = posicion;
+    cargarVideo(conFirmaNueva(urlVideo), true);
+    posicion = minuto;
+    if (minuto > 1) {
+      video.addEventListener("loadedmetadata", function volver() {
+        video.removeEventListener("loadedmetadata", volver);
+        try { video.currentTime = minuto; } catch (e) { /* nada */ }
+      });
+    }
+  }
+  video.addEventListener("timeupdate", function () {
+    if (video.currentTime > 0 && !video.paused && Math.abs(video.currentTime - posicion) > 0.2) {
+      posicion = video.currentTime;
+      ultimoAvance = Date.now();
+    }
+  });
   video.addEventListener("loadeddata", llegoVideo);
   video.addEventListener("playing", llegoVideo);
   video.addEventListener("timeupdate", function () { if (video.currentTime > 0 && !video.paused) llegoVideo(); });
@@ -191,12 +231,15 @@
     detenerVideo();
     urlVideo = url;
     hayImagen = false;
-    ultimaSenal = Date.now();
+    ultimaSenal = ultimoAvance = Date.now();
+    posicion = 0;
     if (!reintento) oculto($("sinSenal"), true);
     temporizadorSenal = setInterval(vigilarSenal, 2000);
     if (window.Hls && window.Hls.isSupported()) {
       hls = new window.Hls({
         lowLatencyMode: false,
+        // La grabación dura horas: no guardar en memoria lo ya visto.
+        backBufferLength: 90,
         // Si alguien se queda atrás (red lenta, volvió de otra app) más de
         // 10 pedazos, salta solo al momento en vivo (18/11/2026).
         liveSyncDurationCount: 3,
