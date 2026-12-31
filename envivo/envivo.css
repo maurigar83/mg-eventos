@@ -30,6 +30,10 @@ body {
 }
 
 .oculto { display: none !important; }
+/* Grabación cerrada: reemplaza la casilla del código */
+.tarjeta.cerrado { text-align: center; }
+.cerrado h2 { font: 600 28px/1.2 'Fraunces', Georgia, serif; color: #fff; margin: 0 0 10px; }
+.cerrado p { margin: 0; }
 
 /* Encabezado compartido con la franja morada de Adviento */
 .mg-header { background: rgba(255, 255, 255, 0.96); border-top: 4px solid var(--morado); border-bottom: 1px solid #E4D9C2; }

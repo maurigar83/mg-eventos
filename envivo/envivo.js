@@ -652,9 +652,24 @@
     ERROR: { icono: "!", clase: "rojo", eyebrow: "Algo falló", titulo: "No pudimos conectar", boton: "Intentar de nuevo", ayuda: "" }
   };
 
+  // La grabación cerró (igual que GRABACION_HASTA del Worker). La casilla
+  // del código solo sale al abrir un enlace con ?c=: el Worker decide quién
+  // entra todavía (códigos autorizados).
+  var CIERRE_GRABACION = Date.parse("2026-12-30T23:59:59-05:00");
+
+  function cerrar() {
+    oculto($("formCodigo"), true);
+    oculto($("cerrado"), false);
+    oculto(chip, true);
+    $("cuandoTipo").textContent = "Transmisión finalizada";
+    $("soporteTexto").textContent = "¿Tienes alguna pregunta?";
+    mostrar(pCodigo);
+  }
+
   function avisar(r) {
     clearTimeout(temporizadorLatido);
     clearInterval(temporizadorReloj);
+    if (r.estado === "TERMINO") { detenerVideo(); cerrar(); return; }
     var a = AVISOS[r.estado] || AVISOS.ERROR;
     var icono = $("avisoIcono");
     icono.className = "icono " + a.clase;
@@ -733,6 +748,11 @@
   var guardado = leer(CLAVE_CODIGO);
   var sesionGuardada = leer(CLAVE_SESION);
 
+  if (!desdeEnlace && Date.now() > CIERRE_GRABACION && !(guardado && sesionGuardada)) {
+    cerrar();
+    return;
+  }
+
   if (desdeEnlace && desdeEnlace !== guardado) {
     inputCodigo.value = bonito(desdeEnlace);
     entrar(desdeEnlace);
@@ -745,7 +765,7 @@
     llamar("/api/latido", { codigo: guardado, sesion: sesionGuardada, inicio: true }).then(function (r) {
       // Si otro aparato tomó el código, se avisa con «Ver aquí» en vez de
       // quitárselo solo (una pestaña vieja no debe sacar a nadie).
-      if (r.ok) { empezar(r); } else if (r.estado === "NO_VALIDO") { mostrar(pCodigo); } else { avisar(r); }
+      if (r.ok) { empezar(r); } else if (r.estado === "NO_VALIDO") { if (!desdeEnlace && Date.now() > CIERRE_GRABACION) cerrar(); else mostrar(pCodigo); } else { avisar(r); }
     }).catch(function () { mostrar(pCodigo); });
   } else if (guardado) {
     inputCodigo.value = bonito(guardado);
