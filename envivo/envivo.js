@@ -748,6 +748,9 @@
   var guardado = leer(CLAVE_CODIGO);
   var sesionGuardada = leer(CLAVE_SESION);
 
+  // Quien todavía puede entrar (código autorizado) no ve la fecha de cierre.
+  if (Date.now() > CIERRE_GRABACION) oculto(document.querySelector(".minutos .hasta"), true);
+
   if (!desdeEnlace && Date.now() > CIERRE_GRABACION && !(guardado && sesionGuardada)) {
     cerrar();
     return;
